@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UmayuxLabs — Le damos valor a sus datos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'inter': ['Inter', 'sans-serif'] },
+                    colors: {
+                        deep: { 900: '#030014', 800: '#070525', 700: '#0a0a2e' },
+                        neon: { cyan: '#00f0ff', violet: '#8b5cf6', pink: '#ec4899', blue: '#3b82f6', yellow: '#FFFF00' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #030014; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ec4899, #00f0ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        .gradient-text-gold {
+            background: linear-gradient(135deg, #FFFF00, #00f0ff, #FFFF00);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+        .yellow-glow {
+            text-shadow: 0 0 20px rgba(255, 255, 0, 0.15), 0 0 40px rgba(255, 255, 0, 0.05);
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glow-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, transparent, rgba(0, 240, 255, 0), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            transition: all 0.5s ease;
+        }
+        .glow-card:hover::before {
+            background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ec4899);
+        }
+        .glow-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.08), 0 0 80px rgba(139, 92, 246, 0.05);
+        }
+
+        .slider-track {
+            display: flex;
+            animation: scroll 25s linear infinite;
+            width: max-content;
+        }
+        .slider-track:hover { animation-play-state: paused; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .client-logo {
+            filter: grayscale(100%) brightness(0.6);
+            transition: all 0.4s ease;
+        }
+        .client-logo:hover {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.05);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse-ring {
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.3); }
+            100% { box-shadow: 0 0 0 20px rgba(255, 255, 0, 0); }
+        }
+
+        .nav-blur {
+            background: rgba(3, 0, 20, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .neon-underline { position: relative; }
+        .neon-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f0ff, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+        .neon-underline:hover::after { width: 100%; }
+
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .scroll-indicator { animation: bounce 2s ease-in-out infinite; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .team-avatar {
+            background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(139,92,246,0.2));
+        }
+
+        /* Particle canvas */
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden grid-pattern">
+
+    <!-- Particle background -->
+    <canvas id="particles"></canvas>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <div class="flex items-center gap-2">
+                    <img src="imagenes/logos/logo1.png" alt="UmayuxLabs" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover">
+                    <span class="text-lg sm:text-xl font-bold tracking-tight">Umayux<span class="text-neon-cyan">Labs</span></span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#servicios" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Servicios</a>
+                    <a href="#proceso" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Proceso</a>
+                    <a href="#demos" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Demos</a>
+                    <a href="#equipo" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Equipo</a>
+                    <a href="#contacto" class="px-5 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-neon-cyan/20 to-neon-violet/20 border border-neon-cyan/30 hover:border-neon-cyan/60 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] transition-all duration-300">Contacto</a>
+                </div>
+                <button id="menuBtn" class="md:hidden p-2 text-gray-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden pb-4 space-y-2">
+                <a href="#servicios" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Servicios</a>
+                <a href="#proceso" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Proceso</a>
+                <a href="#demos" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Demos</a>
+                <a href="#equipo" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Equipo</a>
+                <a href="#contacto" class="block px-4 py-2 text-sm text-neon-cyan">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative min-h-screen flex items-center justify-center px-4 pt-20 z-10">
+        <div class="orb w-[500px] h-[500px] bg-neon-violet top-20 -left-40" style="animation-delay: 0s;"></div>
+        <div class="orb w-[400px] h-[400px] bg-neon-cyan top-40 right-0" style="animation-delay: -3s;"></div>
+        <div class="orb w-[300px] h-[300px] bg-neon-pink bottom-20 left-1/3" style="animation-delay: -5s;"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 reveal">
+                <span class="w-2 h-2 rounded-full bg-neon-yellow pulse-ring"></span>
+                <span class="text-xs sm:text-sm text-gray-400 tracking-wider uppercase">Big Data &middot; Inteligencia Artificial &middot; Matem&aacute;tica Aplicada</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 mb-8">
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.9] reveal">
+                    <span class="gradient-text">Le damos valor</span>
+                </h1>
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.9] reveal" style="transition-delay: 0.1s;">
+                    <span class="text-white">a sus </span><span class="gradient-text-gold">datos</span>
+                </h1>
+            </div>
+
+            <p class="text-base sm:text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed reveal" style="transition-delay: 0.2s;">
+                Combinamos <span class="text-white font-medium">ciencias computacionales</span>,
+                <span class="text-white font-medium">matem&aacute;tica aplicada</span> e
+                <span class="text-white font-medium">inteligencia artificial</span> para transformar datos en soluciones de alto impacto.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal" style="transition-delay: 0.3s;">
+                <a href="#contacto" class="group px-8 py-4 rounded-full bg-gradient-to-r from-neon-cyan via-neon-yellow/20 to-neon-violet text-black font-semibold text-sm sm:text-base transition-all duration-300 hover:shadow-[0_0_40px_rgba(255,255,0,0.15),0_0_80px_rgba(0,240,255,0.2)] hover:scale-105">
+                    Hablemos de tu proyecto
+                    <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </a>
+                <a href="#servicios" class="px-8 py-4 rounded-full glass text-sm sm:text-base font-medium text-gray-300 hover:text-white hover:border-white/20 transition-all duration-300">
+                    Conocer m&aacute;s
+                </a>
+            </div>
+
+            <div class="mt-16 sm:mt-24 scroll-indicator reveal" style="transition-delay: 0.5s;">
+                <svg class="w-6 h-6 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRUST SIGNALS ========== -->
+    <section class="py-16 sm:py-20 relative overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-4 mb-10 reveal">
+            <p class="text-center text-sm uppercase tracking-[0.3em] text-gray-500">Partners & Colaboradores</p>
+        </div>
+        <div class="relative overflow-hidden">
+            <div class="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-deep-900 to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-deep-900 to-transparent z-10"></div>
+            <div class="slider-track">
+                <div class="flex items-center gap-16 px-8">
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">Fedesoft</span>
+                    </div>
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">GATACA</span>
+                    </div>
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">PepeGanga</span>
+                    </div>
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">Globaltek Development</span>
+                    </div>
+                    
+                </div>
+                <div class="flex items-center gap-16 px-8">
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">Fedesoft</span>
+                    </div>
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">GATACA</span>
+                    </div>
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">PepeGanga</span>
+                    </div>
+                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
+                        <span class="text-xl font-bold tracking-tight text-gray-400">Globaltek Development</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CORE BUSINESS ========== -->
+    <section id="servicios" class="py-20 sm:py-32 relative z-10">
+        <div class="orb w-[400px] h-[400px] bg-neon-blue top-0 right-0" style="animation-delay: -2s;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-neon-cyan text-sm font-medium uppercase tracking-[0.3em]">Core Business</span>
+                <h2 class="text-3xl sm:text-5xl font-bold mt-4 mb-6">
+                    Aplicaciones de la <span class="gradient-text">Inteligencia Artificial</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">
+                    Soluciones que combinan matem&aacute;tica, programaci&oacute;n y ciencia de datos para resolver problemas complejos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Big Data -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-cyan/20 to-neon-cyan/5 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Big Data</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Procesamiento y an&aacute;lisis de grandes vol&uacute;menes de datos con arquitecturas escalables y optimizadas.</p>
+                </div>
+
+                <!-- IA -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-violet/20 to-neon-violet/5 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-neon-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Inteligencia Artificial</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Deep Learning, NLP, Visi&oacute;n Artificial, Sistemas de Recomendaci&oacute;n y modelos predictivos avanzados.</p>
+                </div>
+
+                <!-- Ciencias Computacionales -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-pink/20 to-neon-pink/5 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ciencias Computacionales</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Arquitectura de software para IA, despliegue en la nube y on-premise con buenas pr&aacute;cticas.</p>
+                </div>
+
+                <!-- Matemática Aplicada -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 md:col-span-2 reveal" style="transition-delay: 0.3s;">
+                    <div class="flex flex-col sm:flex-row items-start gap-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-blue/5 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-3">Matem&aacute;tica Aplicada & Modelamiento</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Combinamos matem&aacute;tica y programaci&oacute;n para ir m&aacute;s all&aacute; de la caja negra. Desarrollo &oacute;ptimo de modelos estad&iacute;sticos, redes neuronales en cascada y clasificadores de alto rendimiento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soluciones a la medida -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.4s;">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400/20 to-green-400/5 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Soluciones a la Medida</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">&iquest;Tienes una idea? Te asesoramos y la implementamos, o el m&oacute;dulo que requiere IA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS / PIPELINE ========== -->
+    <section id="proceso" class="py-20 sm:py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-neon-violet text-sm font-medium uppercase tracking-[0.3em]">Metodolog&iacute;a</span>
+                <h2 class="text-3xl sm:text-5xl font-bold mt-4">Nuestro <span class="gradient-text">Proceso</span></h2>
+            </div>
+
+            <!-- Vibe Coding Section -->
+            <div class="grid md:grid-cols-2 gap-8 sm:gap-12 items-center mb-16 reveal">
+                <div class="glow-card rounded-2xl p-6 sm:p-8 border-l-4 border-neon-violet">
+                    <span class="text-neon-violet text-xs font-medium uppercase tracking-[0.3em]">// Evoluci&oacute;n del Desarrollo</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold mt-3 mb-4">Del C&oacute;digo Tradicional al <span class="gradient-text">Vibe Coding</span></h3>
+                    <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+                        Aprovechamos el poder de los &uacute;ltimos LLMs para implementar
+                        <span class="text-white font-medium">Spec-Driven Development</span>. En una sola reuni&oacute;n, pasamos del desaf&iacute;o al prototipo funcional.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glow-card rounded-2xl p-5 sm:p-6 text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-neon-blue mb-2">Evoluci&oacute;n Instant&aacute;nea</div>
+                        <p class="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Software Generativo</p>
+                    </div>
+                    <div class="glow-card rounded-2xl p-5 sm:p-6 text-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-green-400 mb-2">G&eacute;nesis 10x</div>
+                        <p class="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Nacimiento &Aacute;gil</p>
+                    </div>
+                    <div class="glow-card rounded-2xl p-5 sm:p-6 text-center col-span-2 border-t border-neon-cyan/20">
+                        <div class="text-xl sm:text-2xl font-bold text-white mb-2">Agentes <span class="gradient-text">Aut&oacute;nomos</span></div>
+                        <p class="text-xs sm:text-sm text-gray-400">Software que razona y optimiza procesos manuales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pipeline visual -->
+            <div class="relative reveal">
+                <!-- Connecting line -->
+                <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-neon-cyan via-neon-yellow to-neon-pink opacity-20 -translate-y-1/2"></div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+                    <div class="glow-card rounded-2xl p-5 text-center group">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-cyan to-neon-cyan/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.3)] transition-all duration-300">
+                            <span class="text-sm font-bold text-black">01</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Evaluaci&oacute;n</h4>
+                        <p class="text-[10px] sm:text-xs text-gray-500">Preliminar</p>
+                    </div>
+                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.08s;">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-blue to-neon-blue/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(59,130,246,0.3)] transition-all duration-300">
+                            <span class="text-sm font-bold text-black">02</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-semibold mb-1">ETL</h4>
+                        <p class="text-[10px] sm:text-xs text-gray-500">Extracci&oacute;n &middot; Transformaci&oacute;n &middot; Carga</p>
+                    </div>
+                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.16s;">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-violet to-neon-violet/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(139,92,246,0.3)] transition-all duration-300">
+                            <span class="text-sm font-bold text-black">03</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Selecci&oacute;n</h4>
+                        <p class="text-[10px] sm:text-xs text-gray-500">de Modelos</p>
+                    </div>
+                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.24s;">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-pink to-neon-pink/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(236,72,153,0.3)] transition-all duration-300">
+                            <span class="text-sm font-bold text-black">04</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Entrenamiento</h4>
+                        <p class="text-[10px] sm:text-xs text-gray-500">de Modelos</p>
+                    </div>
+                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.32s;">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-400/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(251,191,36,0.3)] transition-all duration-300">
+                            <span class="text-sm font-bold text-black">05</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Validaci&oacute;n</h4>
+                        <p class="text-[10px] sm:text-xs text-gray-500">& Testing</p>
+                    </div>
+                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.40s;">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-green-400/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(74,222,128,0.3)] transition-all duration-300">
+                            <span class="text-sm font-bold text-black">06</span>
+                        </div>
+                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Despliegue</h4>
+                        <p class="text-[10px] sm:text-xs text-gray-500">Producci&oacute;n</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual offering -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+                <div class="glow-card rounded-2xl p-8 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-3 h-3 rounded-full bg-neon-cyan"></div>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">Plataformas Propias</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Chatbots, detecci&oacute;n de objetos en im&aacute;genes, an&aacute;lisis de sentimiento, sistemas de recomendaci&oacute;n y m&aacute;s.</p>
+                </div>
+                <div class="glow-card rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-3 h-3 rounded-full bg-neon-violet"></div>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">Desarrollos a la Medida</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">&iquest;Tienes una idea? Te asesoramos y la implementamos. Desde el m&oacute;dulo de IA hasta la soluci&oacute;n completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DEMOS ========== -->
+    <section id="demos" class="py-20 sm:py-32 relative z-10">
+        <div class="orb w-[500px] h-[500px] bg-neon-pink bottom-0 left-0" style="animation-delay: -4s;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-neon-pink text-sm font-medium uppercase tracking-[0.3em]">Capacidades</span>
+                <h2 class="text-3xl sm:text-5xl font-bold mt-4">Demos & <span class="gradient-text">Proyectos</span></h2>
+                <p class="text-gray-400 mt-4 max-w-xl mx-auto">NLP, Visi&oacute;n Artificial, Chatbots, Realidad Virtual y Sistemas de Recomendaci&oacute;n.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- NLP -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 lg:row-span-2 reveal">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-3 h-3 rounded-full bg-neon-cyan"></div>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">NLP</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4">Clasificaci&oacute;n de Texto</h3>
+                    <div class="space-y-3">
+                        <div class="glass rounded-xl p-4 hover:border-neon-cyan/30 transition-colors">
+                            <h4 class="text-sm font-semibold text-neon-cyan mb-1">An&aacute;lisis de Polaridad</h4>
+                            <p class="text-xs text-gray-500">Sentimiento positivo, negativo o neutro en textos.</p>
+                        </div>
+                        <div class="glass rounded-xl p-4 hover:border-neon-violet/30 transition-colors">
+                            <h4 class="text-sm font-semibold text-neon-violet mb-1">An&aacute;lisis de Toxicidad</h4>
+                            <p class="text-xs text-gray-500">Detecci&oacute;n de contenido t&oacute;xico y ofensivo.</p>
+                        </div>
+                        <div class="glass rounded-xl p-4 hover:border-neon-pink/30 transition-colors">
+                            <h4 class="text-sm font-semibold text-neon-pink mb-1">An&aacute;lisis de Emoci&oacute;n</h4>
+                            <p class="text-xs text-gray-500">Identificaci&oacute;n de emociones en texto.</p>
+                        </div>
+                        <div class="glass rounded-xl p-4 hover:border-amber-400/30 transition-colors">
+                            <h4 class="text-sm font-semibold text-amber-400 mb-1">Categorizaci&oacute;n</h4>
+                            <p class="text-xs text-gray-500">Categor&iacute;as bancarias, tienda virtual, productos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Object Detection -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-3 h-3 rounded-full bg-neon-violet"></div>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">Computer Vision</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Detecci&oacute;n de Objetos</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Algoritmos de Machine Learning para identificar objetos en im&aacute;genes con alto grado de precisi&oacute;n.</p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">YOLO</span>
+                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">CNN</span>
+                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Transfer Learning</span>
+                    </div>
+                </div>
+
+                <!-- Chatbot -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-3 h-3 rounded-full bg-neon-pink"></div>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">Conversational AI</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Chatbot Inteligente</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Chatbots para responder preguntas frecuentes y asistir clientes en entidades bancarias y m&aacute;s.</p>
+                </div>
+
+                <!-- MeLi Challenge -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.15s;">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">NLP Challenge</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">MeLi Challenge</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Categorizaci&oacute;n de +5000 productos en Espa&ntilde;ol y Portugu&eacute;s usando FastText, StarSpace y TensorFlow.</p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">FastText</span>
+                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">TensorFlow</span>
+                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Embeddings</span>
+                    </div>
+                </div>
+
+                <!-- VR/AR -->
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.25s;">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">VR / AR</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold mb-3">Slickline & Realidad Virtual</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Visualizaci&oacute;n 3D y simulaci&oacute;n de operaciones en pozos petroleros con tecnolog&iacute;a VR/AR.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== VALUE PROPOSITION ========== -->
+    <section class="py-20 sm:py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-strong rounded-3xl p-8 sm:p-12 lg:p-16 reveal relative overflow-hidden">
+                <!-- Decorative gradient -->
+                <div class="absolute -top-40 -right-40 w-80 h-80 bg-neon-violet/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-neon-cyan/10 rounded-full blur-3xl"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
+                    <div>
+                        <span class="text-neon-cyan text-sm font-medium uppercase tracking-[0.3em]">Valor Agregado</span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-6">
+                            &iquest;Por qu&eacute; <span class="gradient-text-gold">UmayuxLabs</span>?
+                        </h2>
+                        <p class="text-gray-400 leading-relaxed">
+                            No somos una caja negra. Combinamos profundo conocimiento matem&aacute;tico con programaci&oacute;n de alto nivel para crear soluciones &oacute;ptimas y transparentes.
+                        </p>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-neon-cyan/10 flex items-center justify-center flex-shrink-0 group-hover:bg-neon-cyan/20 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.15)] transition-all duration-300">
+                                <svg class="w-5 h-5 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm mb-1">Conocimiento Especializado</h4>
+                                <p class="text-xs text-gray-500">Matem&aacute;tica + Programaci&oacute;n = Desarrollo &oacute;ptimo, no solo caja negra.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-neon-violet/10 flex items-center justify-center flex-shrink-0 group-hover:bg-neon-violet/20 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.15)] transition-all duration-300">
+                                <svg class="w-5 h-5 text-neon-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm mb-1">Red de Expertos</h4>
+                                <p class="text-xs text-gray-500">Visi&oacute;n artificial, deep learning, neurociencias para proyectos especiales.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-neon-pink/10 flex items-center justify-center flex-shrink-0 group-hover:bg-neon-pink/20 group-hover:shadow-[0_0_15px_rgba(236,72,153,0.15)] transition-all duration-300">
+                                <svg class="w-5 h-5 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm mb-1">Cloud & On-Premise</h4>
+                                <p class="text-xs text-gray-500">Despliegue flexible seg&uacute;n tus necesidades de infraestructura.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-green-400/10 flex items-center justify-center flex-shrink-0 group-hover:bg-green-400/20 group-hover:shadow-[0_0_15px_rgba(74,222,128,0.15)] transition-all duration-300">
+                                <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm mb-1">Arquitectura de Software para IA</h4>
+                                <p class="text-xs text-gray-500">Buenas pr&aacute;cticas para sistemas robustos, escalables y mantenibles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEAM ========== -->
+    <section id="equipo" class="py-20 sm:py-32 relative z-10">
+        <div class="orb w-[400px] h-[400px] bg-neon-cyan bottom-20 right-0" style="animation-delay: -6s;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-neon-violet text-sm font-medium uppercase tracking-[0.3em]">Equipo</span>
+                <h2 class="text-3xl sm:text-5xl font-bold mt-4">Fundadores & <span class="gradient-text">Expertos</span></h2>
+                <p class="text-gray-400 mt-4 max-w-xl mx-auto">5 miembros fundadores con PhD y MSc en IA, matem&aacute;ticas, cloud computing y m&aacute;s.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="imagenes/Gustavo Arango.png" alt="Gustavo Arango" class="w-14 h-14 rounded-full object-cover border border-neon-cyan/30">
+                        <div>
+                            <h4 class="font-bold">Gustavo Arango</h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-neon-cyan/10 text-neon-cyan font-medium">PhD</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400">IA, Deep Learning, Cloud Computing, Bioinform&aacute;tica</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.08s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="imagenes/ManuelArango.png" alt="Manuel Arango" class="w-14 h-14 rounded-full object-cover border border-neon-violet/30">
+                        <div>
+                            <h4 class="font-bold">Manuel Arango</h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-neon-violet/10 text-neon-violet font-medium">Ing. Esp.</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400">Arquitecto de Software</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.16s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="imagenes/Miguel Arango.png" alt="Miguel Arango" class="w-14 h-14 rounded-full object-cover border border-neon-pink/30">
+                        <div>
+                            <h4 class="font-bold">Miguel Arango</h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-neon-pink/10 text-neon-pink font-medium">PhD</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400">Applied Statistics, Mathematical Modelling, Agronomy</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.24s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="imagenes/Miguel Duque.png" alt="Miguel Duque" class="w-14 h-14 rounded-full object-cover border border-amber-400/30">
+                        <div>
+                            <h4 class="font-bold">Miguel Duque</h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/10 text-amber-400 font-medium">MSc</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400">Proyectos, Finanzas, Innovaci&oacute;n</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.32s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="imagenes/Sebastian García.png" alt="Sebastian García" class="w-14 h-14 rounded-full object-cover border border-green-400/30">
+                        <div>
+                            <h4 class="font-bold">Sebastian Garcia</h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 font-medium">MSc</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400">Machine Learning, Computer Graphics, VR/AR, Bioinform&aacute;tica</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.40s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-white/5 to-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Red de Apoyo</h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400 font-medium">On-Demand</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400">Programadores, dise&ntilde;adores y especialistas en &aacute;reas como detecci&oacute;n de Parkinson en voz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA / CONTACT ========== -->
+    <section id="contacto" class="py-20 sm:py-32 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <div class="glass-strong rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-b from-neon-cyan/10 via-neon-violet/5 to-transparent rounded-full blur-3xl" style="top: -8rem;"></div>
+
+                <div class="relative z-10">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                        &iquest;Listo para darle <span class="gradient-text-gold">valor a tus datos</span>?
+                    </h2>
+                    <p class="text-gray-400 max-w-xl mx-auto mb-10 text-base sm:text-lg">
+                        Cu&eacute;ntanos tu idea o proyecto. Te asesoramos y lo hacemos realidad con inteligencia artificial.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="mailto:contacto@umayuxlabs.com" class="group px-8 py-4 rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet text-black font-semibold text-sm sm:text-base transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,240,255,0.3)] hover:scale-105 w-full sm:w-auto text-center">
+                            Escr&iacute;benos
+                            <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </a>
+                        <a href="https://wa.me/573125574868" target="_blank" class="px-8 py-4 rounded-full glass text-sm sm:text-base font-medium text-gray-300 hover:text-white hover:border-green-400/30 transition-all duration-300 w-full sm:w-auto text-center">
+                            WhatsApp &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-10 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <img src="imagenes/logos/logo1.png" alt="UmayuxLabs" class="w-8 h-8 rounded-full object-cover">
+                    <span class="font-bold">Umayux<span class="text-neon-cyan">Labs</span></span>
+                </div>
+                <p class="text-xs text-gray-600">Le damos valor a sus datos</p>
+                <p class="text-xs text-gray-600">&copy; 2026 UmayuxLabs. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // ---- Particle Background ----
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 60;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.4 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 240, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push(new Particle());
+        }
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.06 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawLines();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ---- Navbar scroll ----
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('nav-blur', window.scrollY > 50);
+            navbar.classList.toggle('border-b', window.scrollY > 50);
+            navbar.classList.toggle('border-white/5', window.scrollY > 50);
+        });
+
+        // ---- Mobile menu ----
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ---- Scroll reveal ----
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // ---- Smooth scroll ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ---- Counter animation for stats (if visible) ----
+        const observerOptions = { threshold: 0.5 };
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('[data-count]');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.dataset.count);
+                        let current = 0;
+                        const increment = target / 40;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) { current = target; clearInterval(timer); }
+                            counter.textContent = Math.floor(current);
+                        }, 30);
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+    </script>
+</body>
+</html>
