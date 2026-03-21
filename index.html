@@ -179,6 +179,270 @@
 
         /* Particle canvas */
         #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+        /* ---- Chatbot Styles ---- */
+        .chatbot-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f0ff, #8b5cf6);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.5);
+        }
+        .chatbot-btn svg { width: 28px; height: 28px; fill: #030014; }
+        .chatbot-btn .close-icon { display: none; }
+        .chatbot-btn.active .chat-icon { display: none; }
+        .chatbot-btn.active .close-icon { display: block; }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 92px;
+            right: 24px;
+            z-index: 999;
+            width: 370px;
+            max-width: calc(100vw - 32px);
+            height: 520px;
+            max-height: calc(100vh - 120px);
+            border-radius: 16px;
+            background: rgba(7, 5, 37, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(0, 240, 255, 0.1), 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: chatSlideUp 0.3s ease;
+        }
+        .chatbot-window.open { display: flex; }
+        @keyframes chatSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chatbot-header {
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .chatbot-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chatbot-header-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #00f0ff;
+            box-shadow: 0 0 8px #00f0ff;
+            animation: pulseBot 2s ease infinite;
+        }
+        @keyframes pulseBot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .chatbot-header h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+        }
+        .chatbot-header span.model-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .chatbot-settings-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            color: rgba(255,255,255,0.4);
+            transition: color 0.2s;
+        }
+        .chatbot-settings-btn:hover { color: #00f0ff; }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0,240,255,0.2) transparent;
+        }
+        .chatbot-messages::-webkit-scrollbar { width: 4px; }
+        .chatbot-messages::-webkit-scrollbar-track { background: transparent; }
+        .chatbot-messages::-webkit-scrollbar-thumb { background: rgba(0,240,255,0.2); border-radius: 4px; }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+        .chat-msg p { margin: 0 0 8px 0; }
+        .chat-msg p:last-child { margin-bottom: 0; }
+        .chat-msg strong { color: #00f0ff; font-weight: 600; }
+        .chat-msg em { color: rgba(255,255,255,0.7); font-style: italic; }
+        .chat-msg ul, .chat-msg ol { margin: 6px 0; padding-left: 18px; }
+        .chat-msg li { margin-bottom: 4px; }
+        .chat-msg code {
+            background: rgba(0,240,255,0.1);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            color: #00f0ff;
+        }
+        .chat-msg pre {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 10px;
+            overflow-x: auto;
+            margin: 8px 0;
+        }
+        .chat-msg pre code {
+            background: none;
+            padding: 0;
+            color: #e0e0e0;
+        }
+        .chat-msg h3, .chat-msg h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            margin: 8px 0 4px 0;
+        }
+        .chat-msg hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin: 8px 0;
+        }
+        .chat-msg a {
+            color: #00f0ff;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .chat-msg blockquote {
+            border-left: 2px solid #8b5cf6;
+            padding-left: 10px;
+            margin: 6px 0;
+            color: rgba(255,255,255,0.6);
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(139,92,246,0.15));
+            border: 1px solid rgba(0,240,255,0.2);
+            color: #e0e0e0;
+        }
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #c0c0c0;
+        }
+        .chat-msg.bot.typing {
+            color: rgba(255,255,255,0.4);
+            font-style: italic;
+        }
+
+        .chatbot-input-area {
+            padding: 12px 16px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            gap: 8px;
+        }
+        .chatbot-input-area input {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .chatbot-input-area input:focus {
+            border-color: rgba(0,240,255,0.4);
+        }
+        .chatbot-input-area input::placeholder { color: rgba(255,255,255,0.3); }
+        .chatbot-input-area button {
+            background: linear-gradient(135deg, #00f0ff, #8b5cf6);
+            border: none;
+            border-radius: 8px;
+            width: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+        }
+        .chatbot-input-area button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .chatbot-input-area button svg { width: 18px; height: 18px; fill: #030014; }
+
+        /* Settings panel */
+        .chatbot-settings {
+            display: none;
+            padding: 16px;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .chatbot-settings.open { display: flex; }
+        .chatbot-settings label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 500;
+        }
+        .chatbot-settings select,
+        .chatbot-settings input[type="password"] {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+            width: 100%;
+        }
+        .chatbot-settings select option { background: #070525; color: white; }
+        .chatbot-settings .settings-note {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            line-height: 1.4;
+        }
+        .chatbot-settings .save-settings-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00f0ff, #8b5cf6);
+            border: none;
+            color: #030014;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .chatbot-settings .save-settings-btn:hover { opacity: 0.9; }
     </style>
 </head>
 <body class="text-white overflow-x-hidden grid-pattern">
@@ -750,6 +1014,64 @@
         </div>
     </section>
 
+    <!-- ========== CHATBOT ========== -->
+    <button class="chatbot-btn" id="chatbotToggle" aria-label="Abrir chat">
+        <svg class="chat-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/><path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
+        <svg class="close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-header-left">
+                <div class="chatbot-header-dot"></div>
+                <div>
+                    <h4>Asistente UmayuxLabs</h4>
+                    <span class="model-label" id="modelLabel">Llama 3 · Groq</span>
+                </div>
+            </div>
+            <button class="chatbot-settings-btn" id="settingsToggle" title="Configurar modelo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </button>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="chatbot-settings" id="chatbotSettings">
+            <label>Proveedor / Modelo</label>
+            <select id="chatProvider">
+                <option value="groq">Groq (Llama 3 — Gratis)</option>
+                <option value="claude">Claude (Anthropic)</option>
+                <option value="openai">ChatGPT (OpenAI)</option>
+            </select>
+
+            <div id="apiKeySection" style="display:none;">
+                <label>API Key</label>
+                <input type="password" id="apiKeyInput" placeholder="sk-... o tu clave API">
+                <p class="settings-note">Tu clave se guarda solo en este navegador (localStorage) y nunca se env&iacute;a a nuestros servidores.</p>
+            </div>
+
+            <div id="groqKeySection">
+                <label>API Key de Groq (opcional)</label>
+                <input type="password" id="groqKeyInput" placeholder="gsk_... (dejar vac&iacute;o para demo)">
+                <p class="settings-note">Obt&eacute;n tu clave gratis en <strong>console.groq.com</strong>. Sin clave, funciona en modo demo.</p>
+            </div>
+
+            <button class="save-settings-btn" id="saveSettingsBtn">Guardar configuraci&oacute;n</button>
+        </div>
+
+        <!-- Messages -->
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-msg bot">👋 ¡Hola! Soy el asistente de <strong>UmayuxLabs</strong>. ¿En qué puedo ayudarte hoy? 🚀</div>
+        </div>
+
+        <!-- Input -->
+        <div class="chatbot-input-area" id="chatInputArea">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+            <button id="chatSendBtn" title="Enviar">
+                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </div>
+    </div>
+
     <!-- ========== FOOTER ========== -->
     <footer class="py-10 border-t border-white/5 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -893,6 +1215,294 @@
                 }
             });
         }, observerOptions);
+
+        // ---- Chatbot ----
+        (function() {
+            const SYSTEM_PROMPT = `Eres el asistente virtual de UmayuxLabs, una empresa que le da valor a los datos de sus clientes mediante inteligencia artificial. Ayudas con consultas sobre los servicios de la empresa: desarrollo con IA (Vibe Coding), análisis de datos, agentes autónomos, y soluciones para salud y agro.
+
+Reglas de formato:
+- Usa emojis relevantes para hacer la conversación más amigable (🚀 ✨ 💡 📊 🤖 etc.)
+- Usa **negritas** para resaltar conceptos importantes
+- Usa listas con viñetas cuando enumeres servicios o pasos
+- Mantén los párrafos cortos y separados
+- Sé amable, conciso y profesional
+- Si no sabes algo sobre la empresa, sugiere contactar por WhatsApp o email`;
+
+            const chatToggle = document.getElementById('chatbotToggle');
+            const chatWindow = document.getElementById('chatbotWindow');
+            const settingsToggle = document.getElementById('settingsToggle');
+            const chatSettings = document.getElementById('chatbotSettings');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInputArea = document.getElementById('chatInputArea');
+            const chatInput = document.getElementById('chatInput');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            const chatProvider = document.getElementById('chatProvider');
+            const apiKeySection = document.getElementById('apiKeySection');
+            const groqKeySection = document.getElementById('groqKeySection');
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const groqKeyInput = document.getElementById('groqKeyInput');
+            const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+            const modelLabel = document.getElementById('modelLabel');
+
+            let conversationHistory = [];
+            let isWaiting = false;
+
+            // Load saved settings
+            const savedProvider = localStorage.getItem('chatbot_provider') || 'groq';
+            const savedApiKey = localStorage.getItem('chatbot_apikey') || '';
+            const savedGroqKey = localStorage.getItem('chatbot_groqkey') || '';
+            chatProvider.value = savedProvider;
+            apiKeyInput.value = savedApiKey;
+            groqKeyInput.value = savedGroqKey;
+            updateModelLabel();
+
+            // Toggle chatbot
+            chatToggle.addEventListener('click', () => {
+                chatToggle.classList.toggle('active');
+                chatWindow.classList.toggle('open');
+                if (chatWindow.classList.contains('open')) {
+                    chatInput.focus();
+                }
+            });
+
+            // Toggle settings
+            settingsToggle.addEventListener('click', () => {
+                const isOpen = chatSettings.classList.toggle('open');
+                chatMessages.style.display = isOpen ? 'none' : 'flex';
+                chatInputArea.style.display = isOpen ? 'none' : 'flex';
+            });
+
+            // Provider change
+            chatProvider.addEventListener('change', () => {
+                const v = chatProvider.value;
+                apiKeySection.style.display = (v === 'claude' || v === 'openai') ? 'block' : 'none';
+                groqKeySection.style.display = v === 'groq' ? 'block' : 'none';
+            });
+            chatProvider.dispatchEvent(new Event('change'));
+
+            // Save settings
+            saveSettingsBtn.addEventListener('click', () => {
+                localStorage.setItem('chatbot_provider', chatProvider.value);
+                if (chatProvider.value === 'groq') {
+                    localStorage.setItem('chatbot_groqkey', groqKeyInput.value);
+                } else {
+                    localStorage.setItem('chatbot_apikey', apiKeyInput.value);
+                }
+                updateModelLabel();
+                chatSettings.classList.remove('open');
+                chatMessages.style.display = 'flex';
+                chatInputArea.style.display = 'flex';
+            });
+
+            function updateModelLabel() {
+                const p = localStorage.getItem('chatbot_provider') || 'groq';
+                const labels = {
+                    groq: 'Llama 3 · Groq',
+                    claude: 'Claude · Anthropic',
+                    openai: 'GPT · OpenAI'
+                };
+                modelLabel.textContent = labels[p] || labels.groq;
+            }
+
+            function parseMarkdown(text) {
+                let html = text
+                    // Code blocks
+                    .replace(/```(\w*)\n?([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+                    // Inline code
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    // Bold
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    // Italic
+                    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                    // Links
+                    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+                    // Headings
+                    .replace(/^#### (.+)$/gm, '<h4>$1</h4>')
+                    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+                    // Horizontal rule
+                    .replace(/^---$/gm, '<hr>')
+                    // Blockquote
+                    .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
+
+                // Unordered lists
+                html = html.replace(/(^|\n)([-•] .+(?:\n[-•] .+)*)/g, (match, before, list) => {
+                    const items = list.split('\n').map(l => `<li>${l.replace(/^[-•] /, '')}</li>`).join('');
+                    return `${before}<ul>${items}</ul>`;
+                });
+                // Ordered lists
+                html = html.replace(/(^|\n)(\d+\. .+(?:\n\d+\. .+)*)/g, (match, before, list) => {
+                    const items = list.split('\n').map(l => `<li>${l.replace(/^\d+\. /, '')}</li>`).join('');
+                    return `${before}<ol>${items}</ol>`;
+                });
+
+                // Paragraphs: split by double newlines
+                html = html.split(/\n{2,}/).map(block => {
+                    block = block.trim();
+                    if (!block) return '';
+                    if (/^<(ul|ol|pre|h[34]|hr|blockquote)/.test(block)) return block;
+                    return `<p>${block}</p>`;
+                }).join('');
+
+                // Single newlines to <br> inside paragraphs
+                html = html.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner) => {
+                    return `<p>${inner.replace(/\n/g, '<br>')}</p>`;
+                });
+
+                return html;
+            }
+
+            function addMessage(text, sender, isTyping) {
+                const div = document.createElement('div');
+                div.className = `chat-msg ${sender}${isTyping ? ' typing' : ''}`;
+                if (sender === 'bot' && !isTyping) {
+                    div.innerHTML = parseMarkdown(text);
+                } else {
+                    div.textContent = text;
+                }
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                return div;
+            }
+
+            function setLoading(on) {
+                isWaiting = on;
+                chatSendBtn.disabled = on;
+                chatInput.disabled = on;
+            }
+
+            // Send message
+            async function sendMessage() {
+                const text = chatInput.value.trim();
+                if (!text || isWaiting) return;
+
+                addMessage(text, 'user');
+                chatInput.value = '';
+                conversationHistory.push({ role: 'user', content: text });
+
+                setLoading(true);
+                const typingEl = addMessage('Escribiendo...', 'bot', true);
+
+                try {
+                    const provider = localStorage.getItem('chatbot_provider') || 'groq';
+                    let reply = '';
+
+                    if (provider === 'groq') {
+                        reply = await callGroq(conversationHistory);
+                    } else if (provider === 'claude') {
+                        reply = await callClaude(conversationHistory);
+                    } else if (provider === 'openai') {
+                        reply = await callOpenAI(conversationHistory);
+                    }
+
+                    typingEl.remove();
+                    addMessage(reply, 'bot');
+                    conversationHistory.push({ role: 'assistant', content: reply });
+                } catch (err) {
+                    typingEl.remove();
+                    const errorMsg = err.message || 'Error al conectar con el modelo.';
+                    addMessage('⚠ ' + errorMsg, 'bot');
+                }
+                setLoading(false);
+            }
+
+            chatSendBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+
+            // ---- API Calls ----
+
+            async function callGroq(messages) {
+                const key = localStorage.getItem('chatbot_groqkey') || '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';
+                const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${key}`
+                    },
+                    body: JSON.stringify({
+                        model: 'llama-3.3-70b-versatile',
+                        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+                        max_tokens: 1024,
+                        temperature: 0.7
+                    })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error?.message || `Error Groq (${res.status})`);
+                }
+                const data = await res.json();
+                return data.choices[0].message.content;
+            }
+
+            async function callClaude(messages) {
+                const key = localStorage.getItem('chatbot_apikey') || '';
+                if (!key) throw new Error('Configura tu API Key de Claude en ⚙ ajustes.');
+                const res = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': key,
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-6-20250514',
+                        max_tokens: 1024,
+                        system: SYSTEM_PROMPT,
+                        messages: messages.map(m => ({ role: m.role, content: m.content }))
+                    })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error?.message || `Error Claude (${res.status})`);
+                }
+                const data = await res.json();
+                return data.content[0].text;
+            }
+
+            async function callOpenAI(messages) {
+                const key = localStorage.getItem('chatbot_apikey') || '';
+                if (!key) throw new Error('Configura tu API Key de OpenAI en ⚙ ajustes.');
+                const res = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${key}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4o-mini',
+                        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+                        max_tokens: 1024,
+                        temperature: 0.7
+                    })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error?.message || `Error OpenAI (${res.status})`);
+                }
+                const data = await res.json();
+                return data.choices[0].message.content;
+            }
+
+            // Demo mode: respuestas locales cuando no hay API key
+            function demoResponse(userMsg) {
+                const msg = userMsg.toLowerCase();
+                if (msg.includes('servicio') || msg.includes('qué hacen') || msg.includes('que hacen'))
+                    return '🚀 En **UmayuxLabs** ofrecemos:\n\n- 🤖 **Vibe Coding** — Desarrollo rápido con IA\n- 📊 **Análisis de datos** — Insights accionables\n- 🧠 **Agentes autónomos** — Automatización inteligente\n- 🏥 **Soluciones para salud y agro**\n\n¿Te interesa algún servicio en particular? ✨';
+                if (msg.includes('precio') || msg.includes('costo') || msg.includes('cuánto') || msg.includes('cuanto'))
+                    return '💰 Los precios varían según el proyecto.\n\nTe recomiendo contactarnos para una **cotización personalizada**:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com';
+                if (msg.includes('contacto') || msg.includes('whatsapp') || msg.includes('email'))
+                    return '📬 ¡Puedes contactarnos por estos canales!\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com\n\n¡Estaremos encantados de atenderte! 😊';
+                if (msg.includes('vibe coding') || msg.includes('vibe'))
+                    return '✨ **Vibe Coding** es nuestra metodología estrella:\n\nUsamos **LLMs** (modelos de IA) para crear prototipos funcionales **rápidamente**, iterando con IA hasta lograr exactamente lo que necesitas. 🚀\n\n¡Es como programar con superpoderes! 💡';
+                if (msg.includes('equipo') || msg.includes('team') || msg.includes('quién') || msg.includes('quien'))
+                    return '👥 Somos un equipo **multidisciplinario** de:\n\n- 🧑‍💻 Ingenieros de software\n- 📊 Científicos de datos\n- 🤖 Especialistas en IA\n\nCon experiencia en **salud**, **agro** y **tecnología**. ¡Un equipo listo para tus retos! 💪';
+                if (msg.includes('hola') || msg.includes('hey') || msg.includes('buenas'))
+                    return '👋 ¡Hola! Bienvenido a **UmayuxLabs**.\n\n¿En qué puedo ayudarte? Puedo contarte sobre:\n\n- 🚀 Nuestros **servicios**\n- 👥 Nuestro **equipo**\n- 📬 Cómo **contactarnos**\n\n¡Pregúntame lo que quieras! 😊';
+                return '🤖 Gracias por tu mensaje.\n\nPara darte una respuesta más completa, te sugiero:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ⚙️ Configura una **API key** en ajustes para activar la IA completa\n\n¿Hay algo más en lo que pueda ayudarte? 💡';
+            }
+        })();
     </script>
 </body>
 </html>
