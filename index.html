@@ -443,6 +443,48 @@
             transition: opacity 0.2s;
         }
         .chatbot-settings .save-settings-btn:hover { opacity: 0.9; }
+
+        /* Mobile responsive chatbot */
+        @media (max-width: 480px) {
+            .chatbot-btn {
+                bottom: 16px;
+                right: 16px;
+                width: 50px;
+                height: 50px;
+            }
+            .chatbot-btn svg { width: 24px; height: 24px; }
+            .chatbot-window {
+                bottom: 0;
+                right: 0;
+                width: 100vw;
+                max-width: 100vw;
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            .chatbot-header {
+                padding: 14px 16px;
+                padding-top: env(safe-area-inset-top, 14px);
+            }
+            .chatbot-messages {
+                padding: 12px;
+            }
+            .chatbot-input-area {
+                padding: 10px 12px;
+                padding-bottom: env(safe-area-inset-bottom, 10px);
+            }
+            .chatbot-input-area input {
+                font-size: 16px; /* Prevents iOS zoom on focus */
+            }
+            .chat-msg {
+                max-width: 90%;
+                font-size: 14px;
+            }
+            .chatbot-settings {
+                padding: 14px;
+            }
+        }
     </style>
 </head>
 <body class="text-white overflow-x-hidden grid-pattern">
