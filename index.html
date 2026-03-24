@@ -463,8 +463,8 @@
                 width: 50px;
                 height: 50px;
             }
-            .chatbot-btn.active { display: none; }
             .chatbot-btn svg { width: 24px; height: 24px; }
+            .chatbot-btn.active { display: none; }
             .chatbot-close-header { display: block; }
             .chatbot-window {
                 bottom: 0;
@@ -488,7 +488,7 @@
                 padding-bottom: env(safe-area-inset-bottom, 10px);
             }
             .chatbot-input-area input {
-                font-size: 16px; /* Prevents iOS zoom on focus */
+                font-size: 16px;
             }
             .chat-msg {
                 max-width: 90%;
@@ -817,6 +817,33 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- VozIA SOP -->
+                <a href="https://voziahealth.netlify.app/" target="_blank" class="glow-card rounded-2xl p-6 sm:p-8 lg:col-span-3 reveal group cursor-pointer" style="border-bottom: 2px solid rgba(236,72,153,0.4); background: linear-gradient(135deg, rgba(236,72,153,0.05), rgba(139,92,246,0.05), rgba(0,240,255,0.03));">
+                    <div class="flex flex-col sm:flex-row items-start gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-pink/20 to-neon-violet/20 flex items-center justify-center text-3xl">
+                                🎙️
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="text-[10px] px-3 py-1 rounded-full bg-neon-pink/10 text-neon-pink font-semibold uppercase tracking-widest">IA en Salud &middot; Piloto activo</span>
+                                <span class="text-[10px] px-3 py-1 rounded-full bg-green-400/10 text-green-400 font-semibold uppercase tracking-widest">Live</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold mb-2">VozIA SOP &mdash; Tu voz puede revelar lo que tu cuerpo no dice</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Plataforma de tamizaje no invasivo que analiza <span class="text-white font-medium">61 biomarcadores vocales</span> con inteligencia artificial para detectar riesgo de <span class="text-white font-medium">S&iacute;ndrome de Ovario Poliqu&iacute;stico (SOP)</span>. Solo requiere 60 segundos de voz desde tu celular. Basado en investigaci&oacute;n cient&iacute;fica sobre la relaci&oacute;n entre testosterona y cambios en la frecuencia vocal.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Deep Learning</span>
+                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Procesamiento de Se&ntilde;ales</span>
+                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Biomarcadores Vocales</span>
+                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">FemTech</span>
+                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">SaMD</span>
+                            </div>
+                            <span class="text-sm font-semibold text-neon-pink group-hover:text-white transition-colors">Probar demo en vivo &rarr;</span>
+                        </div>
+                    </div>
+                </a>
+
                 <!-- NLP -->
                 <div class="glow-card rounded-2xl p-6 sm:p-8 lg:row-span-2 reveal">
                     <div class="flex items-center gap-3 mb-5">
