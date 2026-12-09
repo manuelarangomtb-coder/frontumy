@@ -61,8 +61,11 @@ strong{font-weight:600;color:var(--ink)}
 @keyframes fade{to{opacity:1}}
 
 .partners{border-top:1px solid var(--ink)}
-.partners .wrap{padding-block:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 48px}
-.partners span:not(.lab){font-size:22px;font-weight:600;letter-spacing:-.02em}
+.partners .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:28px clamp(40px,7vw,112px)}
+.partners .lab{color:var(--lab);margin-bottom:12px}
+.pnames{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 40px}
+.pnames span{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.pnames small{font-size:15px;color:var(--mut)}
 
 /* Sections */
 .sec{border-top:1px solid var(--ink)}
@@ -98,6 +101,67 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
 .dark .it:first-child{padding-top:0;border-top:0}.dark .it:last-child{padding-bottom:0}
 .dark .it p{margin-top:6px}
 .dark .it p:not(.lab){font-size:16px;color:var(--line)}
+
+/* Técnicas de especialización */
+.tech{margin-top:64px}
+.tech h3.big{max-width:820px;font-size:clamp(26px,3vw,40px);line-height:1.08;letter-spacing:-.03em}
+.tech .lead{margin-top:16px}
+.tech .why{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.tech .why .lab{color:var(--lab);margin-bottom:10px}
+.tech .why p:not(.lab){font-size:16px}
+.anywhere{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:22px clamp(20px,3vw,32px)}
+.anywhere h3{flex:1 1 300px;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:13px}
+.chips span{border:1px solid var(--ink);border-radius:999px;padding:7px 14px;background:#fff;white-space:nowrap}
+.chips .ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips i{font-style:normal;color:var(--blue);align-self:center}
+
+/* Ciclo de desarrollo */
+.pipe{margin-top:40px}
+.phases{margin-top:44px}
+.phase{display:grid;grid-template-columns:84px minmax(0,1.55fr) minmax(0,1fr);gap:20px 40px;padding:40px 0;border-top:1px solid var(--ink)}
+.phase .n{font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:.85;color:var(--blue)}
+.phase .lab{color:var(--lab)}
+.phase h3{margin-top:8px;font-size:clamp(24px,2.5vw,34px);line-height:1.08;letter-spacing:-.025em}
+.phase .d{margin-top:14px;font-size:17px;line-height:1.6;color:var(--mut)}
+.phase ul{margin-top:14px;padding:0;list-style:none;display:grid;gap:10px}
+.phase li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.5;color:var(--mut)}
+.phase li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--blue)}
+.phase code{font-family:var(--mono);font-size:.86em;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink);white-space:nowrap}
+.phase strong{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-direction:column;gap:12px;align-self:start}
+.meta>div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.meta p:not(.lab){margin-top:6px;font-size:15.5px;line-height:1.45}
+.meta .gate{border-color:var(--ink);box-shadow:5px 5px 0 var(--blue)}
+.meta .gate .lab{color:var(--blue)}
+.pass{position:relative;z-index:1;height:0;display:flex;align-items:flex-start;padding-left:124px}
+.pass span{transform:translateY(-50%);font-family:var(--mono);font-size:13px;background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px}
+@media (max-width:900px){.phase{grid-template-columns:1fr;gap:16px;padding:36px 0}.phase .n{font-size:48px}.pass{padding-left:0}}
+
+.own-head{margin-top:64px;border-radius:6px}
+.own-head+.rows{margin-top:20px}
+.own{display:block;white-space:nowrap;margin-top:8px;color:var(--blue)}
+.own::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:1px}
+
+/* Por qué */
+.manifesto{margin-top:28px;max-width:980px;font-size:clamp(30px,4.2vw,60px);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+.manifesto+.lead{max-width:700px;font-size:clamp(18px,1.5vw,21px)}
+.stats{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.stats>div{padding:26px 24px 26px 0}
+.stats b{display:block;font-size:clamp(48px,6vw,88px);font-weight:600;line-height:.9;letter-spacing:-.05em;color:var(--blue)}
+.stats span{display:block;margin-top:12px;max-width:260px;font-size:16px;line-height:1.45;color:var(--mut)}
+.reasons{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.reason{background:#fff;border:1px solid var(--ink);border-radius:6px;padding:clamp(22px,2.4vw,32px);transition:transform .25s,box-shadow .25s}
+.reason:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--blue)}
+.reason .lab{color:var(--blue)}
+.reason h3{margin-top:14px;font-size:clamp(21px,1.9vw,26px);line-height:1.12;letter-spacing:-.02em}
+.reason p:not(.lab){margin-top:12px;font-size:16px;line-height:1.55;color:var(--mut)}
+.close{margin-top:52px;background:var(--ink);color:var(--line);border-radius:6px;box-shadow:8px 8px 0 var(--blue);padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px}
+.close>div:first-child{flex:1 1 420px;min-width:0}
+.close .q{color:#fff;font-size:clamp(28px,3.4vw,46px);font-weight:600;line-height:1.04;letter-spacing:-.03em}
+.close .q span{color:#A9B4FF}
+.close p:not(.q){margin-top:16px;max-width:560px;font-size:17px;line-height:1.55}
+.close .cta{margin-top:0}
 
 .two{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px}
 .two>div{border-top:1px solid var(--ink);padding-top:18px}
@@ -141,11 +205,39 @@ footer{background:var(--ink);color:var(--line)}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 footer .b{color:#fff}
 
+/* Agentes */
+.agents{margin-top:48px;background:#fff;border:1px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--blue);overflow:hidden}
+.agents-top{padding:clamp(24px,4vw,52px)}
+.agents-row{margin-top:clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px}
+.agents-row>*{flex:1 1 360px;min-width:0}
+.badge{display:inline-block;background:var(--blue);color:#fff;padding:7px 14px;border-radius:999px}
+.agents h3.big{margin-top:20px;max-width:800px;font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.04em}
+.agents p.t{font-size:18px;line-height:1.55;color:var(--mut)}
+.agents .cta{margin-top:28px}
+.agents svg{display:block;width:100%;height:auto}
+.agents svg text{font-family:var(--sans);font-size:19px;font-weight:600;fill:var(--ink)}
+.agents svg text.m{font-family:var(--mono);font-size:13.5px;font-weight:400;fill:var(--lab)}
+.agents svg text.w{fill:#fff}
+.agents svg text.wm{font-family:var(--mono);font-size:13.5px;font-weight:400;fill:#A9B4FF}
+.flow{stroke-dasharray:5 7;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:1px;background:var(--line);border-top:1px solid var(--ink)}
+.agents-grid>div{background:#fff;padding:clamp(22px,3vw,34px)}
+.agents-grid .lab{color:var(--blue)}
+.agents-grid h3{margin-top:14px}
+.agents-grid p:not(.lab){margin-top:10px;font-size:16px;line-height:1.55;color:var(--mut)}
+.agents-foot{background:var(--ink);color:var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,52px)}
+.agents-foot>*{flex:1 1 340px;min-width:0}
+.agents-foot .q{color:#fff;font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.1;letter-spacing:-.025em}
+.agents-foot .q span{color:#A9B4FF}
+.agents-foot p:not(.q){font-size:16px;line-height:1.55}
+
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .reveal{opacity:1;transform:none;transition:none}
+ .flow{animation:none}
  .fig .curve,.fig .dots,.live::before{animation:none;stroke-dashoffset:0;opacity:1}
 }
 
@@ -217,6 +309,7 @@ footer .b{color:#fff}
             <div class="links" id="navLinks">
                 <a href="#servicios">Servicios</a>
                 <a href="#proceso">Proceso</a>
+                <a href="#desarrollo">Desarrollo</a>
                 <a href="#demos">Demos</a>
                 <a href="#equipo">Equipo</a>
                 <a class="pill" href="#contacto">Contacto</a>
@@ -251,8 +344,14 @@ footer .b{color:#fff}
     <!-- ========== PARTNERS ========== -->
     <div class="partners">
         <div class="wrap">
-            <span class="lab" style="color:var(--lab)">Partners &amp; colaboradores</span>
-            <span>Fedesoft</span> <span>GATACA</span> <span>PepeGanga</span> <span>Globaltek Development</span>
+            <div>
+                <p class="lab">Clientes que han confiado en nosotros</p>
+                <div class="pnames"><span>GATACA</span> <span>PepeGanga</span> <span>Globaltek Development</span></div>
+            </div>
+            <div>
+                <p class="lab">Aliado institucional</p>
+                <div class="pnames"><span>Fedesoft</span> <small>Federación Colombiana de la Industria de Software y TI</small></div>
+            </div>
         </div>
     </div>
 
@@ -263,6 +362,51 @@ footer .b{color:#fff}
             <div class="main">
                 <h2 class="reveal">Aplicaciones de la Inteligencia Artificial</h2>
                 <p class="lead reveal">Soluciones que combinan matemática, programación y ciencia de datos para resolver problemas complejos.</p>
+                <div class="agents reveal" id="agentes">
+                    <div class="agents-top">
+                        <span class="lab badge">Agentes de IA</span>
+                            <h3 class="big">Agentes que construyen, mantienen y automatizan. <span class="blue">Sin quemar millones de tokens.</span></h3>
+                        <div class="agents-row">
+                        <div>
+                            <p class="t">Somos expertos en acompañar a nuestros clientes en la <strong>construcción y administración de agentes</strong>: para desarrollar software nuevo desde cero, para mantener cualquier aplicación existente y para automatizar los procesos de tu empresa.</p>
+                            <div class="cta"><a class="btn btn-blue" href="#contacto">Hablemos de tus agentes →</a></div>
+                        </div>
+                        <figure>
+                            <svg viewBox="0 0 580 320" role="img" aria-label="Umy Studio recibe una tarea y la reparte entre varios agentes, eligiendo para cada una el modelo adecuado al menor costo">
+                                <g fill="none" stroke="#1D3BFF" stroke-width="1.8">
+                                    <path class="flow" d="M92 160H140"/>
+                                    <path class="flow" d="M310 160C340 160 326 40 356 40"/>
+                                    <path class="flow" d="M310 160C338 160 330 120 356 120"/>
+                                    <path class="flow" d="M310 160C338 160 330 200 356 200"/>
+                                    <path class="flow" d="M310 160C340 160 326 280 356 280"/>
+                                </g>
+                                <rect x="4" y="130" width="88" height="60" rx="4" fill="#F3F4F6" stroke="#0B0F19"/>
+                                <text x="48" y="167" text-anchor="middle">Tarea</text>
+                                <rect x="140" y="104" width="170" height="112" rx="4" fill="#0B0F19"/>
+                                <text class="w" x="225" y="158" text-anchor="middle">Umy Studio</text>
+                                <text class="wm" x="225" y="181" text-anchor="middle">sincroniza agentes</text>
+                                <g fill="#1D3BFF"><circle cx="362" cy="40" r="7"/><circle cx="362" cy="120" r="7"/><circle cx="362" cy="200" r="7"/></g>
+                                <circle cx="362" cy="280" r="7" fill="#0B0F19"/>
+                                <text x="382" y="38">Modelo ligero</text><text class="m" x="382" y="58">tareas simples · $</text>
+                                <text x="382" y="118">Modelo intermedio</text><text class="m" x="382" y="138">tareas habituales · $$</text>
+                                <text x="382" y="198">Modelo avanzado</text><text class="m" x="382" y="218">solo si hace falta · $$$</text>
+                                <text x="382" y="278">Modelo propio</text><text class="m" x="382" y="298">en tu infraestructura</text>
+                            </svg>
+                            <figcaption class="lab" style="margin-top:14px;color:var(--lab)">Fig. 2 — Cada tarea, al modelo adecuado</figcaption>
+                        </figure>
+                        </div>
+                    </div>
+                    <div class="agents-grid">
+                        <div><p class="lab">A.1 — Plataforma propia</p><h3>Umy Studio</h3><p>Nuestra plataforma sincroniza varios agentes para lograr un desarrollo óptimo y elige, tarea por tarea, entre los modelos y proveedores necesarios de más bajo costo. Así no pagas un modelo de gama alta por una tarea que no lo necesita. Y también puedes usarla en tus propios desarrollos.</p></div>
+                        <div><p class="lab">A.2 — Software</p><h3>Desarrollo y mantenimiento con agentes</h3><p>Construimos y administramos agentes que desarrollan software nuevo, desde cero, y que mantienen cualquier aplicación que ya tengas en operación.</p></div>
+                        <div><p class="lab">A.3 — Automatización</p><h3>Agentes para cualquier proceso</h3><p>Creamos agentes para cualquier proceso que quieras crear o automatizar dentro de tu empresa, diseñados para generar valor y no sobrecostos.</p></div>
+                        <div><p class="lab">A.4 — Privacidad</p><h3>Tu modelo, en tu infraestructura</h3><p>¿No quieres tus datos en la nube de un proveedor? Dejamos un modelo exclusivo para ti en la infraestructura que elijas. Y vamos más allá: lo convertimos en un modelo único, especializado en tu negocio y potenciado con su día a día.</p></div>
+                    </div>
+                    <div class="agents-foot">
+                        <p class="q">Agentes e IA no son solo <span>Claude u OpenAI.</span></p>
+                        <p>Hay una gran cantidad de modelos que funcionan muy bien por un costo muy inferior, y nuestra plataforma puede usarlos. Hemos visto empresas quemar millones de tokens para lograr lo mismo: aplicamos esos aprendizajes para evitar sobrecostos y generar valor con IA.</p>
+                    </div>
+                </div>
                 <div class="rows">
                     <div class="row reveal"><p class="lab k n">1.1</p><h3>Big Data</h3><p class="txt">Procesamiento y análisis de grandes volúmenes de datos con arquitecturas escalables y optimizadas.</p></div>
                     <div class="row reveal"><p class="lab k n">1.2</p><h3>Inteligencia Artificial</h3><p class="txt">Deep Learning, NLP, Visión Artificial, Sistemas de Recomendación y modelos predictivos avanzados.</p></div>
@@ -280,24 +424,30 @@ footer .b{color:#fff}
             <div class="side"><p class="lab blue">02 — Metodología</p></div>
             <div class="main">
                 <h2 class="reveal">Nuestro Proceso</h2>
+                <p class="lead reveal">Seis pasos para convertir un modelo en un <strong>especialista único para cada cliente</strong>: entrenado con sus datos, alineado con su negocio y desplegado donde decida.</p>
                 <div class="steps reveal">
                     <div class="step"><span class="lab">01</span><h3>Evaluación</h3><p>Preliminar</p></div>
                     <div class="step"><span class="lab">02</span><h3>ETL</h3><p>Extracción · Transformación · Carga</p></div>
                     <div class="step"><span class="lab">03</span><h3>Selección</h3><p>de Modelos</p></div>
-                    <div class="step"><span class="lab">04</span><h3>Entrenamiento</h3><p>de Modelos</p></div>
+                    <div class="step"><span class="lab">04</span><h3>Entrenamiento</h3><p>y extensión del modelo</p></div>
                     <div class="step"><span class="lab">05</span><h3>Validación</h3><p>&amp; Testing</p></div>
-                    <div class="step"><span class="lab">06</span><h3>Despliegue</h3><p>Producción</p></div>
+                    <div class="step"><span class="lab">06</span><h3>Despliegue</h3><p>Donde el cliente elija</p></div>
                 </div>
-                <div class="dark reveal">
-                    <div style="flex:1 1 380px">
-                        <p class="lab">Evolución del desarrollo</p>
-                        <h3 class="big">Del Código Tradicional al Vibe Coding</h3>
-                        <p class="t">Aprovechamos el poder de los últimos LLMs para implementar <strong>Spec-Driven Development</strong>. En una sola reunión, pasamos del desafío al prototipo funcional.</p>
+                <div class="tech reveal">
+                    <p class="lab blue">Entrenamiento y extensión</p>
+                    <h3 class="big" style="margin-top:14px">Un modelo que conoce su negocio, no solo el idioma.</h3>
+                    <p class="lead">Partimos del modelo que mejor se ajusta al caso y lo llevamos más lejos con las técnicas que hoy dan mejores resultados en producción. Las combinamos según el problema, no según la moda.</p>
+                    <div class="why">
+                        <div><p class="lab">T.1 — Conocimiento</p><h3>RAG avanzado</h3><p>Conectamos el modelo a los documentos y datos de la empresa con búsqueda híbrida, re-ranking, GraphRAG y RAG agéntico: respuestas actualizadas y con fuentes.</p></div>
+                        <div><p class="lab">T.2 — Comportamiento</p><h3>Fine-tuning eficiente</h3><p>Con adaptadores LoRA y QLoRA ajustamos el vocabulario, el formato y el criterio del dominio sin reentrenar el modelo completo.</p></div>
+                        <div><p class="lab">T.3 — Costo</p><h3>Destilación</h3><p>Transferimos la capacidad de un modelo grande a uno pequeño (SLM), más rápido y económico de operar en su infraestructura.</p></div>
+                        <div><p class="lab">T.4 — Contexto</p><h3>Ingeniería de contexto</h3><p>Instrucciones, memoria y herramientas diseñadas para que el modelo reciba exactamente la información que necesita en cada tarea.</p></div>
+                        <div><p class="lab">T.5 — Datos</p><h3>Datos de entrenamiento</h3><p>Curamos los datos del cliente y, cuando hacen falta más ejemplos, los complementamos con datos sintéticos validados.</p></div>
+                        <div><p class="lab">T.6 — Confianza</p><h3>Evaluación continua</h3><p>Medimos el modelo con casos reales del negocio y reglas de seguridad (guardrails), antes y después de salir a producción.</p></div>
                     </div>
-                    <div style="flex:1 1 320px">
-                        <div class="it"><h3>Evolución Instantánea</h3><p class="lab">Software generativo</p></div>
-                        <div class="it"><h3>Génesis 10x</h3><p class="lab">Nacimiento ágil</p></div>
-                        <div class="it"><h3>Agentes Autónomos</h3><p>Software que razona y optimiza procesos manuales.</p></div>
+                    <div class="anywhere">
+                        <h3>El resultado: un modelo funcionando, suyo, desplegado donde quiera.</h3>
+                        <div class="chips"><span>Nube pública</span><span>Nube privada</span><span>On-premise</span><span>Infraestructura propia</span></div>
                     </div>
                 </div>
                 <div class="two reveal">
@@ -308,10 +458,93 @@ footer .b{color:#fff}
         </div>
     </section>
 
+    <!-- ========== DESARROLLO ========== -->
+    <section id="desarrollo" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">03 — Desarrollo</p></div>
+            <div class="main">
+                <h2 class="reveal">Del requerimiento al despliegue</h2>
+                <p class="lead reveal">Un ciclo de desarrollo guiado por especificaciones y ejecutado por agentes. Cada fase deja un entregable versionado y pasa por una compuerta de revisión antes de avanzar: nada llega a producción sin trazabilidad.</p>
+                <div class="chips pipe reveal" aria-hidden="true">
+                    <span>Requerimientos</span><i>→</i><span>RFC</span><i>→</i><span class="ok">PR ✓</span><i>→</i><span>specs.md</span><i>→</i><span>feature/nombre-cambio</span><i>→</i><span>Pruebas · cobertura &gt; 95 %</span><i>→</i><span class="ok">PR ✓</span><i>→</i><span>Release</span><i>→</i><span>Deploy</span>
+                </div>
+                <div class="phases">
+                    <div class="phase reveal">
+                        <div class="n">1</div>
+                        <div>
+                            <p class="lab">Fase 1</p>
+                            <h3>Requerimientos y diseño</h3>
+                            <p class="d">Acompañamos al cliente a refinar sus requerimientos hasta que sean claros, acotados y verificables. Cuando el caso lo amerita, un agente de IA experto en arquitectura apoya la elaboración del diagrama de arquitectura y diseño. Todo se consolida en un <strong>RFC breve</strong>.</p>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">Entregable</p><p>RFC versionado en el repositorio de documentos.</p></div>
+                            <div class="gate"><p class="lab">Compuerta de revisión</p><p>Pull request del RFC, revisado por un agente o por un humano según la complejidad.</p></div>
+                        </div>
+                    </div>
+                    <div class="pass" aria-hidden="true"><span>✓ RFC aprobado</span></div>
+                    <div class="phase reveal">
+                        <div class="n">2</div>
+                        <div>
+                            <p class="lab">Fase 2</p>
+                            <h3>Especificaciones</h3>
+                            <p class="d">Con el RFC aprobado, redactamos las especificaciones: documentos detallados y bien descritos, generalmente en archivos <code>.md</code>, que definen con precisión qué se va a construir. Son la fuente de verdad para los agentes que codifican.</p>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">Entregable</p><p>Especificaciones en Markdown, versionadas junto al RFC.</p></div>
+                        </div>
+                    </div>
+                    <div class="pass" aria-hidden="true"><span>✓ Especificaciones listas</span></div>
+                    <div class="phase reveal">
+                        <div class="n">3</div>
+                        <div>
+                            <p class="lab">Fase 3</p>
+                            <h3>Codificación y pruebas</h3>
+                            <p class="d">A partir de aquí el proceso está automatizado:</p>
+                            <ul>
+                                <li>Se crea una rama de Git <code>feature/nombre-cambio</code> y el agente empieza a codificar.</li>
+                                <li>Si el desarrollo es complejo, <strong>Umy Studio</strong> crea dinámicamente los agentes necesarios y los coordina.</li>
+                                <li>Se generan los casos de prueba y se valida una cobertura de código superior al <strong>95 %</strong>.</li>
+                                <li>Se abre un pull request con el cambio completo.</li>
+                            </ul>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">Entregable</p><p>Código, pruebas y pull request en <code>feature/nombre-cambio</code>.</p></div>
+                            <div class="gate"><p class="lab">Compuerta de revisión</p><p>Umy Studio analiza el pull request de forma independiente. Según la criticidad, lo aprueba o deja sus notas para que lo valide un humano.</p></div>
+                        </div>
+                    </div>
+                    <div class="pass" aria-hidden="true"><span>✓ Pull request aprobado</span></div>
+                    <div class="phase reveal">
+                        <div class="n">4</div>
+                        <div>
+                            <p class="lab">Fase 4</p>
+                            <h3>Release y despliegue</h3>
+                            <p class="d">Con el pull request aprobado se genera la release y se ejecuta el despliegue. Este paso se adapta a cada empresa: su tamaño, su infraestructura y la criticidad de sus sistemas definen el camino a producción.</p>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">Entregable</p><p>Release publicada y cambio en producción.</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dark reveal">
+                    <div style="flex:1 1 380px">
+                        <p class="lab">Evolución del desarrollo</p>
+                        <h3 class="big">Del desarrollo en la terminal al desarrollo agéntico</h3>
+                        <p class="t"><strong>El humano define. Los agentes codifican.</strong> Las personas ponen el criterio: qué se construye, por qué y con qué estándares. Los agentes, coordinados por Umy Studio, se encargan del código, las pruebas y la revisión, y solo escalan a un humano cuando la criticidad lo exige.</p>
+                    </div>
+                    <div style="flex:1 1 320px">
+                        <div class="it"><h3>El humano define</h3><p class="lab">Requerimientos · RFC · Especificaciones</p></div>
+                        <div class="it"><h3>Los agentes codifican</h3><p class="lab">Rama · Código · Pruebas · Pull request</p></div>
+                        <div class="it"><h3>La plataforma verifica</h3><p>Revisión independiente de cada cambio, con supervisión humana donde importa.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ========== DEMOS ========== -->
     <section id="demos" class="sec">
         <div class="wrap">
-            <div class="side"><p class="lab blue">03 — Capacidades</p></div>
+            <div class="side"><p class="lab blue">04 — Capacidades</p></div>
             <div class="main">
                 <h2 class="reveal">Demos &amp; Proyectos</h2>
                 <p class="lead reveal">NLP, Visión Artificial, Chatbots, Realidad Virtual y Sistemas de Recomendación.</p>
@@ -331,18 +564,23 @@ footer .b{color:#fff}
                         <span class="go">Explorar la plataforma →</span>
                     </a>
                 </div>
+                <div class="agents-foot own-head reveal">
+                    <div><p class="lab" style="color:#A9B4FF">Hecho con modelos propios</p>
+                        <p class="q" style="margin-top:14px">Otros conectan una API. <span>Nosotros entrenamos el modelo.</span></p></div>
+                    <p>Hoy muchos resuelven estos problemas llamando a Claude o a Codex. Nosotros los resolvimos con <strong style="color:#fff">modelos propios</strong>, diseñados y entrenados por nuestro equipo, y con buenos resultados. Ahí está la diferencia de UmayuxLabs: entendemos el modelo por dentro, no dependemos de un proveedor y los datos se quedan con el cliente.</p>
+                </div>
                 <div class="rows">
-                    <div class="row reveal"><p class="lab k">NLP</p><h3>Clasificación de Texto</h3>
+                    <div class="row reveal"><p class="lab k">NLP<span class="own">Modelos propios</span></p><h3>Clasificación de Texto</h3>
                         <div class="nlp">
-                            <div><b>Análisis de Polaridad</b><span>Sentimiento positivo, negativo o neutro en textos.</span></div>
+                            <div><b>Análisis de Polaridad</b><span>Clasificadores propios de sentimiento positivo, negativo o neutro.</span></div>
                             <div><b>Análisis de Toxicidad</b><span>Detección de contenido tóxico y ofensivo.</span></div>
                             <div><b>Análisis de Emoción</b><span>Identificación de emociones en texto.</span></div>
                             <div><b>Categorización</b><span>Categorías bancarias, tienda virtual, productos.</span></div>
                         </div>
                     </div>
-                    <div class="row reveal"><p class="lab k">Computer Vision</p><h3>Detección de Objetos</h3><div class="txt"><p>Algoritmos de Machine Learning para identificar objetos en imágenes con alto grado de precisión.</p><p class="lab tags">YOLO · CNN · Transfer Learning</p></div></div>
-                    <div class="row reveal"><p class="lab k">Conversational AI</p><h3>Chatbot Inteligente</h3><div class="txt"><p>Chatbots para responder preguntas frecuentes y asistir clientes en entidades bancarias y más.</p></div></div>
-                    <div class="row reveal"><p class="lab k">NLP Challenge</p><h3>MeLi Challenge</h3><div class="txt"><p>Categorización de +5000 productos en Español y Portugués usando FastText, StarSpace y TensorFlow.</p><p class="lab tags">FastText · TensorFlow · Embeddings</p></div></div>
+                    <div class="row reveal"><p class="lab k">Computer Vision<span class="own">Modelo propio</span></p><h3>Detección de Objetos</h3><div class="txt"><p>Modelos de visión entrenados por nuestro equipo para identificar objetos en imágenes con alto grado de precisión.</p><p class="lab tags">YOLO · CNN · Transfer Learning</p></div></div>
+                    <div class="row reveal"><p class="lab k">Conversational AI<span class="own">Modelo propio</span></p><h3>Chatbot Inteligente</h3><div class="txt"><p>Chatbots con modelos de lenguaje propios, entrenados para responder preguntas frecuentes y asistir clientes en entidades bancarias y más.</p></div></div>
+                    <div class="row reveal"><p class="lab k">NLP Challenge<span class="own">Modelo propio</span></p><h3>MeLi Challenge</h3><div class="txt"><p>Clasificador propio que categoriza más de 5000 productos en español y portugués, construido con FastText, StarSpace y TensorFlow.</p><p class="lab tags">FastText · TensorFlow · Embeddings</p></div></div>
                     <div class="row reveal"><p class="lab k">VR / AR</p><h3>Slickline &amp; Realidad Virtual</h3><div class="txt"><p>Visualización 3D y simulación de operaciones en pozos petroleros con tecnología VR/AR.</p></div></div>
                 </div>
             </div>
@@ -352,15 +590,28 @@ footer .b{color:#fff}
     <!-- ========== VALOR AGREGADO ========== -->
     <section class="sec">
         <div class="wrap">
-            <div class="side"><p class="lab blue">04 — Valor agregado</p></div>
+            <div class="side"><p class="lab blue">05 — Valor agregado</p></div>
             <div class="main">
                 <h2 class="reveal">¿Por qué UmayuxLabs?</h2>
-                <p class="quote reveal">No somos una caja negra. Combinamos profundo conocimiento matemático con programación de alto nivel para crear soluciones óptimas y transparentes.</p>
-                <div class="why reveal">
-                    <div><h3>Conocimiento Especializado</h3><p>Matemática + Programación = Desarrollo óptimo, no solo caja negra.</p></div>
-                    <div><h3>Red de Expertos</h3><p>Visión artificial, deep learning, neurociencias para proyectos especiales.</p></div>
-                    <div><h3>Cloud &amp; On-Premise</h3><p>Despliegue flexible según tus necesidades de infraestructura.</p></div>
-                    <div><h3>Arquitectura de Software para IA</h3><p>Buenas prácticas para sistemas robustos, escalables y mantenibles.</p></div>
+                <p class="manifesto reveal">No somos una caja negra. <span class="blue">Somos quienes la abren.</span></p>
+                <p class="lead reveal">Cualquiera puede conectar una API. Nosotros combinamos matemática profunda con ingeniería de software para construir IA que usted entiende, controla y puede pagar: transparente en cómo decide, medida en lo que cuesta y suya en donde corre.</p>
+                <div class="stats reveal">
+                    <div><b>2019</b><span>Construyendo IA aplicada desde antes del auge de la IA generativa.</span></div>
+                    <div><b>5</b><span>Fundadores con PhD y MSc en IA, matemáticas, estadística y computación.</span></div>
+                    <div><b>2</b><span>Productos propios en vivo que puede probar hoy: VozIA SOP y Cómo lo hago.</span></div>
+                </div>
+                <div class="reasons">
+                    <div class="reason reveal"><p class="lab">R.1 — Ciencia</p><h3>Entendemos el modelo por dentro</h3><p>Matemática + programación. Por eso podemos explicar por qué un modelo responde lo que responde, ajustarlo y mejorarlo, en lugar de esperar a que el proveedor lo haga.</p></div>
+                    <div class="reason reveal"><p class="lab">R.2 — Modelos propios</p><h3>Un especialista en su negocio</h3><p>Entrenamos y extendemos modelos con sus datos hasta convertirlos en expertos de su operación. No revendemos una API genérica.</p></div>
+                    <div class="reason reveal"><p class="lab">R.3 — Costos</p><h3>Cada tarea, al modelo adecuado</h3><p>Con Umy Studio elegimos modelo y proveedor tarea por tarea. Hemos visto empresas quemar millones de tokens; aplicamos esos aprendizajes para que a usted no le pase.</p></div>
+                    <div class="reason reveal"><p class="lab">R.4 — Control</p><h3>Sus datos, su infraestructura</h3><p>Nube u on-premise: desplegamos donde usted decida. Si no quiere sus datos en la nube de un tercero, el modelo corre en su casa.</p></div>
+                    <div class="reason reveal"><p class="lab">R.5 — Ingeniería</p><h3>Del prototipo a producción</h3><p>Arquitectura de software para IA: especificaciones, pruebas con cobertura superior al 95 % y revisión de cada cambio. Sistemas robustos, escalables y mantenibles.</p></div>
+                    <div class="reason reveal"><p class="lab">R.6 — Equipo</p><h3>Una red de expertos detrás</h3><p>Visión artificial, deep learning y neurociencias: sumamos al especialista correcto cuando el proyecto lo exige.</p></div>
+                </div>
+                <div class="close reveal">
+                    <div><p class="q">Cuéntenos su reto. <span>Le decimos cómo lo resolveríamos.</span></p>
+                        <p>Qué se puede hacer con IA, con qué modelo y por qué. Una conversación directa con quienes construyen, no con un intermediario.</p></div>
+                    <div class="cta"><a class="btn btn-white" href="#contacto">Hablemos →</a><a class="btn btn-ghost" href="https://wa.me/573125574868" target="_blank" rel="noopener">WhatsApp →</a></div>
                 </div>
             </div>
         </div>
@@ -369,16 +620,16 @@ footer .b{color:#fff}
     <!-- ========== EQUIPO ========== -->
     <section id="equipo" class="sec">
         <div class="wrap">
-            <div class="side"><p class="lab blue">05 — Equipo</p></div>
+            <div class="side"><p class="lab blue">06 — Equipo</p></div>
             <div class="main">
                 <h2 class="reveal">Fundadores &amp; Expertos</h2>
                 <p class="lead reveal">5 miembros fundadores con PhD y MSc en IA, matemáticas, cloud computing y más.</p>
                 <div class="rows">
                     <div class="row person reveal"><img src="imagenes/Gustavo Arango.png" alt="Gustavo Arango" loading="lazy"><h3>Gustavo Arango</h3><p class="lab deg">PhD</p><p class="txt">IA, Deep Learning, Cloud Computing, Bioinformática</p></div>
-                    <div class="row person reveal"><img src="imagenes/ManuelArango.png" alt="Manuel Arango" loading="lazy"><h3>Manuel Arango</h3><p class="lab deg">Ing. Esp.</p><p class="txt">Arquitecto de Software</p></div>
-                    <div class="row person reveal"><img src="imagenes/Miguel Arango.png" alt="Miguel Arango" loading="lazy"><h3>Miguel Arango</h3><p class="lab deg">PhD</p><p class="txt">Applied Statistics, Mathematical Modelling, Agronomy</p></div>
+                    <div class="row person reveal"><img src="imagenes/ManuelArango.png" alt="Manuel Arango" loading="lazy"><h3>Manuel Arango</h3><p class="lab deg">Ing. Esp.</p><p class="txt">Transformación tecnológica impulsada por IA · Liderazgo de ingeniería y equipos · Arquitectura de plataformas y sistemas distribuidos a gran escala · Eficiencia operativa y de costos</p></div>
+                    <div class="row person reveal"><img src="imagenes/Miguel Arango.png" alt="Miguel Arango" loading="lazy"><h3>Miguel Arango</h3><p class="lab deg">PhD</p><p class="txt">Estadística aplicada, modelamiento matemático, agronomía</p></div>
                     <div class="row person reveal"><img src="imagenes/Miguel Duque.png" alt="Miguel Duque" loading="lazy"><h3>Miguel Duque</h3><p class="lab deg">MSc</p><p class="txt">Proyectos, Finanzas, Innovación</p></div>
-                    <div class="row person reveal"><img src="imagenes/Sebastian García.png" alt="Sebastian Garcia" loading="lazy"><h3>Sebastian Garcia</h3><p class="lab deg">MSc</p><p class="txt">Machine Learning, Computer Graphics, VR/AR, Bioinformática</p></div>
+                    <div class="row person reveal"><img src="imagenes/Sebastian García.png" alt="Sebastian Garcia" loading="lazy"><h3>Sebastian Garcia</h3><p class="lab deg">PhD</p><p class="txt">Investigador en IA con dominio avanzado de modelamiento probabilístico y matemático · Deep Learning, modelos generativos profundos, LLM aplicados a biología, bioinformática estructural</p></div>
                     <div class="row person reveal"><span class="plus" aria-hidden="true">+</span><h3>Red de Apoyo</h3><p class="lab deg">On-demand</p><p class="txt">Programadores, diseñadores y especialistas en áreas como detección de Parkinson en voz.</p></div>
                 </div>
             </div>
@@ -388,7 +639,7 @@ footer .b{color:#fff}
     <!-- ========== CONTACTO ========== -->
     <section id="contacto" class="contact">
         <div class="wrap">
-            <p class="lab">06 — Contacto</p>
+            <p class="lab">07 — Contacto</p>
             <h2 class="reveal">¿Listo para darle valor a tus datos?</h2>
             <p class="t">Cuéntanos tu idea o proyecto. Te asesoramos y lo hacemos realidad con inteligencia artificial.</p>
             <div class="cta">
@@ -507,7 +758,8 @@ footer .b{color:#fff}
 - Lema: "Le damos valor a sus datos"
 - Combinamos **ciencias computacionales**, **matemática aplicada** e **inteligencia artificial** para transformar datos en soluciones de alto impacto
 - Empresa altamente especializada con equipo de nivel doctoral (PhD) y maestría (MSc)
-- Partners y colaboradores: Fedesoft, GATACA, PepeGanga, Globaltek Development
+- Clientes que han confiado en nosotros: GATACA, PepeGanga, Globaltek Development
+- Aliado institucional: Fedesoft (Federación Colombiana de la Industria de Software y TI)
 
 ## Servicios principales
 - **Big Data**: Procesamiento y análisis de grandes volúmenes de datos con arquitecturas escalables
@@ -515,8 +767,13 @@ footer .b{color:#fff}
 - **Ciencias Computacionales**: Arquitectura de software para IA, despliegue en la nube y on-premise
 - **Matemática Aplicada & Modelamiento**: Modelos estadísticos, redes neuronales en cascada y clasificadores de alto rendimiento. Vamos más allá de la caja negra
 - **Soluciones a la Medida**: Asesoría e implementación de ideas o módulos que requieran IA
-- **Vibe Coding**: Metodología de desarrollo rápido usando LLMs con Spec-Driven Development. En una sola reunión pasamos del desafío al prototipo funcional
+- **Desarrollo agéntico**: Pasamos del desarrollo en la terminal al desarrollo agéntico: el humano define (requerimientos, RFC, especificaciones) y los agentes codifican, prueban y revisan, coordinados por Umy Studio; solo se escala a un humano cuando la criticidad lo exige
 - **Agentes Autónomos**: Software que razona y optimiza procesos manuales
+- **Modelo especialista por cliente**: Nuestro proceso (evaluación, ETL, selección, entrenamiento, validación y despliegue) convierte un modelo en un especialista único para cada cliente. Lo entrenamos y extendemos con RAG avanzado (búsqueda híbrida, GraphRAG, RAG agéntico), fine-tuning eficiente (LoRA/QLoRA), destilación a modelos pequeños, ingeniería de contexto, datos sintéticos y evaluación continua. El cliente lo despliega donde quiera: nube, on-premise o infraestructura propia
+- **Ciclo de desarrollo con agentes**: Fase 1, requerimientos y diseño (RFC breve en un repositorio de documentos, revisado vía pull request por un agente o un humano según la complejidad). Fase 2, especificaciones detalladas en archivos .md. Fase 3, codificación automatizada en una rama feature/nombre-cambio (Umy Studio crea dinámicamente los agentes necesarios), casos de prueba, cobertura de código superior al 95 % y pull request que Umy Studio analiza por aparte y aprueba o escala a un humano según la criticidad. Fase 4, release y despliegue, adaptados a cada empresa
+- **Agentes de IA**: Somos expertos en construir y administrar agentes para desarrollo de software nuevo desde cero, mantenimiento de cualquier aplicación y automatización de cualquier proceso de la empresa
+- **Umy Studio**: Plataforma propia que sincroniza varios agentes y elige, tarea por tarea, entre los modelos y proveedores necesarios de más bajo costo, para evitar sobrecostos en tokens. El cliente también puede usarla en sus desarrollos. Agentes e IA no son solo Claude u OpenAI: hay muchos modelos que funcionan muy bien por un costo muy inferior
+- **Modelos privados**: Si el cliente no quiere sus datos en la nube de un proveedor, dejamos un modelo exclusivo en la infraestructura que elija y podemos especializarlo en su negocio
 
 ## Áreas de impacto
 - 🏥 **Salud**: Soluciones de IA aplicadas al sector salud
@@ -533,10 +790,10 @@ footer .b{color:#fff}
 
 ## Equipo de alto nivel científico
 - **Gustavo Arango** (PhD) — Especialista en IA, Deep Learning, Cloud Computing y Bioinformática
-- **Manuel Arango** (Ing. Esp.) — Arquitecto de Software
-- **Miguel Arango** (PhD) — Especialista en Applied Statistics, Mathematical Modelling y Agronomy
+- **Manuel Arango** (Ing. Esp.) — Transformación tecnológica impulsada por IA · Liderazgo de ingeniería y equipos · Arquitectura de plataformas y sistemas distribuidos a gran escala · Eficiencia operativa y de costos
+- **Miguel Arango** (PhD) — Especialista en estadística aplicada, modelamiento matemático y agronomía
 - **Miguel Duque** (MSc) — Especialista en Proyectos, Finanzas e Innovación
-- **Sebastián García** (MSc) — Especialista en Machine Learning, Computer Graphics, VR/AR y Bioinformática
+- **Sebastián García** (PhD) — Investigador en IA con dominio avanzado de modelamiento probabilístico y matemático · Deep Learning, modelos generativos profundos, LLM aplicados a biología, bioinformática estructural
 
 ## Contacto
 - 📧 Email: contacto@umayuxlabs.com
@@ -819,13 +1076,13 @@ footer .b{color:#fff}
             function demoResponse(userMsg) {
                 const msg = userMsg.toLowerCase();
                 if (msg.includes('servicio') || msg.includes('qué hacen') || msg.includes('que hacen'))
-                    return '🚀 En **UmayuxLabs** ofrecemos:\n\n- 🤖 **Vibe Coding** — Desarrollo rápido con IA\n- 📊 **Análisis de datos** — Insights accionables\n- 🧠 **Agentes autónomos** — Automatización inteligente\n- 🏥 **Soluciones para salud y agro**\n\n¿Te interesa algún servicio en particular? ✨';
+                    return '🚀 En **UmayuxLabs** ofrecemos:\n\n- 🤖 **Desarrollo agéntico** — El humano define, los agentes codifican\n- 📊 **Análisis de datos** — Insights accionables\n- 🧠 **Agentes autónomos** — Automatización inteligente\n- 🏥 **Soluciones para salud y agro**\n\n¿Te interesa algún servicio en particular? ✨';
                 if (msg.includes('precio') || msg.includes('costo') || msg.includes('cuánto') || msg.includes('cuanto'))
                     return '💰 Los precios varían según el proyecto.\n\nTe recomiendo contactarnos para una **cotización personalizada**:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com';
                 if (msg.includes('contacto') || msg.includes('whatsapp') || msg.includes('email'))
                     return '📬 ¡Puedes contactarnos por estos canales!\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com\n\n¡Estaremos encantados de atenderte! 😊';
-                if (msg.includes('vibe coding') || msg.includes('vibe'))
-                    return '✨ **Vibe Coding** es nuestra metodología estrella:\n\nUsamos **LLMs** (modelos de IA) para crear prototipos funcionales **rápidamente**, iterando con IA hasta lograr exactamente lo que necesitas. 🚀\n\n¡Es como programar con superpoderes! 💡';
+                if (msg.includes('vibe') || msg.includes('agéntico') || msg.includes('agentico') || msg.includes('agente'))
+                    return '✨ **Desarrollo agéntico** es nuestra forma de construir software:\n\n**El humano define** (requerimientos, RFC y especificaciones) y **los agentes codifican**, prueban y revisan, coordinados por nuestra plataforma **Umy Studio**. 🚀\n\nSolo se escala a un humano cuando la criticidad lo exige. 💡';
                 if (msg.includes('equipo') || msg.includes('team') || msg.includes('quién') || msg.includes('quien'))
                     return '👥 Somos un equipo **multidisciplinario** de:\n\n- 🧑‍💻 Ingenieros de software\n- 📊 Científicos de datos\n- 🤖 Especialistas en IA\n\nCon experiencia en **salud**, **agro** y **tecnología**. ¡Un equipo listo para tus retos! 💪';
                 if (msg.includes('hola') || msg.includes('hey') || msg.includes('buenas'))
