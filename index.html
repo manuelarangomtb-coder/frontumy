@@ -1,1124 +1,399 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UmayuxLabs — Le damos valor a sus datos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="UmayuxLabs: Big Data, Inteligencia Artificial y Matemática Aplicada. Combinamos ciencias computacionales, matemática aplicada e inteligencia artificial para transformar datos en soluciones de alto impacto.">
+    <link rel="icon" href="imagenes/logos/logo1.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { 'inter': ['Inter', 'sans-serif'] },
-                    colors: {
-                        deep: { 900: '#030014', 800: '#070525', 700: '#0a0a2e' },
-                        neon: { cyan: '#00f0ff', violet: '#8b5cf6', pink: '#ec4899', blue: '#3b82f6', yellow: '#FFFF00' }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * { font-family: 'Inter', sans-serif; }
-        body { background: #030014; }
+:root{--bg:#F3F4F6;--ink:#0B0F19;--blue:#1D3BFF;--mut:#374151;--lab:#4B5563;--line:#C9CDD6;--sans:'Inter Tight',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,figure{margin:0}
+strong{font-weight:600;color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.lab{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.blue{color:var(--blue)}
+.btn{display:inline-block;font-weight:600;padding:16px 28px;border-radius:999px;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}.btn-blue:hover{background:var(--ink);border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.btn-white{background:#fff;border-color:#fff;color:var(--ink)}.btn-white:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-ghost{border-color:#fff;color:#fff}.btn-ghost:hover{background:#fff;color:var(--ink)}
 
-        .gradient-text {
-            background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ec4899, #00f0ff);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 4s ease infinite;
-        }
-        .gradient-text-gold {
-            background: linear-gradient(135deg, #FFFF00, #00f0ff, #FFFF00);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 4s ease infinite;
-        }
-        .yellow-glow {
-            text-shadow: 0 0 20px rgba(255, 255, 0, 0.15), 0 0 40px rgba(255, 255, 0, 0.05);
-        }
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(243,244,246,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.links{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:500}
+.links a:not(.pill){padding:12px 0;transition:color .2s}.links a:not(.pill):hover{color:var(--blue)}
+.pill{background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;transition:background .2s}.pill:hover{background:var(--blue)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:820px){
+ .menu-btn{display:flex}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--ink);padding:8px clamp(20px,4vw,48px) 20px}
+ .links.open{display:flex}
+ .links a:not(.pill){padding:14px 0;border-bottom:1px solid var(--line)}
+ .pill{margin-top:16px;text-align:center}
+}
 
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .glass-strong {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
+/* Hero */
+.hero{padding-block:clamp(40px,6vw,88px)}
+.hero h1{margin-top:28px;font-size:clamp(52px,10.5vw,168px);line-height:.88;letter-spacing:-.055em;font-weight:600}
+.hero-row{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 64px}
+.hero-row>*{flex:1 1 440px;min-width:0}
+.hero-lead{max-width:540px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--mut)}
+.cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--lab)}
+.fig .curve{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.2s .5s cubic-bezier(.6,0,.2,1) forwards}
+.fig .dots{opacity:0;animation:fade 1s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
 
-        .glow-card {
-            position: relative;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glow-card::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: inherit;
-            padding: 1px;
-            background: linear-gradient(135deg, transparent, rgba(0, 240, 255, 0), transparent);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            transition: all 0.5s ease;
-        }
-        .glow-card:hover::before {
-            background: linear-gradient(135deg, #00f0ff, #8b5cf6, #ec4899);
-        }
-        .glow-card:hover {
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateY(-4px);
-            box-shadow: 0 0 40px rgba(0, 240, 255, 0.08), 0 0 80px rgba(139, 92, 246, 0.05);
-        }
+.partners{border-top:1px solid var(--ink)}
+.partners .wrap{padding-block:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 48px}
+.partners span:not(.lab){font-size:22px;font-weight:600;letter-spacing:-.02em}
 
-        .slider-track {
-            display: flex;
-            animation: scroll 25s linear infinite;
-            width: max-content;
-        }
-        .slider-track:hover { animation-play-state: paused; }
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .client-logo {
-            filter: grayscale(100%) brightness(0.6);
-            transition: all 0.4s ease;
-        }
-        .client-logo:hover {
-            filter: grayscale(0%) brightness(1);
-            transform: scale(1.05);
-        }
+/* Sections */
+.sec{border-top:1px solid var(--ink)}
+.sec>.wrap{padding-block:clamp(56px,8vw,120px);display:flex;flex-wrap:wrap;gap:32px 48px}
+.side{flex:0 0 200px}
+.side .lab{position:sticky;top:104px}
+.main{flex:999 1 560px;min-width:0}
+h2{font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:-.035em;font-weight:600}
+h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.lead{margin-top:22px;max-width:620px;font-size:19px;line-height:1.5;color:var(--mut)}
+.rows{margin-top:48px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-top:1px solid var(--line);transition:border-color .2s}
+.row:hover{border-top-color:var(--ink)}
+.row .txt{flex:2 1 360px;font-size:17px;line-height:1.55;color:var(--mut)}
+.row h3{flex:1 1 220px}
+.row .k{flex:0 0 170px;color:var(--lab);padding-top:5px}
+.row .k.n{flex-basis:44px}
 
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.15;
-            animation: float 8s ease-in-out infinite;
-            pointer-events: none;
-        }
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -30px) scale(1.05); }
-            66% { transform: translate(-20px, 20px) scale(0.95); }
-        }
+.steps{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px 0}
+.step{border-top:2px solid var(--ink);padding:16px 16px 0 0}
+.step::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--blue);margin-top:-23px}
+.step .lab{display:block;margin-top:18px;color:var(--lab)}
+.step h3{margin-top:8px;font-size:20px}
+.step p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--mut)}
 
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+.dark{margin-top:56px;background:var(--ink);color:var(--bg);border-radius:6px;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:36px 56px}
+.dark>div{min-width:0}
+.dark .lab{color:#A9B4FF}
+.dark h3.big{margin-top:16px;font-size:clamp(28px,3.2vw,44px);line-height:1.05;letter-spacing:-.03em}
+.dark p.t{margin-top:18px;font-size:17px;line-height:1.55;color:var(--line)}
+.dark strong{color:#fff}
+.dark .it{padding:20px 0;border-top:1px solid #374151}
+.dark .it:first-child{padding-top:0;border-top:0}.dark .it:last-child{padding-bottom:0}
+.dark .it p{margin-top:6px}
+.dark .it p:not(.lab){font-size:16px;color:var(--line)}
 
-        .pulse-ring {
-            animation: pulseRing 2s ease-out infinite;
-        }
-        @keyframes pulseRing {
-            0% { box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.3); }
-            100% { box-shadow: 0 0 0 20px rgba(255, 255, 0, 0); }
-        }
+.two{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px}
+.two>div{border-top:1px solid var(--ink);padding-top:18px}
+.two p:not(.lab){margin-top:12px;font-size:17px;line-height:1.55;color:var(--mut)}
 
-        .nav-blur {
-            background: rgba(3, 0, 20, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
+.demos{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
+.demo{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:clamp(24px,3vw,36px);transition:transform .25s,box-shadow .25s}
+.demo:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--blue)}
+.demo .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--lab)}
+.live{color:var(--blue)}
+.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.demo .tt{font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.1;letter-spacing:-.025em}
+.demo .ds{font-size:16px;line-height:1.55;color:var(--mut)}
+.demo .tg{color:var(--lab);line-height:1.7}
+.demo .go{margin-top:auto;color:var(--blue);font-weight:600;font-size:17px}
+.nlp{flex:2 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px}
+.nlp b{display:block;font-weight:600;font-size:16px}
+.nlp span{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:var(--mut)}
+.row .tags{margin-top:8px;color:var(--blue)}
 
-        .neon-underline { position: relative; }
-        .neon-underline::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #00f0ff, #8b5cf6);
-            transition: width 0.3s ease;
-        }
-        .neon-underline:hover::after { width: 100%; }
+.quote{margin-top:22px;max-width:760px;font-size:clamp(22px,2.4vw,32px);line-height:1.3;letter-spacing:-.02em}
+.why{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 40px}
+.why>div{border-top:2px solid var(--blue);padding-top:18px}
+.why h3{font-size:20px}
+.why p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--mut)}
 
-        .grid-pattern {
-            background-image:
-                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-            background-size: 60px 60px;
-        }
+.person{align-items:center}
+.person img,.person .plus{flex:0 0 60px;width:60px;height:60px;border-radius:50%;object-fit:cover}
+.person img{filter:grayscale(1);transition:filter .3s}
+.person:hover img{filter:none}
+.person .plus{border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px}
+.person h3{flex:1 1 200px}
+.person .deg{flex:0 0 90px;color:var(--blue)}
 
-        .scroll-indicator { animation: bounce 2s ease-in-out infinite; }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(10px); }
-        }
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{padding-block:clamp(64px,9vw,140px)}
+.contact h2{margin-top:24px;font-size:clamp(44px,8vw,128px);line-height:.92;letter-spacing:-.05em}
+.contact p.t{margin-top:28px;max-width:560px;font-size:20px;line-height:1.5}
+footer{background:var(--ink);color:var(--line)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer .b{color:#fff}
 
-        .team-avatar {
-            background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(139,92,246,0.2));
-        }
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none;transition:none}
+ .fig .curve,.fig .dots,.live::before{animation:none;stroke-dashoffset:0;opacity:1}
+}
 
-        /* Particle canvas */
-        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-
-        /* ---- Chatbot Styles ---- */
-        .chatbot-btn {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 1000;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00f0ff, #8b5cf6);
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
-            transition: all 0.3s ease;
-        }
-        .chatbot-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 50px rgba(0, 240, 255, 0.5);
-        }
-        .chatbot-btn svg { width: 28px; height: 28px; fill: #030014; }
-        .chatbot-btn .close-icon { display: none; }
-        .chatbot-btn.active .chat-icon { display: none; }
-        .chatbot-btn.active .close-icon { display: block; }
-
-        .chatbot-window {
-            position: fixed;
-            bottom: 92px;
-            right: 24px;
-            z-index: 999;
-            width: 370px;
-            max-width: calc(100vw - 32px);
-            height: 520px;
-            max-height: calc(100vh - 120px);
-            border-radius: 16px;
-            background: rgba(7, 5, 37, 0.95);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(0, 240, 255, 0.15);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 0 60px rgba(0, 240, 255, 0.1), 0 20px 60px rgba(0, 0, 0, 0.5);
-            animation: chatSlideUp 0.3s ease;
-        }
-        .chatbot-window.open { display: flex; }
-        @keyframes chatSlideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .chatbot-header {
-            padding: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .chatbot-header-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .chatbot-header-dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: #00f0ff;
-            box-shadow: 0 0 8px #00f0ff;
-            animation: pulseBot 2s ease infinite;
-        }
-        @keyframes pulseBot {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-        .chatbot-header h4 {
-            font-size: 14px;
-            font-weight: 600;
-            margin: 0;
-        }
-        .chatbot-header span.model-label {
-            font-size: 11px;
-            color: rgba(255,255,255,0.4);
-        }
-
-        .chatbot-settings-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            color: rgba(255,255,255,0.4);
-            transition: color 0.2s;
-        }
-        .chatbot-settings-btn:hover { color: #00f0ff; }
-
-        .chatbot-messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(0,240,255,0.2) transparent;
-        }
-        .chatbot-messages::-webkit-scrollbar { width: 4px; }
-        .chatbot-messages::-webkit-scrollbar-track { background: transparent; }
-        .chatbot-messages::-webkit-scrollbar-thumb { background: rgba(0,240,255,0.2); border-radius: 4px; }
-
-        .chat-msg {
-            max-width: 85%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 13px;
-            line-height: 1.6;
-            word-wrap: break-word;
-        }
-        .chat-msg p { margin: 0 0 8px 0; }
-        .chat-msg p:last-child { margin-bottom: 0; }
-        .chat-msg strong { color: #00f0ff; font-weight: 600; }
-        .chat-msg em { color: rgba(255,255,255,0.7); font-style: italic; }
-        .chat-msg ul, .chat-msg ol { margin: 6px 0; padding-left: 18px; }
-        .chat-msg li { margin-bottom: 4px; }
-        .chat-msg code {
-            background: rgba(0,240,255,0.1);
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-family: monospace;
-            color: #00f0ff;
-        }
-        .chat-msg pre {
-            background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 8px;
-            padding: 10px;
-            overflow-x: auto;
-            margin: 8px 0;
-        }
-        .chat-msg pre code {
-            background: none;
-            padding: 0;
-            color: #e0e0e0;
-        }
-        .chat-msg h3, .chat-msg h4 {
-            font-size: 13px;
-            font-weight: 700;
-            color: white;
-            margin: 8px 0 4px 0;
-        }
-        .chat-msg hr {
-            border: none;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            margin: 8px 0;
-        }
-        .chat-msg a {
-            color: #00f0ff;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-        .chat-msg blockquote {
-            border-left: 2px solid #8b5cf6;
-            padding-left: 10px;
-            margin: 6px 0;
-            color: rgba(255,255,255,0.6);
-        }
-        .chat-msg.user {
-            align-self: flex-end;
-            background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(139,92,246,0.15));
-            border: 1px solid rgba(0,240,255,0.2);
-            color: #e0e0e0;
-        }
-        .chat-msg.bot {
-            align-self: flex-start;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            color: #c0c0c0;
-        }
-        .chat-msg.bot.typing {
-            color: rgba(255,255,255,0.4);
-            font-style: italic;
-        }
-
-        .chatbot-input-area {
-            padding: 12px 16px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            display: flex;
-            gap: 8px;
-        }
-        .chatbot-input-area input {
-            flex: 1;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            padding: 10px 12px;
-            color: white;
-            font-size: 13px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .chatbot-input-area input:focus {
-            border-color: rgba(0,240,255,0.4);
-        }
-        .chatbot-input-area input::placeholder { color: rgba(255,255,255,0.3); }
-        .chatbot-input-area button {
-            background: linear-gradient(135deg, #00f0ff, #8b5cf6);
-            border: none;
-            border-radius: 8px;
-            width: 40px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.2s;
-        }
-        .chatbot-input-area button:disabled { opacity: 0.4; cursor: not-allowed; }
-        .chatbot-input-area button svg { width: 18px; height: 18px; fill: #030014; }
-
-        /* Settings panel */
-        .chatbot-settings {
-            display: none;
-            padding: 16px;
-            flex-direction: column;
-            gap: 12px;
-            flex: 1;
-            overflow-y: auto;
-        }
-        .chatbot-settings.open { display: flex; }
-        .chatbot-settings label {
-            font-size: 12px;
-            color: rgba(255,255,255,0.6);
-            font-weight: 500;
-        }
-        .chatbot-settings select,
-        .chatbot-settings input[type="password"] {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            padding: 8px 12px;
-            color: white;
-            font-size: 13px;
-            outline: none;
-            width: 100%;
-        }
-        .chatbot-settings select option { background: #070525; color: white; }
-        .chatbot-settings .settings-note {
-            font-size: 11px;
-            color: rgba(255,255,255,0.3);
-            line-height: 1.4;
-        }
-        .chatbot-settings .save-settings-btn {
-            padding: 8px 16px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #00f0ff, #8b5cf6);
-            border: none;
-            color: #030014;
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        .chatbot-settings .save-settings-btn:hover { opacity: 0.9; }
-
-        .chatbot-close-header {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            color: rgba(255,255,255,0.4);
-            transition: color 0.2s;
-        }
-        .chatbot-close-header:hover { color: #ec4899; }
-
-        /* Mobile responsive chatbot */
-        @media (max-width: 480px) {
-            .chatbot-btn {
-                bottom: 16px;
-                right: 16px;
-                width: 50px;
-                height: 50px;
-            }
-            .chatbot-btn svg { width: 24px; height: 24px; }
-            .chatbot-btn.active { display: none; }
-            .chatbot-close-header { display: block; }
-            .chatbot-window {
-                bottom: 0;
-                right: 0;
-                width: 100vw;
-                max-width: 100vw;
-                height: 100vh;
-                max-height: 100vh;
-                border-radius: 0;
-                border: none;
-            }
-            .chatbot-header {
-                padding: 14px 16px;
-                padding-top: env(safe-area-inset-top, 14px);
-            }
-            .chatbot-messages {
-                padding: 12px;
-            }
-            .chatbot-input-area {
-                padding: 10px 12px;
-                padding-bottom: env(safe-area-inset-bottom, 10px);
-            }
-            .chatbot-input-area input {
-                font-size: 16px;
-            }
-            .chat-msg {
-                max-width: 90%;
-                font-size: 14px;
-            }
-            .chatbot-settings {
-                padding: 14px;
-            }
-        }
+/* Chatbot */
+.chatbot-btn{position:fixed;bottom:24px;right:24px;z-index:1000;width:60px;height:60px;border-radius:50%;border:0;background:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(11,15,25,.25);transition:background .2s,transform .2s}
+.chatbot-btn:hover{background:var(--blue);transform:scale(1.06)}
+.chatbot-btn svg{width:26px;height:26px;fill:#fff}
+.chatbot-btn .close-icon{display:none}
+.chatbot-btn.active .chat-icon{display:none}
+.chatbot-btn.active .close-icon{display:block}
+.chatbot-window{position:fixed;bottom:100px;right:24px;z-index:999;width:380px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 130px);background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:10px;box-shadow:0 24px 60px rgba(11,15,25,.22);display:none;flex-direction:column;overflow:hidden}
+.chatbot-window.open{display:flex}
+.chatbot-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--ink);color:#fff}
+.chatbot-header-left{display:flex;align-items:center;gap:10px}
+.chatbot-header-dot{width:9px;height:9px;border-radius:50%;background:#7C8CFF;animation:pulse 2s infinite}
+.chatbot-header h4{margin:0;font-size:15px;font-weight:600}
+.chatbot-header .model-label{font-family:var(--mono);font-size:11px;color:#A9B4FF}
+.chatbot-settings-btn,.chatbot-close-header{background:none;border:0;cursor:pointer;padding:6px;color:var(--line)}
+.chatbot-settings-btn:hover,.chatbot-close-header:hover{color:#fff}
+.chatbot-close-header{display:none}
+.chatbot-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.55;overflow-wrap:break-word}
+.chat-msg p{margin:0 0 8px}.chat-msg p:last-child{margin-bottom:0}
+.chat-msg ul,.chat-msg ol{margin:6px 0;padding-left:18px}.chat-msg li{margin-bottom:4px}
+.chat-msg code{font-family:var(--mono);font-size:12px;background:var(--bg);padding:1px 5px;border-radius:4px}
+.chat-msg pre{background:var(--ink);color:#fff;border-radius:8px;padding:10px;overflow-x:auto;margin:8px 0}
+.chat-msg pre code{background:none;padding:0;color:inherit}
+.chat-msg h3,.chat-msg h4{font-size:14px;font-weight:700;margin:8px 0 4px}
+.chat-msg hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.chat-msg a{color:var(--blue);text-decoration:underline}
+.chat-msg blockquote{border-left:2px solid var(--blue);padding-left:10px;margin:6px 0;color:var(--mut)}
+.chat-msg.user{align-self:flex-end;background:var(--blue);color:#fff}
+.chat-msg.user strong{color:#fff}
+.chat-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.chat-msg.bot.typing{color:var(--lab);font-style:italic}
+.chatbot-input-area{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;background:#fff}
+.chatbot-input-area input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.chatbot-input-area input:focus{border-color:var(--blue)}
+.chatbot-input-area button{flex:0 0 42px;height:42px;border-radius:50%;border:0;background:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chatbot-input-area button:disabled{opacity:.4;cursor:not-allowed}
+.chatbot-input-area button svg{width:18px;height:18px;fill:#fff}
+.chatbot-settings{display:none;padding:16px;flex-direction:column;gap:12px;flex:1;overflow-y:auto}
+.chatbot-settings.open{display:flex}
+.chatbot-settings label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chatbot-settings select,.chatbot-settings input[type="password"]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.chatbot-settings .settings-note{margin-top:6px;font-size:12px;line-height:1.4;color:var(--lab)}
+.chatbot-settings .save-settings-btn{padding:12px 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.chatbot-settings .save-settings-btn:hover{background:var(--blue)}
+@media (max-width:480px){
+ .chatbot-btn{bottom:16px;right:16px;width:52px;height:52px}
+ .chatbot-btn.active{display:none}
+ .chatbot-close-header{display:block}
+ .chatbot-window{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ .chatbot-header{padding-top:max(14px,env(safe-area-inset-top))}
+ .chatbot-input-area{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .chatbot-input-area input{font-size:16px}
+}
     </style>
 </head>
-<body class="text-white overflow-x-hidden grid-pattern">
-
-    <!-- Particle background -->
-    <canvas id="particles"></canvas>
+<body>
 
     <!-- ========== NAVIGATION ========== -->
-    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <div class="flex items-center gap-2">
-                    <img src="imagenes/logos/logo1.png" alt="UmayuxLabs" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover">
-                    <span class="text-lg sm:text-xl font-bold tracking-tight">Umayux<span class="text-neon-cyan">Labs</span></span>
-                </div>
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#servicios" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Servicios</a>
-                    <a href="#proceso" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Proceso</a>
-                    <a href="#demos" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Demos</a>
-                    <a href="#equipo" class="text-sm text-gray-400 hover:text-white neon-underline transition-colors">Equipo</a>
-                    <a href="#contacto" class="px-5 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-neon-cyan/20 to-neon-violet/20 border border-neon-cyan/30 hover:border-neon-cyan/60 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] transition-all duration-300">Contacto</a>
-                </div>
-                <button id="menuBtn" class="md:hidden p-2 text-gray-400 hover:text-white">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-            <div id="mobileMenu" class="hidden md:hidden pb-4 space-y-2">
-                <a href="#servicios" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Servicios</a>
-                <a href="#proceso" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Proceso</a>
-                <a href="#demos" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Demos</a>
-                <a href="#equipo" class="block px-4 py-2 text-sm text-gray-400 hover:text-white">Equipo</a>
-                <a href="#contacto" class="block px-4 py-2 text-sm text-neon-cyan">Contacto</a>
+    <nav class="nav" id="navbar">
+        <div class="wrap">
+            <a class="brand" href="#inicio"><img src="imagenes/logos/logo1.png" alt="">UmayuxLabs</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <div class="links" id="navLinks">
+                <a href="#servicios">Servicios</a>
+                <a href="#proceso">Proceso</a>
+                <a href="#demos">Demos</a>
+                <a href="#equipo">Equipo</a>
+                <a class="pill" href="#contacto">Contacto</a>
             </div>
         </div>
     </nav>
 
-    <!-- ========== HERO SECTION ========== -->
-    <section class="relative min-h-screen flex items-center justify-center px-4 pt-20 z-10">
-        <div class="orb w-[500px] h-[500px] bg-neon-violet top-20 -left-40" style="animation-delay: 0s;"></div>
-        <div class="orb w-[400px] h-[400px] bg-neon-cyan top-40 right-0" style="animation-delay: -3s;"></div>
-        <div class="orb w-[300px] h-[300px] bg-neon-pink bottom-20 left-1/3" style="animation-delay: -5s;"></div>
-
-        <div class="relative z-10 max-w-5xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 reveal">
-                <span class="w-2 h-2 rounded-full bg-neon-yellow pulse-ring"></span>
-                <span class="text-xs sm:text-sm text-gray-400 tracking-wider uppercase">Big Data &middot; Inteligencia Artificial &middot; Matem&aacute;tica Aplicada</span>
+    <!-- ========== HERO ========== -->
+    <header id="inicio" class="hero wrap">
+        <p class="lab blue">Big Data · Inteligencia Artificial · Matemática Aplicada</p>
+        <h1>Le damos valor<br>a sus <span class="blue">datos.</span></h1>
+        <div class="hero-row">
+            <div>
+                <p class="hero-lead">Combinamos <strong>ciencias computacionales</strong>, <strong>matemática aplicada</strong> e <strong>inteligencia artificial</strong> para transformar datos en soluciones de alto impacto.</p>
+                <div class="cta">
+                    <a class="btn btn-blue" href="#contacto">Hablemos de tu proyecto →</a>
+                    <a class="btn btn-line" href="#servicios">Conocer más</a>
+                </div>
             </div>
-
-            <div class="grid grid-cols-1 gap-4 mb-8">
-                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.9] reveal">
-                    <span class="gradient-text">Le damos valor</span>
-                </h1>
-                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[0.9] reveal" style="transition-delay: 0.1s;">
-                    <span class="text-white">a sus </span><span class="gradient-text-gold">datos</span>
-                </h1>
-            </div>
-
-            <p class="text-base sm:text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed reveal" style="transition-delay: 0.2s;">
-                Combinamos <span class="text-white font-medium">ciencias computacionales</span>,
-                <span class="text-white font-medium">matem&aacute;tica aplicada</span> e
-                <span class="text-white font-medium">inteligencia artificial</span> para transformar datos en soluciones de alto impacto.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal" style="transition-delay: 0.3s;">
-                <a href="#contacto" class="group px-8 py-4 rounded-full bg-gradient-to-r from-neon-cyan via-neon-yellow/20 to-neon-violet text-black font-semibold text-sm sm:text-base transition-all duration-300 hover:shadow-[0_0_40px_rgba(255,255,0,0.15),0_0_80px_rgba(0,240,255,0.2)] hover:scale-105">
-                    Hablemos de tu proyecto
-                    <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </a>
-                <a href="#servicios" class="px-8 py-4 rounded-full glass text-sm sm:text-base font-medium text-gray-300 hover:text-white hover:border-white/20 transition-all duration-300">
-                    Conocer m&aacute;s
-                </a>
-            </div>
-
-            <div class="mt-16 sm:mt-24 scroll-indicator reveal" style="transition-delay: 0.5s;">
-                <svg class="w-6 h-6 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            <figure class="fig">
+                <svg viewBox="0 0 560 300" aria-hidden="true">
+                    <path d="M20 190H550M20 100H550M152 10V280M285 10V280M418 10V280" stroke="#C9CDD6" fill="none"/>
+                    <path d="M20 10V280H550" stroke="#0B0F19" stroke-width="1.2" fill="none"/>
+                    <path class="dots" d="M60 250h0M92 262h0M118 236h0M150 244h0M176 214h0M205 226h0M232 186h0M258 170h0M290 150h0M318 112h0M344 122h0M372 84h0M402 70h0M436 76h0M466 48h0M500 54h0M528 36h0" stroke="#0B0F19" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <path class="curve" d="M30 262C210 258 300 44 545 34" stroke="#1D3BFF" stroke-width="3" fill="none"/>
                 </svg>
-            </div>
+                <figcaption class="lab"><span>Fig. 1 — De los datos al modelo</span><span>Umayux = Inteligente</span></figcaption>
+            </figure>
         </div>
-    </section>
+    </header>
 
-    <!-- ========== TRUST SIGNALS ========== -->
-    <section class="py-16 sm:py-20 relative overflow-hidden z-10">
-        <div class="max-w-7xl mx-auto px-4 mb-10 reveal">
-            <p class="text-center text-sm uppercase tracking-[0.3em] text-gray-500">Partners & Colaboradores</p>
+    <!-- ========== PARTNERS ========== -->
+    <div class="partners">
+        <div class="wrap">
+            <span class="lab" style="color:var(--lab)">Partners &amp; colaboradores</span>
+            <span>Fedesoft</span> <span>GATACA</span> <span>PepeGanga</span> <span>Globaltek Development</span>
         </div>
-        <div class="relative overflow-hidden">
-            <div class="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-deep-900 to-transparent z-10"></div>
-            <div class="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-deep-900 to-transparent z-10"></div>
-            <div class="slider-track">
-                <div class="flex items-center gap-16 px-8">
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">Fedesoft</span>
-                    </div>
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">GATACA</span>
-                    </div>
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">PepeGanga</span>
-                    </div>
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">Globaltek Development</span>
-                    </div>
-                    
-                </div>
-                <div class="flex items-center gap-16 px-8">
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">Fedesoft</span>
-                    </div>
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">GATACA</span>
-                    </div>
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">PepeGanga</span>
-                    </div>
-                    <div class="client-logo flex-shrink-0 glass rounded-xl px-8 py-4 flex items-center justify-center min-w-[180px] h-20">
-                        <span class="text-xl font-bold tracking-tight text-gray-400">Globaltek Development</span>
-                    </div>
-                    
+    </div>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">01 — Core business</p></div>
+            <div class="main">
+                <h2 class="reveal">Aplicaciones de la Inteligencia Artificial</h2>
+                <p class="lead reveal">Soluciones que combinan matemática, programación y ciencia de datos para resolver problemas complejos.</p>
+                <div class="rows">
+                    <div class="row reveal"><p class="lab k n">1.1</p><h3>Big Data</h3><p class="txt">Procesamiento y análisis de grandes volúmenes de datos con arquitecturas escalables y optimizadas.</p></div>
+                    <div class="row reveal"><p class="lab k n">1.2</p><h3>Inteligencia Artificial</h3><p class="txt">Deep Learning, NLP, Visión Artificial, Sistemas de Recomendación y modelos predictivos avanzados.</p></div>
+                    <div class="row reveal"><p class="lab k n">1.3</p><h3>Ciencias Computacionales</h3><p class="txt">Arquitectura de software para IA, despliegue en la nube y on-premise con buenas prácticas.</p></div>
+                    <div class="row reveal"><p class="lab k n">1.4</p><h3>Matemática Aplicada &amp; Modelamiento</h3><p class="txt">Combinamos matemática y programación para ir más allá de la caja negra. Desarrollo óptimo de modelos estadísticos, redes neuronales en cascada y clasificadores de alto rendimiento.</p></div>
+                    <div class="row reveal"><p class="lab k n">1.5</p><h3>Soluciones a la Medida</h3><p class="txt">¿Tienes una idea? Te asesoramos y la implementamos, o el módulo que requiere IA.</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========== CORE BUSINESS ========== -->
-    <section id="servicios" class="py-20 sm:py-32 relative z-10">
-        <div class="orb w-[400px] h-[400px] bg-neon-blue top-0 right-0" style="animation-delay: -2s;"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <span class="text-neon-cyan text-sm font-medium uppercase tracking-[0.3em]">Core Business</span>
-                <h2 class="text-3xl sm:text-5xl font-bold mt-4 mb-6">
-                    Aplicaciones de la <span class="gradient-text">Inteligencia Artificial</span>
-                </h2>
-                <p class="text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">
-                    Soluciones que combinan matem&aacute;tica, programaci&oacute;n y ciencia de datos para resolver problemas complejos.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                <!-- Big Data -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-cyan/20 to-neon-cyan/5 flex items-center justify-center mb-5">
-                        <svg class="w-6 h-6 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Big Data</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Procesamiento y an&aacute;lisis de grandes vol&uacute;menes de datos con arquitecturas escalables y optimizadas.</p>
+    <!-- ========== PROCESO ========== -->
+    <section id="proceso" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">02 — Metodología</p></div>
+            <div class="main">
+                <h2 class="reveal">Nuestro Proceso</h2>
+                <div class="steps reveal">
+                    <div class="step"><span class="lab">01</span><h3>Evaluación</h3><p>Preliminar</p></div>
+                    <div class="step"><span class="lab">02</span><h3>ETL</h3><p>Extracción · Transformación · Carga</p></div>
+                    <div class="step"><span class="lab">03</span><h3>Selección</h3><p>de Modelos</p></div>
+                    <div class="step"><span class="lab">04</span><h3>Entrenamiento</h3><p>de Modelos</p></div>
+                    <div class="step"><span class="lab">05</span><h3>Validación</h3><p>&amp; Testing</p></div>
+                    <div class="step"><span class="lab">06</span><h3>Despliegue</h3><p>Producción</p></div>
                 </div>
-
-                <!-- IA -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.1s;">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-violet/20 to-neon-violet/5 flex items-center justify-center mb-5">
-                        <svg class="w-6 h-6 text-neon-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                        </svg>
+                <div class="dark reveal">
+                    <div style="flex:1 1 380px">
+                        <p class="lab">Evolución del desarrollo</p>
+                        <h3 class="big">Del Código Tradicional al Vibe Coding</h3>
+                        <p class="t">Aprovechamos el poder de los últimos LLMs para implementar <strong>Spec-Driven Development</strong>. En una sola reunión, pasamos del desafío al prototipo funcional.</p>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Inteligencia Artificial</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Deep Learning, NLP, Visi&oacute;n Artificial, Sistemas de Recomendaci&oacute;n y modelos predictivos avanzados.</p>
-                </div>
-
-                <!-- Ciencias Computacionales -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.2s;">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-pink/20 to-neon-pink/5 flex items-center justify-center mb-5">
-                        <svg class="w-6 h-6 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Ciencias Computacionales</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Arquitectura de software para IA, despliegue en la nube y on-premise con buenas pr&aacute;cticas.</p>
-                </div>
-
-                <!-- Matemática Aplicada -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 md:col-span-2 reveal" style="transition-delay: 0.3s;">
-                    <div class="flex flex-col sm:flex-row items-start gap-6">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-blue/5 flex items-center justify-center flex-shrink-0">
-                            <svg class="w-6 h-6 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-3">Matem&aacute;tica Aplicada & Modelamiento</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed">Combinamos matem&aacute;tica y programaci&oacute;n para ir m&aacute;s all&aacute; de la caja negra. Desarrollo &oacute;ptimo de modelos estad&iacute;sticos, redes neuronales en cascada y clasificadores de alto rendimiento.</p>
-                        </div>
+                    <div style="flex:1 1 320px">
+                        <div class="it"><h3>Evolución Instantánea</h3><p class="lab">Software generativo</p></div>
+                        <div class="it"><h3>Génesis 10x</h3><p class="lab">Nacimiento ágil</p></div>
+                        <div class="it"><h3>Agentes Autónomos</h3><p>Software que razona y optimiza procesos manuales.</p></div>
                     </div>
                 </div>
-
-                <!-- Soluciones a la medida -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.4s;">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400/20 to-green-400/5 flex items-center justify-center mb-5">
-                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Soluciones a la Medida</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">&iquest;Tienes una idea? Te asesoramos y la implementamos, o el m&oacute;dulo que requiere IA.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== PROCESS / PIPELINE ========== -->
-    <section id="proceso" class="py-20 sm:py-32 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <span class="text-neon-violet text-sm font-medium uppercase tracking-[0.3em]">Metodolog&iacute;a</span>
-                <h2 class="text-3xl sm:text-5xl font-bold mt-4">Nuestro <span class="gradient-text">Proceso</span></h2>
-            </div>
-
-            <!-- Vibe Coding Section -->
-            <div class="grid md:grid-cols-2 gap-8 sm:gap-12 items-center mb-16 reveal">
-                <div class="glow-card rounded-2xl p-6 sm:p-8 border-l-4 border-neon-violet">
-                    <span class="text-neon-violet text-xs font-medium uppercase tracking-[0.3em]">// Evoluci&oacute;n del Desarrollo</span>
-                    <h3 class="text-2xl sm:text-3xl font-bold mt-3 mb-4">Del C&oacute;digo Tradicional al <span class="gradient-text">Vibe Coding</span></h3>
-                    <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
-                        Aprovechamos el poder de los &uacute;ltimos LLMs para implementar
-                        <span class="text-white font-medium">Spec-Driven Development</span>. En una sola reuni&oacute;n, pasamos del desaf&iacute;o al prototipo funcional.
-                    </p>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="glow-card rounded-2xl p-5 sm:p-6 text-center">
-                        <div class="text-2xl sm:text-3xl font-bold text-neon-blue mb-2">Evoluci&oacute;n Instant&aacute;nea</div>
-                        <p class="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Software Generativo</p>
-                    </div>
-                    <div class="glow-card rounded-2xl p-5 sm:p-6 text-center">
-                        <div class="text-2xl sm:text-3xl font-bold text-green-400 mb-2">G&eacute;nesis 10x</div>
-                        <p class="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Nacimiento &Aacute;gil</p>
-                    </div>
-                    <div class="glow-card rounded-2xl p-5 sm:p-6 text-center col-span-2 border-t border-neon-cyan/20">
-                        <div class="text-xl sm:text-2xl font-bold text-white mb-2">Agentes <span class="gradient-text">Aut&oacute;nomos</span></div>
-                        <p class="text-xs sm:text-sm text-gray-400">Software que razona y optimiza procesos manuales.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pipeline visual -->
-            <div class="relative reveal">
-                <!-- Connecting line -->
-                <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-neon-cyan via-neon-yellow to-neon-pink opacity-20 -translate-y-1/2"></div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
-                    <div class="glow-card rounded-2xl p-5 text-center group">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-cyan to-neon-cyan/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.3)] transition-all duration-300">
-                            <span class="text-sm font-bold text-black">01</span>
-                        </div>
-                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Evaluaci&oacute;n</h4>
-                        <p class="text-[10px] sm:text-xs text-gray-500">Preliminar</p>
-                    </div>
-                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.08s;">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-blue to-neon-blue/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(59,130,246,0.3)] transition-all duration-300">
-                            <span class="text-sm font-bold text-black">02</span>
-                        </div>
-                        <h4 class="text-xs sm:text-sm font-semibold mb-1">ETL</h4>
-                        <p class="text-[10px] sm:text-xs text-gray-500">Extracci&oacute;n &middot; Transformaci&oacute;n &middot; Carga</p>
-                    </div>
-                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.16s;">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-violet to-neon-violet/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(139,92,246,0.3)] transition-all duration-300">
-                            <span class="text-sm font-bold text-black">03</span>
-                        </div>
-                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Selecci&oacute;n</h4>
-                        <p class="text-[10px] sm:text-xs text-gray-500">de Modelos</p>
-                    </div>
-                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.24s;">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-pink to-neon-pink/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(236,72,153,0.3)] transition-all duration-300">
-                            <span class="text-sm font-bold text-black">04</span>
-                        </div>
-                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Entrenamiento</h4>
-                        <p class="text-[10px] sm:text-xs text-gray-500">de Modelos</p>
-                    </div>
-                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.32s;">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-400/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(251,191,36,0.3)] transition-all duration-300">
-                            <span class="text-sm font-bold text-black">05</span>
-                        </div>
-                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Validaci&oacute;n</h4>
-                        <p class="text-[10px] sm:text-xs text-gray-500">& Testing</p>
-                    </div>
-                    <div class="glow-card rounded-2xl p-5 text-center group" style="transition-delay: 0.40s;">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-green-400/30 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(74,222,128,0.3)] transition-all duration-300">
-                            <span class="text-sm font-bold text-black">06</span>
-                        </div>
-                        <h4 class="text-xs sm:text-sm font-semibold mb-1">Despliegue</h4>
-                        <p class="text-[10px] sm:text-xs text-gray-500">Producci&oacute;n</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dual offering -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-                <div class="glow-card rounded-2xl p-8 reveal">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-3 h-3 rounded-full bg-neon-cyan"></div>
-                        <span class="text-xs uppercase tracking-widest text-gray-500">Plataformas Propias</span>
-                    </div>
-                    <p class="text-gray-400 text-sm leading-relaxed">Chatbots, detecci&oacute;n de objetos en im&aacute;genes, an&aacute;lisis de sentimiento, sistemas de recomendaci&oacute;n y m&aacute;s.</p>
-                </div>
-                <div class="glow-card rounded-2xl p-8 reveal" style="transition-delay: 0.1s;">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-3 h-3 rounded-full bg-neon-violet"></div>
-                        <span class="text-xs uppercase tracking-widest text-gray-500">Desarrollos a la Medida</span>
-                    </div>
-                    <p class="text-gray-400 text-sm leading-relaxed">&iquest;Tienes una idea? Te asesoramos y la implementamos. Desde el m&oacute;dulo de IA hasta la soluci&oacute;n completa.</p>
+                <div class="two reveal">
+                    <div><p class="lab blue">Plataformas propias</p><p>Chatbots, detección de objetos en imágenes, análisis de sentimiento, sistemas de recomendación y más.</p></div>
+                    <div><p class="lab blue">Desarrollos a la medida</p><p>¿Tienes una idea? Te asesoramos y la implementamos. Desde el módulo de IA hasta la solución completa.</p></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ========== DEMOS ========== -->
-    <section id="demos" class="py-20 sm:py-32 relative z-10">
-        <div class="orb w-[500px] h-[500px] bg-neon-pink bottom-0 left-0" style="animation-delay: -4s;"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <span class="text-neon-pink text-sm font-medium uppercase tracking-[0.3em]">Capacidades</span>
-                <h2 class="text-3xl sm:text-5xl font-bold mt-4">Demos & <span class="gradient-text">Proyectos</span></h2>
-                <p class="text-gray-400 mt-4 max-w-xl mx-auto">NLP, Visi&oacute;n Artificial, Chatbots, Realidad Virtual y Sistemas de Recomendaci&oacute;n.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                <!-- VozIA SOP -->
-                <a href="https://voziahealth.netlify.app/" target="_blank" class="glow-card rounded-2xl p-6 sm:p-8 lg:col-span-3 reveal group cursor-pointer" style="border-bottom: 2px solid rgba(236,72,153,0.4); background: linear-gradient(135deg, rgba(236,72,153,0.05), rgba(139,92,246,0.05), rgba(0,240,255,0.03));">
-                    <div class="flex flex-col sm:flex-row items-start gap-6">
-                        <div class="flex-shrink-0">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-pink/20 to-neon-violet/20 flex items-center justify-center text-3xl">
-                                🎙️
-                            </div>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex items-center gap-3 mb-2">
-                                <span class="text-[10px] px-3 py-1 rounded-full bg-neon-pink/10 text-neon-pink font-semibold uppercase tracking-widest">IA en Salud &middot; Piloto activo</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full bg-green-400/10 text-green-400 font-semibold uppercase tracking-widest">Live</span>
-                            </div>
-                            <h3 class="text-xl sm:text-2xl font-bold mb-2">VozIA SOP &mdash; Tu voz puede revelar lo que tu cuerpo no dice</h3>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Plataforma de tamizaje no invasivo que analiza <span class="text-white font-medium">61 biomarcadores vocales</span> con inteligencia artificial para detectar riesgo de <span class="text-white font-medium">S&iacute;ndrome de Ovario Poliqu&iacute;stico (SOP)</span>. Solo requiere 60 segundos de voz desde tu celular. Basado en investigaci&oacute;n cient&iacute;fica sobre la relaci&oacute;n entre testosterona y cambios en la frecuencia vocal.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Deep Learning</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Procesamiento de Se&ntilde;ales</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Biomarcadores Vocales</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">FemTech</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">SaMD</span>
-                            </div>
-                            <span class="text-sm font-semibold text-neon-pink group-hover:text-white transition-colors">Probar demo en vivo &rarr;</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Cómo lo hago -->
-                <a href="https://comolohago.netlify.app/" target="_blank" class="glow-card rounded-2xl p-6 sm:p-8 lg:col-span-3 reveal group cursor-pointer" style="border-bottom: 2px solid rgba(251,191,36,0.5); background: linear-gradient(135deg, rgba(251,191,36,0.06), rgba(245,158,11,0.05), rgba(234,88,12,0.04));">
-                    <div class="flex flex-col sm:flex-row items-start gap-6">
-                        <div class="flex-shrink-0">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-500/20 flex items-center justify-center text-3xl">
-                                🛠️
-                            </div>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex items-center gap-3 mb-2">
-                                <span class="text-[10px] px-3 py-1 rounded-full bg-amber-400/10 text-amber-400 font-semibold uppercase tracking-widest">Tutoriales con IA &middot; Paso a paso</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full bg-green-400/10 text-green-400 font-semibold uppercase tracking-widest">Live</span>
-                            </div>
-                            <h3 class="text-xl sm:text-2xl font-bold mb-2">C&oacute;mo lo hago &mdash; Aprende cualquier cosa, paso a paso con IA</h3>
-                            <p class="text-sm text-gray-400 leading-relaxed mb-4">Plataforma interactiva que genera <span class="text-white font-medium">tutoriales personalizados</span> usando inteligencia artificial. Pregunta c&oacute;mo hacer cualquier cosa y obt&eacute;n una <span class="text-white font-medium">gu&iacute;a visual paso a paso</span> adaptada a tu nivel. Desde recetas de cocina hasta reparaciones del hogar, proyectos creativos y m&aacute;s.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">IA Generativa</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Tutoriales</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Paso a Paso</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Educaci&oacute;n</span>
-                                <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Accesibilidad</span>
-                            </div>
-                            <span class="text-sm font-semibold text-amber-400 group-hover:text-white transition-colors">Explorar la plataforma &rarr;</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- NLP -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 lg:row-span-2 reveal">
-                    <div class="flex items-center gap-3 mb-5">
-                        <div class="w-3 h-3 rounded-full bg-neon-cyan"></div>
-                        <span class="text-xs uppercase tracking-widest text-gray-500">NLP</span>
-                    </div>
-                    <h3 class="text-xl sm:text-2xl font-bold mb-4">Clasificaci&oacute;n de Texto</h3>
-                    <div class="space-y-3">
-                        <div class="glass rounded-xl p-4 hover:border-neon-cyan/30 transition-colors">
-                            <h4 class="text-sm font-semibold text-neon-cyan mb-1">An&aacute;lisis de Polaridad</h4>
-                            <p class="text-xs text-gray-500">Sentimiento positivo, negativo o neutro en textos.</p>
-                        </div>
-                        <div class="glass rounded-xl p-4 hover:border-neon-violet/30 transition-colors">
-                            <h4 class="text-sm font-semibold text-neon-violet mb-1">An&aacute;lisis de Toxicidad</h4>
-                            <p class="text-xs text-gray-500">Detecci&oacute;n de contenido t&oacute;xico y ofensivo.</p>
-                        </div>
-                        <div class="glass rounded-xl p-4 hover:border-neon-pink/30 transition-colors">
-                            <h4 class="text-sm font-semibold text-neon-pink mb-1">An&aacute;lisis de Emoci&oacute;n</h4>
-                            <p class="text-xs text-gray-500">Identificaci&oacute;n de emociones en texto.</p>
-                        </div>
-                        <div class="glass rounded-xl p-4 hover:border-amber-400/30 transition-colors">
-                            <h4 class="text-sm font-semibold text-amber-400 mb-1">Categorizaci&oacute;n</h4>
-                            <p class="text-xs text-gray-500">Categor&iacute;as bancarias, tienda virtual, productos.</p>
-                        </div>
-                    </div>
+    <section id="demos" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">03 — Capacidades</p></div>
+            <div class="main">
+                <h2 class="reveal">Demos &amp; Proyectos</h2>
+                <p class="lead reveal">NLP, Visión Artificial, Chatbots, Realidad Virtual y Sistemas de Recomendación.</p>
+                <div class="demos">
+                    <a class="demo reveal" href="https://voziahealth.netlify.app/" target="_blank" rel="noopener">
+                        <span class="lab top"><span>IA en salud · Piloto activo</span><span class="live">Live</span></span>
+                        <span class="tt">VozIA SOP — Tu voz puede revelar lo que tu cuerpo no dice</span>
+                        <span class="ds">Plataforma de tamizaje no invasivo que analiza <strong>61 biomarcadores vocales</strong> con inteligencia artificial para detectar riesgo de <strong>Síndrome de Ovario Poliquístico (SOP)</strong>. Solo requiere 60 segundos de voz desde tu celular. Basado en investigación científica sobre la relación entre testosterona y cambios en la frecuencia vocal.</span>
+                        <span class="lab tg">Deep Learning · Procesamiento de Señales · Biomarcadores Vocales · FemTech · SaMD</span>
+                        <span class="go">Probar demo en vivo →</span>
+                    </a>
+                    <a class="demo reveal" href="https://comolohago.netlify.app/" target="_blank" rel="noopener">
+                        <span class="lab top"><span>Tutoriales con IA · Paso a paso</span><span class="live">Live</span></span>
+                        <span class="tt">Cómo lo hago — Aprende cualquier cosa, paso a paso con IA</span>
+                        <span class="ds">Plataforma interactiva que genera <strong>tutoriales personalizados</strong> usando inteligencia artificial. Pregunta cómo hacer cualquier cosa y obtén una <strong>guía visual paso a paso</strong> adaptada a tu nivel. Desde recetas de cocina hasta reparaciones del hogar, proyectos creativos y más.</span>
+                        <span class="lab tg">IA Generativa · Tutoriales · Paso a Paso · Educación · Accesibilidad</span>
+                        <span class="go">Explorar la plataforma →</span>
+                    </a>
                 </div>
-
-                <!-- Object Detection -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.1s;">
-                    <div class="flex items-center gap-3 mb-5">
-                        <div class="w-3 h-3 rounded-full bg-neon-violet"></div>
-                        <span class="text-xs uppercase tracking-widest text-gray-500">Computer Vision</span>
+                <div class="rows">
+                    <div class="row reveal"><p class="lab k">NLP</p><h3>Clasificación de Texto</h3>
+                        <div class="nlp">
+                            <div><b>Análisis de Polaridad</b><span>Sentimiento positivo, negativo o neutro en textos.</span></div>
+                            <div><b>Análisis de Toxicidad</b><span>Detección de contenido tóxico y ofensivo.</span></div>
+                            <div><b>Análisis de Emoción</b><span>Identificación de emociones en texto.</span></div>
+                            <div><b>Categorización</b><span>Categorías bancarias, tienda virtual, productos.</span></div>
+                        </div>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Detecci&oacute;n de Objetos</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">Algoritmos de Machine Learning para identificar objetos en im&aacute;genes con alto grado de precisi&oacute;n.</p>
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">YOLO</span>
-                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">CNN</span>
-                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Transfer Learning</span>
-                    </div>
-                </div>
-
-                <!-- Chatbot -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.2s;">
-                    <div class="flex items-center gap-3 mb-5">
-                        <div class="w-3 h-3 rounded-full bg-neon-pink"></div>
-                        <span class="text-xs uppercase tracking-widest text-gray-500">Conversational AI</span>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Chatbot Inteligente</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">Chatbots para responder preguntas frecuentes y asistir clientes en entidades bancarias y m&aacute;s.</p>
-                </div>
-
-                <!-- MeLi Challenge -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.15s;">
-                    <div class="flex items-center gap-3 mb-5">
-                        <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                        <span class="text-xs uppercase tracking-widest text-gray-500">NLP Challenge</span>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">MeLi Challenge</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">Categorizaci&oacute;n de +5000 productos en Espa&ntilde;ol y Portugu&eacute;s usando FastText, StarSpace y TensorFlow.</p>
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">FastText</span>
-                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">TensorFlow</span>
-                        <span class="text-[10px] px-3 py-1 rounded-full glass text-gray-400">Embeddings</span>
-                    </div>
-                </div>
-
-                <!-- VR/AR -->
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.25s;">
-                    <div class="flex items-center gap-3 mb-5">
-                        <div class="w-3 h-3 rounded-full bg-green-400"></div>
-                        <span class="text-xs uppercase tracking-widest text-gray-500">VR / AR</span>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-bold mb-3">Slickline & Realidad Virtual</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">Visualizaci&oacute;n 3D y simulaci&oacute;n de operaciones en pozos petroleros con tecnolog&iacute;a VR/AR.</p>
+                    <div class="row reveal"><p class="lab k">Computer Vision</p><h3>Detección de Objetos</h3><div class="txt"><p>Algoritmos de Machine Learning para identificar objetos en imágenes con alto grado de precisión.</p><p class="lab tags">YOLO · CNN · Transfer Learning</p></div></div>
+                    <div class="row reveal"><p class="lab k">Conversational AI</p><h3>Chatbot Inteligente</h3><div class="txt"><p>Chatbots para responder preguntas frecuentes y asistir clientes en entidades bancarias y más.</p></div></div>
+                    <div class="row reveal"><p class="lab k">NLP Challenge</p><h3>MeLi Challenge</h3><div class="txt"><p>Categorización de +5000 productos en Español y Portugués usando FastText, StarSpace y TensorFlow.</p><p class="lab tags">FastText · TensorFlow · Embeddings</p></div></div>
+                    <div class="row reveal"><p class="lab k">VR / AR</p><h3>Slickline &amp; Realidad Virtual</h3><div class="txt"><p>Visualización 3D y simulación de operaciones en pozos petroleros con tecnología VR/AR.</p></div></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========== VALUE PROPOSITION ========== -->
-    <section class="py-20 sm:py-32 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-strong rounded-3xl p-8 sm:p-12 lg:p-16 reveal relative overflow-hidden">
-                <!-- Decorative gradient -->
-                <div class="absolute -top-40 -right-40 w-80 h-80 bg-neon-violet/10 rounded-full blur-3xl"></div>
-                <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-neon-cyan/10 rounded-full blur-3xl"></div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
-                    <div>
-                        <span class="text-neon-cyan text-sm font-medium uppercase tracking-[0.3em]">Valor Agregado</span>
-                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 mb-6">
-                            &iquest;Por qu&eacute; <span class="gradient-text-gold">UmayuxLabs</span>?
-                        </h2>
-                        <p class="text-gray-400 leading-relaxed">
-                            No somos una caja negra. Combinamos profundo conocimiento matem&aacute;tico con programaci&oacute;n de alto nivel para crear soluciones &oacute;ptimas y transparentes.
-                        </p>
-                    </div>
-                    <div class="space-y-5">
-                        <div class="flex items-start gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-neon-cyan/10 flex items-center justify-center flex-shrink-0 group-hover:bg-neon-cyan/20 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.15)] transition-all duration-300">
-                                <svg class="w-5 h-5 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-sm mb-1">Conocimiento Especializado</h4>
-                                <p class="text-xs text-gray-500">Matem&aacute;tica + Programaci&oacute;n = Desarrollo &oacute;ptimo, no solo caja negra.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-neon-violet/10 flex items-center justify-center flex-shrink-0 group-hover:bg-neon-violet/20 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.15)] transition-all duration-300">
-                                <svg class="w-5 h-5 text-neon-violet" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-sm mb-1">Red de Expertos</h4>
-                                <p class="text-xs text-gray-500">Visi&oacute;n artificial, deep learning, neurociencias para proyectos especiales.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-neon-pink/10 flex items-center justify-center flex-shrink-0 group-hover:bg-neon-pink/20 group-hover:shadow-[0_0_15px_rgba(236,72,153,0.15)] transition-all duration-300">
-                                <svg class="w-5 h-5 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-sm mb-1">Cloud & On-Premise</h4>
-                                <p class="text-xs text-gray-500">Despliegue flexible seg&uacute;n tus necesidades de infraestructura.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-green-400/10 flex items-center justify-center flex-shrink-0 group-hover:bg-green-400/20 group-hover:shadow-[0_0_15px_rgba(74,222,128,0.15)] transition-all duration-300">
-                                <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-sm mb-1">Arquitectura de Software para IA</h4>
-                                <p class="text-xs text-gray-500">Buenas pr&aacute;cticas para sistemas robustos, escalables y mantenibles.</p>
-                            </div>
-                        </div>
-                    </div>
+    <!-- ========== VALOR AGREGADO ========== -->
+    <section class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">04 — Valor agregado</p></div>
+            <div class="main">
+                <h2 class="reveal">¿Por qué UmayuxLabs?</h2>
+                <p class="quote reveal">No somos una caja negra. Combinamos profundo conocimiento matemático con programación de alto nivel para crear soluciones óptimas y transparentes.</p>
+                <div class="why reveal">
+                    <div><h3>Conocimiento Especializado</h3><p>Matemática + Programación = Desarrollo óptimo, no solo caja negra.</p></div>
+                    <div><h3>Red de Expertos</h3><p>Visión artificial, deep learning, neurociencias para proyectos especiales.</p></div>
+                    <div><h3>Cloud &amp; On-Premise</h3><p>Despliegue flexible según tus necesidades de infraestructura.</p></div>
+                    <div><h3>Arquitectura de Software para IA</h3><p>Buenas prácticas para sistemas robustos, escalables y mantenibles.</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========== TEAM ========== -->
-    <section id="equipo" class="py-20 sm:py-32 relative z-10">
-        <div class="orb w-[400px] h-[400px] bg-neon-cyan bottom-20 right-0" style="animation-delay: -6s;"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <span class="text-neon-violet text-sm font-medium uppercase tracking-[0.3em]">Equipo</span>
-                <h2 class="text-3xl sm:text-5xl font-bold mt-4">Fundadores & <span class="gradient-text">Expertos</span></h2>
-                <p class="text-gray-400 mt-4 max-w-xl mx-auto">5 miembros fundadores con PhD y MSc en IA, matem&aacute;ticas, cloud computing y m&aacute;s.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal">
-                    <div class="flex items-center gap-4 mb-4">
-                        <img src="imagenes/Gustavo Arango.png" alt="Gustavo Arango" class="w-14 h-14 rounded-full object-cover border border-neon-cyan/30">
-                        <div>
-                            <h4 class="font-bold">Gustavo Arango</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-neon-cyan/10 text-neon-cyan font-medium">PhD</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-400">IA, Deep Learning, Cloud Computing, Bioinform&aacute;tica</p>
-                </div>
-
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.08s;">
-                    <div class="flex items-center gap-4 mb-4">
-                        <img src="imagenes/ManuelArango.png" alt="Manuel Arango" class="w-14 h-14 rounded-full object-cover border border-neon-violet/30">
-                        <div>
-                            <h4 class="font-bold">Manuel Arango</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-neon-violet/10 text-neon-violet font-medium">Ing. Esp.</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-400">Arquitecto de Software</p>
-                </div>
-
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.16s;">
-                    <div class="flex items-center gap-4 mb-4">
-                        <img src="imagenes/Miguel Arango.png" alt="Miguel Arango" class="w-14 h-14 rounded-full object-cover border border-neon-pink/30">
-                        <div>
-                            <h4 class="font-bold">Miguel Arango</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-neon-pink/10 text-neon-pink font-medium">PhD</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-400">Applied Statistics, Mathematical Modelling, Agronomy</p>
-                </div>
-
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.24s;">
-                    <div class="flex items-center gap-4 mb-4">
-                        <img src="imagenes/Miguel Duque.png" alt="Miguel Duque" class="w-14 h-14 rounded-full object-cover border border-amber-400/30">
-                        <div>
-                            <h4 class="font-bold">Miguel Duque</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/10 text-amber-400 font-medium">MSc</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-400">Proyectos, Finanzas, Innovaci&oacute;n</p>
-                </div>
-
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.32s;">
-                    <div class="flex items-center gap-4 mb-4">
-                        <img src="imagenes/Sebastian García.png" alt="Sebastian García" class="w-14 h-14 rounded-full object-cover border border-green-400/30">
-                        <div>
-                            <h4 class="font-bold">Sebastian Garcia</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 font-medium">MSc</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-400">Machine Learning, Computer Graphics, VR/AR, Bioinform&aacute;tica</p>
-                </div>
-
-                <div class="glow-card rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: 0.40s;">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-white/5 to-white/10 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Red de Apoyo</h4>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400 font-medium">On-Demand</span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-400">Programadores, dise&ntilde;adores y especialistas en &aacute;reas como detecci&oacute;n de Parkinson en voz.</p>
+    <!-- ========== EQUIPO ========== -->
+    <section id="equipo" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">05 — Equipo</p></div>
+            <div class="main">
+                <h2 class="reveal">Fundadores &amp; Expertos</h2>
+                <p class="lead reveal">5 miembros fundadores con PhD y MSc en IA, matemáticas, cloud computing y más.</p>
+                <div class="rows">
+                    <div class="row person reveal"><img src="imagenes/Gustavo Arango.png" alt="Gustavo Arango" loading="lazy"><h3>Gustavo Arango</h3><p class="lab deg">PhD</p><p class="txt">IA, Deep Learning, Cloud Computing, Bioinformática</p></div>
+                    <div class="row person reveal"><img src="imagenes/ManuelArango.png" alt="Manuel Arango" loading="lazy"><h3>Manuel Arango</h3><p class="lab deg">Ing. Esp.</p><p class="txt">Arquitecto de Software</p></div>
+                    <div class="row person reveal"><img src="imagenes/Miguel Arango.png" alt="Miguel Arango" loading="lazy"><h3>Miguel Arango</h3><p class="lab deg">PhD</p><p class="txt">Applied Statistics, Mathematical Modelling, Agronomy</p></div>
+                    <div class="row person reveal"><img src="imagenes/Miguel Duque.png" alt="Miguel Duque" loading="lazy"><h3>Miguel Duque</h3><p class="lab deg">MSc</p><p class="txt">Proyectos, Finanzas, Innovación</p></div>
+                    <div class="row person reveal"><img src="imagenes/Sebastian García.png" alt="Sebastian Garcia" loading="lazy"><h3>Sebastian Garcia</h3><p class="lab deg">MSc</p><p class="txt">Machine Learning, Computer Graphics, VR/AR, Bioinformática</p></div>
+                    <div class="row person reveal"><span class="plus" aria-hidden="true">+</span><h3>Red de Apoyo</h3><p class="lab deg">On-demand</p><p class="txt">Programadores, diseñadores y especialistas en áreas como detección de Parkinson en voz.</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========== CTA / CONTACT ========== -->
-    <section id="contacto" class="py-20 sm:py-32 relative z-10">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-            <div class="glass-strong rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
-                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-b from-neon-cyan/10 via-neon-violet/5 to-transparent rounded-full blur-3xl" style="top: -8rem;"></div>
-
-                <div class="relative z-10">
-                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-                        &iquest;Listo para darle <span class="gradient-text-gold">valor a tus datos</span>?
-                    </h2>
-                    <p class="text-gray-400 max-w-xl mx-auto mb-10 text-base sm:text-lg">
-                        Cu&eacute;ntanos tu idea o proyecto. Te asesoramos y lo hacemos realidad con inteligencia artificial.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <a href="mailto:contacto@umayuxlabs.com" class="group px-8 py-4 rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet text-black font-semibold text-sm sm:text-base transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,240,255,0.3)] hover:scale-105 w-full sm:w-auto text-center">
-                            Escr&iacute;benos
-                            <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
-                        </a>
-                        <a href="https://wa.me/573125574868" target="_blank" class="px-8 py-4 rounded-full glass text-sm sm:text-base font-medium text-gray-300 hover:text-white hover:border-green-400/30 transition-all duration-300 w-full sm:w-auto text-center">
-                            WhatsApp &rarr;
-                        </a>
-                    </div>
-                </div>
+    <!-- ========== CONTACTO ========== -->
+    <section id="contacto" class="contact">
+        <div class="wrap">
+            <p class="lab">06 — Contacto</p>
+            <h2 class="reveal">¿Listo para darle valor a tus datos?</h2>
+            <p class="t">Cuéntanos tu idea o proyecto. Te asesoramos y lo hacemos realidad con inteligencia artificial.</p>
+            <div class="cta">
+                <a class="btn btn-white" href="mailto:contacto@umayuxlabs.com">Escríbenos →</a>
+                <a class="btn btn-ghost" href="https://wa.me/573125574868" target="_blank" rel="noopener">WhatsApp →</a>
             </div>
         </div>
     </section>
@@ -1187,150 +462,44 @@
     </div>
 
     <!-- ========== FOOTER ========== -->
-    <footer class="py-10 border-t border-white/5 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-2">
-                    <img src="imagenes/logos/logo1.png" alt="UmayuxLabs" class="w-8 h-8 rounded-full object-cover">
-                    <span class="font-bold">Umayux<span class="text-neon-cyan">Labs</span></span>
-                </div>
-                <p class="text-xs text-gray-600">Le damos valor a sus datos</p>
-                <p class="text-xs text-gray-600">&copy; 2026 UmayuxLabs. Todos los derechos reservados.</p>
-            </div>
+    <footer>
+        <div class="wrap lab">
+            <span class="b">UmayuxLabs</span>
+            <span>Le damos valor a sus datos</span>
+            <span>&copy; 2026 UmayuxLabs. Todos los derechos reservados.</span>
         </div>
     </footer>
 
     <!-- ========== SCRIPTS ========== -->
     <script>
-        // ---- Particle Background ----
-        const canvas = document.getElementById('particles');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        const PARTICLE_COUNT = 60;
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.5 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.3;
-                this.speedY = (Math.random() - 0.5) * 0.3;
-                this.opacity = Math.random() * 0.4 + 0.1;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
-                    this.reset();
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(0, 240, 255, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < PARTICLE_COUNT; i++) {
-            particles.push(new Particle());
-        }
-
-        function drawLines() {
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 150) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.06 * (1 - dist / 150)})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            drawLines();
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // ---- Navbar scroll ----
+        // ---- Navbar ----
         const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('nav-blur', window.scrollY > 50);
-            navbar.classList.toggle('border-b', window.scrollY > 50);
-            navbar.classList.toggle('border-white/5', window.scrollY > 50);
-        });
-
-        // ---- Mobile menu ----
         const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+        const navLinks = document.getElementById('navLinks');
+        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        const setMenu = (open) => {
+            navLinks.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+        };
+        menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
         // ---- Scroll reveal ----
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealOnScroll = () => {
-            revealElements.forEach(el => {
-                if (el.getBoundingClientRect().top < window.innerHeight - 80) {
-                    el.classList.add('active');
-                }
-            });
-        };
-        window.addEventListener('scroll', revealOnScroll);
-        window.addEventListener('load', revealOnScroll);
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            revealEls.forEach(el => io.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('in'));
+        }
 
-        // ---- Smooth scroll ----
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-
-        // ---- Counter animation for stats (if visible) ----
-        const observerOptions = { threshold: 0.5 };
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const counters = entry.target.querySelectorAll('[data-count]');
-                    counters.forEach(counter => {
-                        const target = parseInt(counter.dataset.count);
-                        let current = 0;
-                        const increment = target / 40;
-                        const timer = setInterval(() => {
-                            current += increment;
-                            if (current >= target) { current = target; clearInterval(timer); }
-                            counter.textContent = Math.floor(current);
-                        }, 30);
-                    });
-                    counterObserver.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // ---- Chatbot ----
+                // ---- Chatbot ----
         (function() {
             const SYSTEM_PROMPT = `Eres el asistente virtual de **UmayuxLabs**, una empresa colombiana de alto nivel científico fundada en 2019, con sede en Bogotá. Tu nombre es "Asistente UmayuxLabs". Responde siempre en español.
 
