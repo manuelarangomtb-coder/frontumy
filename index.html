@@ -13,7 +13,7 @@
 :root{--bg:#F3F4F6;--ink:#0B0F19;--blue:#1D3BFF;--mut:#374151;--lab:#4B5563;--line:#C9CDD6;--sans:'Inter Tight',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 p,h1,h2,h3,figure{margin:0}
 strong{font-weight:600;color:var(--ink)}
@@ -34,7 +34,7 @@ strong{font-weight:600;color:var(--ink)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:-.02em}
 .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
-.links{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:500}
+.links{display:flex;align-items:center;gap:clamp(16px,2.1vw,30px);font-size:16px;font-weight:500}
 .links a:not(.pill){padding:12px 0;transition:color .2s}.links a:not(.pill):hover{color:var(--blue)}
 .pill{background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;transition:background .2s}.pill:hover{background:var(--blue)}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
@@ -48,7 +48,7 @@ strong{font-weight:600;color:var(--ink)}
 
 /* Hero */
 .hero{padding-block:clamp(40px,6vw,88px)}
-.hero h1{margin-top:28px;font-size:clamp(52px,10.5vw,168px);line-height:.88;letter-spacing:-.055em;font-weight:600}
+.hero h1{margin-top:28px;font-size:clamp(40px,9.6vw,150px);line-height:.88;letter-spacing:-.055em;font-weight:600}
 .hero-row{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 64px}
 .hero-row>*{flex:1 1 440px;min-width:0}
 .hero-lead{max-width:540px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--mut)}
@@ -163,6 +163,13 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
 .close p:not(.q){margin-top:16px;max-width:560px;font-size:17px;line-height:1.55}
 .close .cta{margin-top:0}
 
+.anymodel{background:#fff;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;padding:clamp(24px,3.4vw,40px) clamp(24px,4vw,52px)}
+.anymodel>div:first-child{flex:1 1 420px;min-width:0}
+.anymodel .lab{color:var(--blue)}
+.anymodel h3{margin-top:10px;font-size:clamp(22px,2.2vw,30px);line-height:1.1;letter-spacing:-.025em}
+.anymodel p:not(.lab){margin-top:12px;font-size:16.5px;line-height:1.55;color:var(--mut)}
+.anymodel .chips{flex:1 1 300px}
+
 .two{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px}
 .two>div{border-top:1px solid var(--ink);padding-top:18px}
 .two p:not(.lab){margin-top:12px;font-size:17px;line-height:1.55;color:var(--mut)}
@@ -204,6 +211,7 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
 footer{background:var(--ink);color:var(--line)}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 footer .b{color:#fff}
+footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid transparent;transition:color .2s}footer .top:hover{color:#A9B4FF}
 
 /* Agentes */
 .agents{margin-top:48px;background:#fff;border:1px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--blue);overflow:hidden}
@@ -307,6 +315,7 @@ footer .b{color:#fff}
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
             <div class="links" id="navLinks">
+                <a href="#inicio">Inicio</a>
                 <a href="#servicios">Servicios</a>
                 <a href="#proceso">Proceso</a>
                 <a href="#desarrollo">Desarrollo</a>
@@ -319,11 +328,11 @@ footer .b{color:#fff}
 
     <!-- ========== HERO ========== -->
     <header id="inicio" class="hero wrap">
-        <p class="lab blue">Big Data · Inteligencia Artificial · Matemática Aplicada</p>
-        <h1>Le damos valor<br>a sus <span class="blue">datos.</span></h1>
+        <p class="lab blue">Modelos a la medida · Agentes de IA · Del requerimiento a producción</p>
+        <h1>Modelos propios.<br>Agentes <span class="blue">bajo control.</span></h1>
         <div class="hero-row">
             <div>
-                <p class="hero-lead">Combinamos <strong>ciencias computacionales</strong>, <strong>matemática aplicada</strong> e <strong>inteligencia artificial</strong> para transformar datos en soluciones de alto impacto.</p>
+                <p class="hero-lead">Entrenamos <strong>modelos únicos para su negocio</strong>, construimos y administramos <strong>agentes</strong> con una plataforma propia que trabaja con cualquier modelo y mantiene el costo a raya, y lo acompañamos <strong>del requerimiento al despliegue en producción</strong>.</p>
                 <div class="cta">
                     <a class="btn btn-blue" href="#contacto">Hablemos de tu proyecto →</a>
                     <a class="btn btn-line" href="#servicios">Conocer más</a>
@@ -401,6 +410,12 @@ footer .b{color:#fff}
                         <div><p class="lab">A.2 — Software</p><h3>Desarrollo y mantenimiento con agentes</h3><p>Construimos y administramos agentes que desarrollan software nuevo, desde cero, y que mantienen cualquier aplicación que ya tengas en operación.</p></div>
                         <div><p class="lab">A.3 — Automatización</p><h3>Agentes para cualquier proceso</h3><p>Creamos agentes para cualquier proceso que quieras crear o automatizar dentro de tu empresa, diseñados para generar valor y no sobrecostos.</p></div>
                         <div><p class="lab">A.4 — Privacidad</p><h3>Tu modelo, en tu infraestructura</h3><p>¿No quieres tus datos en la nube de un proveedor? Dejamos un modelo exclusivo para ti en la infraestructura que elijas. Y vamos más allá: lo convertimos en un modelo único, especializado en tu negocio y potenciado con su día a día.</p></div>
+                    </div>
+                    <div class="anymodel">
+                        <div><p class="lab">A.5 — Sin ataduras</p>
+                            <h3>Funciona con cualquier modelo, incluido el que ya pagas.</h3>
+                            <p>¿Ya tienes una suscripción con un proveedor? Úsala con Umy Studio: nosotros nos encargamos de optimizar lo que gastas en ella. Nuestro plus es darte modelos propios, pero no te obligamos a cambiar lo que ya te funciona.</p></div>
+                        <div class="chips"><span>Claude</span><span>Codex</span><span>Kimi</span><span>Modelos abiertos</span><span class="ok">Tu modelo propio</span></div>
                     </div>
                     <div class="agents-foot">
                         <p class="q">Agentes e IA no son solo <span>Claude u OpenAI.</span></p>
@@ -716,6 +731,7 @@ footer .b{color:#fff}
     <footer>
         <div class="wrap lab">
             <span class="b">UmayuxLabs</span>
+            <a class="top" href="#inicio">↑ Volver al inicio</a>
             <span>Le damos valor a sus datos</span>
             <span>&copy; 2026 UmayuxLabs. Todos los derechos reservados.</span>
         </div>
@@ -772,7 +788,7 @@ footer .b{color:#fff}
 - **Modelo especialista por cliente**: Nuestro proceso (evaluación, ETL, selección, entrenamiento, validación y despliegue) convierte un modelo en un especialista único para cada cliente. Lo entrenamos y extendemos con RAG avanzado (búsqueda híbrida, GraphRAG, RAG agéntico), fine-tuning eficiente (LoRA/QLoRA), destilación a modelos pequeños, ingeniería de contexto, datos sintéticos y evaluación continua. El cliente lo despliega donde quiera: nube, on-premise o infraestructura propia
 - **Ciclo de desarrollo con agentes**: Fase 1, requerimientos y diseño (RFC breve en un repositorio de documentos, revisado vía pull request por un agente o un humano según la complejidad). Fase 2, especificaciones detalladas en archivos .md. Fase 3, codificación automatizada en una rama feature/nombre-cambio (Umy Studio crea dinámicamente los agentes necesarios), casos de prueba, cobertura de código superior al 95 % y pull request que Umy Studio analiza por aparte y aprueba o escala a un humano según la criticidad. Fase 4, release y despliegue, adaptados a cada empresa
 - **Agentes de IA**: Somos expertos en construir y administrar agentes para desarrollo de software nuevo desde cero, mantenimiento de cualquier aplicación y automatización de cualquier proceso de la empresa
-- **Umy Studio**: Plataforma propia que sincroniza varios agentes y elige, tarea por tarea, entre los modelos y proveedores necesarios de más bajo costo, para evitar sobrecostos en tokens. El cliente también puede usarla en sus desarrollos. Agentes e IA no son solo Claude u OpenAI: hay muchos modelos que funcionan muy bien por un costo muy inferior
+- **Umy Studio**: Plataforma propia que sincroniza varios agentes y elige, tarea por tarea, entre los modelos y proveedores necesarios de más bajo costo, para evitar sobrecostos en tokens. El cliente también puede usarla en sus desarrollos. Agentes e IA no son solo Claude u OpenAI: hay muchos modelos que funcionan muy bien por un costo muy inferior. Umy Studio funciona con cualquier modelo (Claude, Codex, Kimi, modelos abiertos o un modelo propio): si el cliente ya tiene una suscripción con un proveedor, puede usarla con la plataforma y nosotros optimizamos sus costos. Nuestro plus es ofrecer modelos propios, pero no obligamos a cambiar de proveedor
 - **Modelos privados**: Si el cliente no quiere sus datos en la nube de un proveedor, dejamos un modelo exclusivo en la infraestructura que elija y podemos especializarlo en su negocio
 
 ## Áreas de impacto
