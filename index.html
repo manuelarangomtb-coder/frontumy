@@ -138,10 +138,6 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
 .pass span{transform:translateY(-50%);font-family:var(--mono);font-size:13px;background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px}
 @media (max-width:900px){.phase{grid-template-columns:1fr;gap:16px;padding:36px 0}.phase .n{font-size:48px}.pass{padding-left:0}}
 
-.own-head{margin-top:64px;border-radius:6px}
-.own-head+.rows{margin-top:20px}
-.own{display:block;white-space:nowrap;margin-top:8px;color:var(--blue)}
-.own::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:1px}
 
 /* Por qué */
 .manifesto{margin-top:28px;max-width:980px;font-size:clamp(30px,4.2vw,60px);font-weight:600;line-height:1.02;letter-spacing:-.035em}
@@ -174,20 +170,6 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
 .two>div{border-top:1px solid var(--ink);padding-top:18px}
 .two p:not(.lab){margin-top:12px;font-size:17px;line-height:1.55;color:var(--mut)}
 
-.demos{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
-.demo{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:clamp(24px,3vw,36px);transition:transform .25s,box-shadow .25s}
-.demo:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--blue)}
-.demo .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--lab)}
-.live{color:var(--blue)}
-.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px;animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.demo .tt{font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.1;letter-spacing:-.025em}
-.demo .ds{font-size:16px;line-height:1.55;color:var(--mut)}
-.demo .tg{color:var(--lab);line-height:1.7}
-.demo .go{margin-top:auto;color:var(--blue);font-weight:600;font-size:17px}
-.nlp{flex:2 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px}
-.nlp b{display:block;font-weight:600;font-size:16px}
-.nlp span{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:var(--mut)}
 .row .tags{margin-top:8px;color:var(--blue)}
 
 .quote{margin-top:22px;max-width:760px;font-size:clamp(22px,2.4vw,32px);line-height:1.3;letter-spacing:-.02em}
@@ -246,7 +228,7 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
  html{scroll-behavior:auto}
  .reveal{opacity:1;transform:none;transition:none}
  .flow{animation:none}
- .fig .curve,.fig .dots,.live::before{animation:none;stroke-dashoffset:0;opacity:1}
+ .fig .curve,.fig .dots{animation:none;stroke-dashoffset:0;opacity:1}
 }
 
 /* Chatbot */
@@ -260,6 +242,7 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
 .chatbot-window.open{display:flex}
 .chatbot-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--ink);color:#fff}
 .chatbot-header-left{display:flex;align-items:center;gap:10px}
+@keyframes pulse{50%{opacity:.25}}
 .chatbot-header-dot{width:9px;height:9px;border-radius:50%;background:#7C8CFF;animation:pulse 2s infinite}
 .chatbot-header h4{margin:0;font-size:15px;font-weight:600}
 .chatbot-header .model-label{font-family:var(--mono);font-size:11px;color:#A9B4FF}
@@ -319,7 +302,6 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
                 <a href="#servicios">Servicios</a>
                 <a href="#proceso">Proceso</a>
                 <a href="#desarrollo">Desarrollo</a>
-                <a href="#demos">Demos</a>
                 <a href="#equipo">Equipo</a>
                 <a class="pill" href="#contacto">Contacto</a>
             </div>
@@ -556,56 +538,10 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
         </div>
     </section>
 
-    <!-- ========== DEMOS ========== -->
-    <section id="demos" class="sec">
-        <div class="wrap">
-            <div class="side"><p class="lab blue">04 — Capacidades</p></div>
-            <div class="main">
-                <h2 class="reveal">Demos &amp; Proyectos</h2>
-                <p class="lead reveal">NLP, Visión Artificial, Chatbots, Realidad Virtual y Sistemas de Recomendación.</p>
-                <div class="demos">
-                    <a class="demo reveal" href="https://voziahealth.netlify.app/" target="_blank" rel="noopener">
-                        <span class="lab top"><span>IA en salud · Piloto activo</span><span class="live">Live</span></span>
-                        <span class="tt">VozIA SOP — Tu voz puede revelar lo que tu cuerpo no dice</span>
-                        <span class="ds">Plataforma de tamizaje no invasivo que analiza <strong>61 biomarcadores vocales</strong> con inteligencia artificial para detectar riesgo de <strong>Síndrome de Ovario Poliquístico (SOP)</strong>. Solo requiere 60 segundos de voz desde tu celular. Basado en investigación científica sobre la relación entre testosterona y cambios en la frecuencia vocal.</span>
-                        <span class="lab tg">Deep Learning · Procesamiento de Señales · Biomarcadores Vocales · FemTech · SaMD</span>
-                        <span class="go">Probar demo en vivo →</span>
-                    </a>
-                    <a class="demo reveal" href="https://comolohago.netlify.app/" target="_blank" rel="noopener">
-                        <span class="lab top"><span>Tutoriales con IA · Paso a paso</span><span class="live">Live</span></span>
-                        <span class="tt">Cómo lo hago — Aprende cualquier cosa, paso a paso con IA</span>
-                        <span class="ds">Plataforma interactiva que genera <strong>tutoriales personalizados</strong> usando inteligencia artificial. Pregunta cómo hacer cualquier cosa y obtén una <strong>guía visual paso a paso</strong> adaptada a tu nivel. Desde recetas de cocina hasta reparaciones del hogar, proyectos creativos y más.</span>
-                        <span class="lab tg">IA Generativa · Tutoriales · Paso a Paso · Educación · Accesibilidad</span>
-                        <span class="go">Explorar la plataforma →</span>
-                    </a>
-                </div>
-                <div class="agents-foot own-head reveal">
-                    <div><p class="lab" style="color:#A9B4FF">Hecho con modelos propios</p>
-                        <p class="q" style="margin-top:14px">Otros conectan una API. <span>Nosotros entrenamos el modelo.</span></p></div>
-                    <p>Hoy muchos resuelven estos problemas llamando a Claude o a Codex. Nosotros los resolvimos con <strong style="color:#fff">modelos propios</strong>, diseñados y entrenados por nuestro equipo, y con buenos resultados. Ahí está la diferencia de UmayuxLabs: entendemos el modelo por dentro, no dependemos de un proveedor y los datos se quedan con el cliente.</p>
-                </div>
-                <div class="rows">
-                    <div class="row reveal"><p class="lab k">NLP<span class="own">Modelos propios</span></p><h3>Clasificación de Texto</h3>
-                        <div class="nlp">
-                            <div><b>Análisis de Polaridad</b><span>Clasificadores propios de sentimiento positivo, negativo o neutro.</span></div>
-                            <div><b>Análisis de Toxicidad</b><span>Detección de contenido tóxico y ofensivo.</span></div>
-                            <div><b>Análisis de Emoción</b><span>Identificación de emociones en texto.</span></div>
-                            <div><b>Categorización</b><span>Categorías bancarias, tienda virtual, productos.</span></div>
-                        </div>
-                    </div>
-                    <div class="row reveal"><p class="lab k">Computer Vision<span class="own">Modelo propio</span></p><h3>Detección de Objetos</h3><div class="txt"><p>Modelos de visión entrenados por nuestro equipo para identificar objetos en imágenes con alto grado de precisión.</p><p class="lab tags">YOLO · CNN · Transfer Learning</p></div></div>
-                    <div class="row reveal"><p class="lab k">Conversational AI<span class="own">Modelo propio</span></p><h3>Chatbot Inteligente</h3><div class="txt"><p>Chatbots con modelos de lenguaje propios, entrenados para responder preguntas frecuentes y asistir clientes en entidades bancarias y más.</p></div></div>
-                    <div class="row reveal"><p class="lab k">NLP Challenge<span class="own">Modelo propio</span></p><h3>MeLi Challenge</h3><div class="txt"><p>Clasificador propio que categoriza más de 5000 productos en español y portugués, construido con FastText, StarSpace y TensorFlow.</p><p class="lab tags">FastText · TensorFlow · Embeddings</p></div></div>
-                    <div class="row reveal"><p class="lab k">VR / AR</p><h3>Slickline &amp; Realidad Virtual</h3><div class="txt"><p>Visualización 3D y simulación de operaciones en pozos petroleros con tecnología VR/AR.</p></div></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- ========== VALOR AGREGADO ========== -->
     <section class="sec">
         <div class="wrap">
-            <div class="side"><p class="lab blue">05 — Valor agregado</p></div>
+            <div class="side"><p class="lab blue">04 — Valor agregado</p></div>
             <div class="main">
                 <h2 class="reveal">¿Por qué UmayuxLabs?</h2>
                 <p class="manifesto reveal">No somos una caja negra. <span class="blue">Somos quienes la abren.</span></p>
@@ -613,7 +549,6 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
                 <div class="stats reveal">
                     <div><b>2019</b><span>Construyendo IA aplicada desde antes del auge de la IA generativa.</span></div>
                     <div><b>5</b><span>Fundadores con PhD y MSc en IA, matemáticas, estadística y computación.</span></div>
-                    <div><b>2</b><span>Productos propios en vivo que puede probar hoy: VozIA SOP y Cómo lo hago.</span></div>
                 </div>
                 <div class="reasons">
                     <div class="reason reveal"><p class="lab">R.1 — Ciencia</p><h3>Entendemos el modelo por dentro</h3><p>Matemática + programación. Por eso podemos explicar por qué un modelo responde lo que responde, ajustarlo y mejorarlo, en lugar de esperar a que el proveedor lo haga.</p></div>
@@ -635,7 +570,7 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
     <!-- ========== EQUIPO ========== -->
     <section id="equipo" class="sec">
         <div class="wrap">
-            <div class="side"><p class="lab blue">06 — Equipo</p></div>
+            <div class="side"><p class="lab blue">05 — Equipo</p></div>
             <div class="main">
                 <h2 class="reveal">Fundadores &amp; Expertos</h2>
                 <p class="lead reveal">5 miembros fundadores con PhD y MSc en IA, matemáticas, cloud computing y más.</p>
