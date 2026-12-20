@@ -8,7 +8,8 @@ function visit(lang, languages, preference, query = '?ref=test') {
     const html = readFileSync(path + 'index.html', 'utf8');
     assert.ok(html.includes('<html lang="' + lang + '">'));
     assert.equal(html.match(/rel="alternate"/g).length, 3);
-    assert.equal(html.match(/aria-current="page"/g).length, 1);
+    const active = [...html.matchAll(/<a lang="(es|en)"[^>]*aria-current="page">([^<]+)<\/a>/g)];
+    assert.deepEqual(active.map(m => m.slice(1)), [[lang, lang.toUpperCase()]]);
     for (const [, src] of html.matchAll(/(?:src|href)="([^"]*?\.png)"/g)) {
         assert.ok(existsSync(path + src));
     }
