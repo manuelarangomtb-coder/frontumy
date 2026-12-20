@@ -3,6 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://umayuxlabs.com/">
+    <link rel="alternate" hreflang="es" href="https://umayuxlabs.com/">
+    <link rel="alternate" hreflang="en" href="https://umayuxlabs.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://umayuxlabs.com/">
+    <script>
+        (() => {
+            const url = new URL(location.href);
+            const explicit = url.searchParams.get('lang');
+            if (explicit === document.documentElement.lang) {
+                url.searchParams.delete('lang');
+                try { history.replaceState(null, '', url); } catch {}
+                return;
+            }
+            if (document.documentElement.lang !== 'es') return;
+            let preferred;
+            try { preferred = localStorage.getItem('umy.language'); } catch {}
+            const browser = (navigator.languages || [navigator.language])
+                .map(code => code.split('-')[0].toLowerCase())
+                .find(code => code === 'es' || code === 'en');
+            if ((preferred || browser || 'en') === 'en') {
+                location.replace((location.protocol === 'file:' ? 'en/index.html' : 'en/') + url.search + url.hash);
+            }
+        })();
+    </script>
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
     <title>UmayuxLabs — Le damos valor a tus datos. Automatizamos tus procesos.</title>
     <meta name="description" content="UmayuxLabs entrena modelos de IA a la medida y construye agentes con su plataforma Umy Studio, que trabaja con cualquier modelo y mantiene el costo bajo control.">
     <link rel="icon" href="imagenes/logos/logo1.png">
@@ -38,7 +63,21 @@ strong{font-weight:600;color:var(--ink)}
 .links a:not(.pill){padding:12px 0;transition:color .2s}.links a:not(.pill):hover{color:var(--blue)}
 .pill{background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;transition:background .2s}.pill:hover{background:var(--blue)}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
-@media (max-width:820px){
+.languages{display:flex;align-items:center;gap:4px;font:500 14px var(--mono)}
+.languages a{padding:12px 4px;white-space:nowrap}
+.languages a:hover,.languages a[aria-current]{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+@media (max-width:980px){
+ .languages{margin-left:auto}
+ .menu-btn{order:1}
+ .nav .wrap{gap:10px}
+}
+@media (max-width:440px){
+ .nav .wrap{padding-inline:10px;gap:5px}
+ .brand{font-size:17px;gap:5px}
+ .brand img{width:26px;height:26px}
+ .languages{font-size:12px;gap:0}
+}
+@media (max-width:980px){
  .menu-btn{display:flex}
  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--ink);padding:8px clamp(20px,4vw,48px) 20px}
  .links.open{display:flex}
@@ -303,6 +342,11 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
                 <a href="#proceso">Proceso</a>
                 <a href="#desarrollo">Desarrollo</a>
                 <a class="pill" href="#contacto">Contacto</a>
+            </div>
+            <div class="languages" role="group" aria-label="Idioma">
+                <a lang="es" hreflang="es" aria-label="Español" href="index.html?lang=es" aria-current="page"><span aria-hidden="true">🇨🇴</span> ES</a>
+                <span aria-hidden="true">|</span>
+                <a lang="en" hreflang="en" aria-label="English" href="en/index.html"><span aria-hidden="true">🇺🇸</span> EN</a>
             </div>
         </div>
     </nav>
@@ -616,16 +660,16 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
             <div id="apiKeySection" style="display:none;">
                 <label>API Key</label>
                 <input type="password" id="apiKeyInput" placeholder="sk-... o tu clave API">
-                <p class="settings-note">Tu clave se guarda solo en este navegador (localStorage) y nunca se env&iacute;a a nuestros servidores.</p>
+                <p class="settings-note">Tu clave se guarda solo en este navegador (localStorage) y nunca se envía a nuestros servidores.</p>
             </div>
 
             <div id="groqKeySection">
                 <label>API Key de Groq (opcional)</label>
-                <input type="password" id="groqKeyInput" placeholder="gsk_... (dejar vac&iacute;o para demo)">
-                <p class="settings-note">Obt&eacute;n tu clave gratis en <strong>console.groq.com</strong>. Sin clave, funciona en modo demo.</p>
+                <input type="password" id="groqKeyInput" placeholder="gsk_... (dejar vacío para demo)">
+                <p class="settings-note">Obtén tu clave gratis en <strong>console.groq.com</strong>. Sin clave, funciona en modo demo.</p>
             </div>
 
-            <button class="save-settings-btn" id="saveSettingsBtn">Guardar configuraci&oacute;n</button>
+            <button class="save-settings-btn" id="saveSettingsBtn">Guardar configuración</button>
         </div>
 
         <!-- Messages -->
@@ -648,13 +692,29 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
             <span class="b">UmayuxLabs</span>
             <a class="top" href="#inicio">↑ Volver al inicio</a>
             <span>Le damos valor a tus datos</span>
-            <span>&copy; 2026 UmayuxLabs. Todos los derechos reservados.</span>
+            <span>© 2026 UmayuxLabs. Todos los derechos reservados.</span>
         </div>
     </footer>
 
     <!-- ========== SCRIPTS ========== -->
     <script>
         // ---- Navbar ----
+        document.querySelectorAll('.languages a').forEach(link => {
+            const target = new URL(link.href);
+            if (location.protocol !== 'file:') target.pathname = target.pathname.replace(/index\.html$/, '');
+            target.search = location.search;
+            if (link.lang === 'es') target.searchParams.set('lang', 'es');
+            const syncHash = () => {
+                target.hash = location.hash;
+                link.href = target.href;
+            };
+            syncHash();
+            window.addEventListener('hashchange', syncHash);
+            link.addEventListener('click', event => {
+                try { localStorage.setItem('umy.language', link.lang); } catch {}
+                if (link.lang === document.documentElement.lang) event.preventDefault();
+            });
+        });
         const navbar = document.getElementById('navbar');
         const menuBtn = document.getElementById('menuBtn');
         const navLinks = document.getElementById('navLinks');
@@ -683,7 +743,7 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
 
                 // ---- Chatbot ----
         (function() {
-            const SYSTEM_PROMPT = `Eres el asistente virtual de **UmayuxLabs**, una empresa colombiana de alto nivel científico fundada en 2019, con sede en Bogotá. Tu nombre es "Asistente UmayuxLabs". Responde siempre en español.
+            const SYSTEM_PROMPT = `Eres el asistente virtual de **UmayuxLabs**, una empresa colombiana de alto nivel científico fundada en 2019, con sede en Bogotá. ${ "Tu nombre es \"Asistente UmayuxLabs\". Responde siempre en español." }
 
 ## Sobre UmayuxLabs
 - Lema: "Le damos valor a tus datos. Automatizamos tus procesos."
@@ -917,7 +977,7 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
                     conversationHistory.push({ role: 'assistant', content: reply });
                 } catch (err) {
                     typingEl.remove();
-                    const errorMsg = err.message || 'Error al conectar con el modelo.';
+                    const errorMsg = err.message || "Error al conectar con el modelo.";
                     addMessage('⚠ ' + errorMsg, 'bot');
                 }
                 setLoading(false);
@@ -931,7 +991,8 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
             // ---- API Calls ----
 
             async function callGroq(messages) {
-                const key = localStorage.getItem('chatbot_groqkey') || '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';
+                const key = localStorage.getItem('chatbot_groqkey');
+                if (!key) return demoResponse(messages[messages.length - 1].content);
                 const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
                     method: 'POST',
                     headers: {
@@ -955,7 +1016,7 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
 
             async function callClaude(messages) {
                 const key = localStorage.getItem('chatbot_apikey') || '';
-                if (!key) throw new Error('Configura tu API Key de Claude en ⚙ ajustes.');
+                if (!key) throw new Error("Configura tu API Key de Claude en ⚙ ajustes.");
                 const res = await fetch('https://api.anthropic.com/v1/messages', {
                     method: 'POST',
                     headers: {
@@ -981,7 +1042,7 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
 
             async function callOpenAI(messages) {
                 const key = localStorage.getItem('chatbot_apikey') || '';
-                if (!key) throw new Error('Configura tu API Key de OpenAI en ⚙ ajustes.');
+                if (!key) throw new Error("Configura tu API Key de OpenAI en ⚙ ajustes.");
                 const res = await fetch('https://api.openai.com/v1/chat/completions', {
                     method: 'POST',
                     headers: {
@@ -1006,19 +1067,19 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
             // Demo mode: respuestas locales cuando no hay API key
             function demoResponse(userMsg) {
                 const msg = userMsg.toLowerCase();
-                if (msg.includes('servicio') || msg.includes('qué hacen') || msg.includes('que hacen'))
-                    return '🚀 En **UmayuxLabs** ofrecemos:\n\n- 🤖 **Desarrollo agéntico** — El humano define, los agentes codifican\n- 📊 **Análisis de datos** — Insights accionables\n- 🧠 **Agentes autónomos** — Automatización inteligente\n- 🏥 **Soluciones para salud y agro**\n\n¿Te interesa algún servicio en particular? ✨';
-                if (msg.includes('precio') || msg.includes('costo') || msg.includes('cuánto') || msg.includes('cuanto'))
-                    return '💰 Los precios varían según el proyecto.\n\nTe recomiendo contactarnos para una **cotización personalizada**:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com';
-                if (msg.includes('contacto') || msg.includes('whatsapp') || msg.includes('email'))
-                    return '📬 ¡Puedes contactarnos por estos canales!\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com\n\n¡Estaremos encantados de atenderte! 😊';
-                if (msg.includes('vibe') || msg.includes('agéntico') || msg.includes('agentico') || msg.includes('agente'))
-                    return '✨ **Desarrollo agéntico** es nuestra forma de construir software:\n\n**El humano define** (requerimientos, RFC y especificaciones) y **los agentes codifican**, prueban y revisan, coordinados por nuestra plataforma **Umy Studio**. 🚀\n\nSolo se escala a un humano cuando la criticidad lo exige. 💡';
-                if (msg.includes('equipo') || msg.includes('team') || msg.includes('quién') || msg.includes('quien'))
-                    return '👥 Somos un equipo **multidisciplinario** de:\n\n- 🧑‍💻 Ingenieros de software\n- 📊 Científicos de datos\n- 🤖 Especialistas en IA\n\nCon experiencia en **salud**, **agro** y **tecnología**. ¡Un equipo listo para tus retos! 💪';
-                if (msg.includes('hola') || msg.includes('hey') || msg.includes('buenas'))
-                    return '👋 ¡Hola! Bienvenido a **UmayuxLabs**.\n\n¿En qué puedo ayudarte? Puedo contarte sobre:\n\n- 🚀 Nuestros **servicios**\n- 👥 Nuestro **equipo**\n- 📬 Cómo **contactarnos**\n\n¡Pregúntame lo que quieras! 😊';
-                return '🤖 Gracias por tu mensaje.\n\nPara darte una respuesta más completa, te sugiero:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ⚙️ Configura una **API key** en ajustes para activar la IA completa\n\n¿Hay algo más en lo que pueda ayudarte? 💡';
+                if (/service|what do you do/.test(msg) || msg.includes('servicio') || msg.includes('qué hacen') || msg.includes('que hacen'))
+                    return "🚀 En **UmayuxLabs** ofrecemos:\n\n- 🤖 **Desarrollo agéntico** — El humano define, los agentes codifican\n- 📊 **Análisis de datos** — Insights accionables\n- 🧠 **Agentes autónomos** — Automatización inteligente\n- 🏥 **Soluciones para salud y agro**\n\n¿Te interesa algún servicio en particular? ✨";
+                if (/pric|cost|how much/.test(msg) || msg.includes('precio') || msg.includes('costo') || msg.includes('cuánto') || msg.includes('cuanto'))
+                    return "💰 Los precios varían según el proyecto.\n\nTe recomiendo contactarnos para una **cotización personalizada**:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com";
+                if (/contact/.test(msg) || msg.includes('contacto') || msg.includes('whatsapp') || msg.includes('email'))
+                    return "📬 ¡Puedes contactarnos por estos canales!\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ✉️ **Email:** contacto@umayuxlabs.com\n\n¡Estaremos encantados de atenderte! 😊";
+                if (msg.includes('vibe') || msg.includes('agéntico') || msg.includes('agentico') || /agent/.test(msg) || msg.includes('agente'))
+                    return "✨ **Desarrollo agéntico** es nuestra forma de construir software:\n\n**El humano define** (requerimientos, RFC y especificaciones) y **los agentes codifican**, prueban y revisan, coordinados por nuestra plataforma **Umy Studio**. 🚀\n\nSolo se escala a un humano cuando la criticidad lo exige. 💡";
+                if (/who/.test(msg) || msg.includes('equipo') || msg.includes('team') || msg.includes('quién') || msg.includes('quien'))
+                    return "👥 Somos un equipo **multidisciplinario** de:\n\n- 🧑‍💻 Ingenieros de software\n- 📊 Científicos de datos\n- 🤖 Especialistas en IA\n\nCon experiencia en **salud**, **agro** y **tecnología**. ¡Un equipo listo para tus retos! 💪";
+                if (/\b(hi|hello)\b/.test(msg) || msg.includes('hola') || msg.includes('hey') || msg.includes('buenas'))
+                    return "👋 ¡Hola! Bienvenido a **UmayuxLabs**.\n\n¿En qué puedo ayudarte? Puedo contarte sobre:\n\n- 🚀 Nuestros **servicios**\n- 👥 Nuestro **equipo**\n- 📬 Cómo **contactarnos**\n\n¡Pregúntame lo que quieras! 😊";
+                return "🤖 Gracias por tu mensaje.\n\nPara darte una respuesta más completa, te sugiero:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ⚙️ Configura una **API key** en ajustes para activar la IA completa\n\n¿Hay algo más en lo que pueda ayudarte? 💡";
             }
         })();
     </script>
