@@ -18,8 +18,6 @@
   "hero.from_requirements_to_production": "del requerimiento al despliegue en producción",
   "hero.let_s_talk_about_your": "Hablemos de tu proyecto →",
   "hero.learn_more": "Conocer más",
-  "hero.fig_1_from_data_to": "Fig. 1 — De los datos al modelo",
-  "hero.umayux_intelligent": "Umayux = Inteligente",
   "hero.companies_that_trust_us": "Clientes que han confiado en nosotros",
   "hero.institutional_partner": "Aliado institucional",
   "hero.colombian_federation_of_the_software": "Federación Colombiana de la Industria de Software y TI",
@@ -231,5 +229,9 @@
   "demo.team": "👥 Somos un equipo **multidisciplinario** de:\n\n- 🧑‍💻 Ingenieros de software\n- 📊 Científicos de datos\n- 🤖 Especialistas en IA\n\nCon experiencia en **salud**, **agro** y **tecnología**. ¡Un equipo listo para tus retos! 💪",
   "demo.hello": "👋 ¡Hola! Bienvenido a **UmayuxLabs**.\n\n¿En qué puedo ayudarte? Puedo contarte sobre:\n\n- 🚀 Nuestros **servicios**\n- 👥 Nuestro **equipo**\n- 📬 Cómo **contactarnos**\n\n¡Pregúntame lo que quieras! 😊",
   "demo.default": "🤖 Gracias por tu mensaje.\n\nPara darte una respuesta más completa, te sugiero:\n\n- 📱 **WhatsApp:** +57 312 557 4868\n- ⚙️ Configura una **API key** en ajustes para activar la IA completa\n\n¿Hay algo más en lo que pueda ayudarte? 💡",
-  "language": "Idioma"
+  "language": "Idioma",
+  "film.file": "FutureUmySpanish.mp4",
+  "film.watch": "Ver Umy Studio en acción",
+  "film.close": "Cerrar video",
+  "film.open": "Abrir video directamente"
 }
