@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="{{canonical}}">
+    <link rel="alternate" hreflang="es" href="{{site}}">
+    <link rel="alternate" hreflang="en" href="{{site}}en/">
+    <link rel="alternate" hreflang="x-default" href="{{site}}">
+    <script>
+        (() => {
+            const url = new URL(location.href);
+            const explicit = url.searchParams.get('lang');
+            if (explicit === document.documentElement.lang) {
+                url.searchParams.delete('lang');
+                try { history.replaceState(null, '', url); } catch {}
+                return;
+            }
+            if (document.documentElement.lang !== 'es') return;
+            let preferred;
+            try { preferred = localStorage.getItem('umy.language'); } catch {}
+            const browser = (navigator.languages || [navigator.language])
+                .map(code => code.split('-')[0].toLowerCase())
+                .find(code => code === 'es' || code === 'en');
+            if ((preferred || browser || 'en') === 'en') {
+                location.replace((location.protocol === 'file:' ? 'en/index.html' : 'en/') + url.search + url.hash);
+            }
+        })();
+    </script>
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+    <title>{{meta.umayuxlabs_turn_your_data_into}}</title>
+    <meta name="description" content="{{meta.umayuxlabs_trains_custom_ai_models}}">
+    <link rel="icon" href="{{root}}imagenes/logos/logo1.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+:root{--bg:#F3F4F6;--ink:#0B0F19;--blue:#1D3BFF;--mut:#374151;--lab:#4B5563;--line:#C9CDD6;--sans:'Inter Tight',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,figure{margin:0}
+strong{font-weight:600;color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+.lab{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.blue{color:var(--blue)}
+.btn{display:inline-block;font-weight:600;padding:16px 28px;border-radius:999px;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}.btn-blue:hover{background:var(--ink);border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.btn-white{background:#fff;border-color:#fff;color:var(--ink)}.btn-white:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-ghost{border-color:#fff;color:#fff}.btn-ghost:hover{background:#fff;color:var(--ink)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(243,244,246,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.links{display:flex;align-items:center;gap:clamp(16px,2.1vw,30px);font-size:16px;font-weight:500}
+.links a:not(.pill){padding:12px 0;transition:color .2s}.links a:not(.pill):hover{color:var(--blue)}
+.pill{background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;transition:background .2s}.pill:hover{background:var(--blue)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.languages{display:flex;align-items:center;gap:4px;font:500 14px var(--mono)}
+.languages a{padding:12px 4px;white-space:nowrap}
+.languages a:hover,.languages a[aria-current]{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+@media (max-width:980px){
+ .languages{margin-left:auto}
+ .menu-btn{order:1}
+ .nav .wrap{gap:10px}
+}
+@media (max-width:440px){
+ .nav .wrap{padding-inline:10px;gap:5px}
+ .brand{font-size:17px;gap:5px}
+ .brand img{width:26px;height:26px}
+ .languages{font-size:12px;gap:0}
+}
+@media (max-width:980px){
+ .menu-btn{display:flex}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--ink);padding:8px clamp(20px,4vw,48px) 20px}
+ .links.open{display:flex}
+ .links a:not(.pill){padding:14px 0;border-bottom:1px solid var(--line)}
+ .pill{margin-top:16px;text-align:center}
+}
+
+/* Hero */
+.hero{padding-block:clamp(40px,6vw,88px)}
+.hero h1{margin-top:28px;font-size:clamp(26px,6.4vw,88px);line-height:.95;letter-spacing:-.055em;font-weight:600}
+.hero-row{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 64px}
+.hero-row>*{flex:1 1 440px;min-width:0}
+.hero-lead{max-width:540px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--mut)}
+.cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--lab)}
+.fig .curve{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.2s .5s cubic-bezier(.6,0,.2,1) forwards}
+.fig .dots{opacity:0;animation:fade 1s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+
+.partners{border-top:1px solid var(--ink)}
+.partners .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:28px clamp(40px,7vw,112px)}
+.partners .lab{color:var(--lab);margin-bottom:12px}
+.pnames{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 40px}
+.pnames span{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.pnames small{font-size:15px;color:var(--mut)}
+
+/* Sections */
+.sec{border-top:1px solid var(--ink)}
+.sec>.wrap{padding-block:clamp(56px,8vw,120px);display:flex;flex-wrap:wrap;gap:32px 48px}
+.side{flex:0 0 200px}
+.side .lab{position:sticky;top:104px}
+.main{flex:999 1 560px;min-width:0}
+h2{font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:-.035em;font-weight:600}
+h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.lead{margin-top:22px;max-width:620px;font-size:19px;line-height:1.5;color:var(--mut)}
+.rows{margin-top:48px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-top:1px solid var(--line);transition:border-color .2s}
+.row:hover{border-top-color:var(--ink)}
+.row .txt{flex:2 1 360px;font-size:17px;line-height:1.55;color:var(--mut)}
+.row h3{flex:1 1 220px}
+.row .k{flex:0 0 170px;color:var(--lab);padding-top:5px}
+.row .k.n{flex-basis:44px}
+
+.steps{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px 0}
+.step{border-top:2px solid var(--ink);padding:16px 16px 0 0}
+.step::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--blue);margin-top:-23px}
+.step .lab{display:block;margin-top:18px;color:var(--lab)}
+.step h3{margin-top:8px;font-size:20px}
+.step p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--mut)}
+
+.dark{margin-top:56px;background:var(--ink);color:var(--bg);border-radius:6px;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:36px 56px}
+.dark>div{min-width:0}
+.dark .lab{color:#A9B4FF}
+.dark h3.big{margin-top:16px;font-size:clamp(28px,3.2vw,44px);line-height:1.05;letter-spacing:-.03em}
+.dark p.t{margin-top:18px;font-size:17px;line-height:1.55;color:var(--line)}
+.dark strong{color:#fff}
+.dark .it{padding:20px 0;border-top:1px solid #374151}
+.dark .it:first-child{padding-top:0;border-top:0}.dark .it:last-child{padding-bottom:0}
+.dark .it p{margin-top:6px}
+.dark .it p:not(.lab){font-size:16px;color:var(--line)}
+
+/* Técnicas de especialización */
+.tech{margin-top:64px}
+.tech h3.big{max-width:820px;font-size:clamp(26px,3vw,40px);line-height:1.08;letter-spacing:-.03em}
+.tech .lead{margin-top:16px}
+.tech .why{margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.tech .why .lab{color:var(--lab);margin-bottom:10px}
+.tech .why p:not(.lab){font-size:16px}
+.anywhere{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:22px clamp(20px,3vw,32px)}
+.anywhere h3{flex:1 1 300px;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:13px}
+.chips span{border:1px solid var(--ink);border-radius:999px;padding:7px 14px;background:#fff;white-space:nowrap}
+.chips .ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips i{font-style:normal;color:var(--blue);align-self:center}
+
+/* Ciclo de desarrollo */
+.pipe{margin-top:40px}
+.phases{margin-top:44px}
+.phase{display:grid;grid-template-columns:84px minmax(0,1.55fr) minmax(0,1fr);gap:20px 40px;padding:40px 0;border-top:1px solid var(--ink)}
+.phase .n{font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:.85;color:var(--blue)}
+.phase .lab{color:var(--lab)}
+.phase h3{margin-top:8px;font-size:clamp(24px,2.5vw,34px);line-height:1.08;letter-spacing:-.025em}
+.phase .d{margin-top:14px;font-size:17px;line-height:1.6;color:var(--mut)}
+.phase ul{margin-top:14px;padding:0;list-style:none;display:grid;gap:10px}
+.phase li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.5;color:var(--mut)}
+.phase li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--blue)}
+.phase code{font-family:var(--mono);font-size:.86em;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink);white-space:nowrap}
+.phase strong{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-direction:column;gap:12px;align-self:start}
+.meta>div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.meta p:not(.lab){margin-top:6px;font-size:15.5px;line-height:1.45}
+.meta .gate{border-color:var(--ink);box-shadow:5px 5px 0 var(--blue)}
+.meta .gate .lab{color:var(--blue)}
+.pass{position:relative;z-index:1;height:0;display:flex;align-items:flex-start;padding-left:124px}
+.pass span{transform:translateY(-50%);font-family:var(--mono);font-size:13px;background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px}
+@media (max-width:900px){.phase{grid-template-columns:1fr;gap:16px;padding:36px 0}.phase .n{font-size:48px}.pass{padding-left:0}}
+
+
+/* Por qué */
+.manifesto{margin-top:28px;max-width:980px;font-size:clamp(30px,4.2vw,60px);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+.manifesto+.lead{max-width:700px;font-size:clamp(18px,1.5vw,21px)}
+.stats{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.stats>div{padding:26px 24px 26px 0}
+.stats b{display:block;font-size:clamp(48px,6vw,88px);font-weight:600;line-height:.9;letter-spacing:-.05em;color:var(--blue)}
+.stats span{display:block;margin-top:12px;max-width:260px;font-size:16px;line-height:1.45;color:var(--mut)}
+.reasons{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.reason{background:#fff;border:1px solid var(--ink);border-radius:6px;padding:clamp(22px,2.4vw,32px);transition:transform .25s,box-shadow .25s}
+.reason:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--blue)}
+.reason .lab{color:var(--blue)}
+.reason h3{margin-top:14px;font-size:clamp(21px,1.9vw,26px);line-height:1.12;letter-spacing:-.02em}
+.reason p:not(.lab){margin-top:12px;font-size:16px;line-height:1.55;color:var(--mut)}
+.close{margin-top:52px;background:var(--ink);color:var(--line);border-radius:6px;box-shadow:8px 8px 0 var(--blue);padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px}
+.close>div:first-child{flex:1 1 420px;min-width:0}
+.close .q{color:#fff;font-size:clamp(28px,3.4vw,46px);font-weight:600;line-height:1.04;letter-spacing:-.03em}
+.close .q span{color:#A9B4FF}
+.close p:not(.q){margin-top:16px;max-width:560px;font-size:17px;line-height:1.55}
+.close .cta{margin-top:0}
+
+.anymodel{background:#fff;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;padding:clamp(24px,3.4vw,40px) clamp(24px,4vw,52px)}
+.anymodel>div:first-child{flex:1 1 420px;min-width:0}
+.anymodel .lab{color:var(--blue)}
+.anymodel h3{margin-top:10px;font-size:clamp(22px,2.2vw,30px);line-height:1.1;letter-spacing:-.025em}
+.anymodel p:not(.lab){margin-top:12px;font-size:16.5px;line-height:1.55;color:var(--mut)}
+.anymodel .chips{flex:1 1 300px}
+
+.two{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px}
+.two>div{border-top:1px solid var(--ink);padding-top:18px}
+.two p:not(.lab){margin-top:12px;font-size:17px;line-height:1.55;color:var(--mut)}
+
+.row .tags{margin-top:8px;color:var(--blue)}
+
+.quote{margin-top:22px;max-width:760px;font-size:clamp(22px,2.4vw,32px);line-height:1.3;letter-spacing:-.02em}
+.why{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 40px}
+.why>div{border-top:2px solid var(--blue);padding-top:18px}
+.why h3{font-size:20px}
+.why p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--mut)}
+
+.person{align-items:center}
+.person img,.person .plus{flex:0 0 60px;width:60px;height:60px;border-radius:50%;object-fit:cover}
+.person img{filter:grayscale(1);transition:filter .3s}
+.person:hover img{filter:none}
+.person .plus{border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px}
+.person h3{flex:1 1 200px}
+.person .deg{flex:0 0 90px;color:var(--blue)}
+
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{padding-block:clamp(64px,9vw,140px)}
+.contact h2{margin-top:24px;font-size:clamp(44px,8vw,128px);line-height:.92;letter-spacing:-.05em}
+.contact p.t{margin-top:28px;max-width:560px;font-size:20px;line-height:1.5}
+footer{background:var(--ink);color:var(--line)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer .b{color:#fff}
+footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid transparent;transition:color .2s}footer .top:hover{color:#A9B4FF}
+
+/* Agentes */
+.agents{margin-top:48px;background:#fff;border:1px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--blue);overflow:hidden}
+.agents-top{padding:clamp(24px,4vw,52px)}
+.agents-row{margin-top:clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px}
+.agents-row>*{flex:1 1 360px;min-width:0}
+.badge{display:inline-block;background:var(--blue);color:#fff;padding:7px 14px;border-radius:999px}
+.agents h3.big{margin-top:20px;max-width:800px;font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.04em}
+.agents p.t{font-size:18px;line-height:1.55;color:var(--mut)}
+.agents .cta{margin-top:28px}
+.agents svg{display:block;width:100%;height:auto}
+.agents svg text{font-family:var(--sans);font-size:19px;font-weight:600;fill:var(--ink)}
+.agents svg text.m{font-family:var(--mono);font-size:13.5px;font-weight:400;fill:var(--lab)}
+.agents svg text.w{fill:#fff}
+.agents svg text.wm{font-family:var(--mono);font-size:13.5px;font-weight:400;fill:#A9B4FF}
+.flow{stroke-dasharray:5 7;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:1px;background:var(--line);border-top:1px solid var(--ink)}
+.agents-grid>div{background:#fff;padding:clamp(22px,3vw,34px)}
+.agents-grid .lab{color:var(--blue)}
+.agents-grid h3{margin-top:14px}
+.agents-grid p:not(.lab){margin-top:10px;font-size:16px;line-height:1.55;color:var(--mut)}
+.agents-foot{background:var(--ink);color:var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:20px 48px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,52px)}
+.agents-foot>*{flex:1 1 340px;min-width:0}
+.agents-foot .q{color:#fff;font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.1;letter-spacing:-.025em}
+.agents-foot .q span{color:#A9B4FF}
+.agents-foot p:not(.q){font-size:16px;line-height:1.55}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none;transition:none}
+ .flow{animation:none}
+ .fig .curve,.fig .dots{animation:none;stroke-dashoffset:0;opacity:1}
+}
+
+/* Chatbot */
+.chatbot-btn{position:fixed;bottom:24px;right:24px;z-index:1000;width:60px;height:60px;border-radius:50%;border:0;background:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(11,15,25,.25);transition:background .2s,transform .2s}
+.chatbot-btn:hover{background:var(--blue);transform:scale(1.06)}
+.chatbot-btn svg{width:26px;height:26px;fill:#fff}
+.chatbot-btn .close-icon{display:none}
+.chatbot-btn.active .chat-icon{display:none}
+.chatbot-btn.active .close-icon{display:block}
+.chatbot-window{position:fixed;bottom:100px;right:24px;z-index:999;width:380px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 130px);background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:10px;box-shadow:0 24px 60px rgba(11,15,25,.22);display:none;flex-direction:column;overflow:hidden}
+.chatbot-window.open{display:flex}
+.chatbot-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--ink);color:#fff}
+.chatbot-header-left{display:flex;align-items:center;gap:10px}
+@keyframes pulse{50%{opacity:.25}}
+.chatbot-header-dot{width:9px;height:9px;border-radius:50%;background:#7C8CFF;animation:pulse 2s infinite}
+.chatbot-header h4{margin:0;font-size:15px;font-weight:600}
+.chatbot-header .model-label{font-family:var(--mono);font-size:11px;color:#A9B4FF}
+.chatbot-settings-btn,.chatbot-close-header{background:none;border:0;cursor:pointer;padding:6px;color:var(--line)}
+.chatbot-settings-btn:hover,.chatbot-close-header:hover{color:#fff}
+.chatbot-close-header{display:none}
+.chatbot-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.55;overflow-wrap:break-word}
+.chat-msg p{margin:0 0 8px}.chat-msg p:last-child{margin-bottom:0}
+.chat-msg ul,.chat-msg ol{margin:6px 0;padding-left:18px}.chat-msg li{margin-bottom:4px}
+.chat-msg code{font-family:var(--mono);font-size:12px;background:var(--bg);padding:1px 5px;border-radius:4px}
+.chat-msg pre{background:var(--ink);color:#fff;border-radius:8px;padding:10px;overflow-x:auto;margin:8px 0}
+.chat-msg pre code{background:none;padding:0;color:inherit}
+.chat-msg h3,.chat-msg h4{font-size:14px;font-weight:700;margin:8px 0 4px}
+.chat-msg hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.chat-msg a{color:var(--blue);text-decoration:underline}
+.chat-msg blockquote{border-left:2px solid var(--blue);padding-left:10px;margin:6px 0;color:var(--mut)}
+.chat-msg.user{align-self:flex-end;background:var(--blue);color:#fff}
+.chat-msg.user strong{color:#fff}
+.chat-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.chat-msg.bot.typing{color:var(--lab);font-style:italic}
+.chatbot-input-area{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;background:#fff}
+.chatbot-input-area input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.chatbot-input-area input:focus{border-color:var(--blue)}
+.chatbot-input-area button{flex:0 0 42px;height:42px;border-radius:50%;border:0;background:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chatbot-input-area button:disabled{opacity:.4;cursor:not-allowed}
+.chatbot-input-area button svg{width:18px;height:18px;fill:#fff}
+.chatbot-settings{display:none;padding:16px;flex-direction:column;gap:12px;flex:1;overflow-y:auto}
+.chatbot-settings.open{display:flex}
+.chatbot-settings label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chatbot-settings select,.chatbot-settings input[type="password"]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.chatbot-settings .settings-note{margin-top:6px;font-size:12px;line-height:1.4;color:var(--lab)}
+.chatbot-settings .save-settings-btn{padding:12px 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.chatbot-settings .save-settings-btn:hover{background:var(--blue)}
+@media (max-width:480px){
+ .chatbot-btn{bottom:16px;right:16px;width:52px;height:52px}
+ .chatbot-btn.active{display:none}
+ .chatbot-close-header{display:block}
+ .chatbot-window{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ .chatbot-header{padding-top:max(14px,env(safe-area-inset-top))}
+ .chatbot-input-area{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .chatbot-input-area input{font-size:16px}
+}
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav" id="navbar">
+        <div class="wrap">
+            <a class="brand" href="#inicio"><img src="{{root}}imagenes/logos/logo1.png" alt="">UmayuxLabs</a>
+            <button class="menu-btn" id="menuBtn" aria-label="{{nav.open_menu}}" aria-expanded="false" aria-controls="navLinks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <div class="links" id="navLinks">
+                <a href="#inicio">{{nav.home}}</a>
+                <a href="#servicios">{{nav.services}}</a>
+                <a href="#proceso">{{nav.process}}</a>
+                <a href="#desarrollo">{{nav.development}}</a>
+                <a class="pill" href="#contacto">{{nav.contact}}</a>
+            </div>
+            <div class="languages" role="group" aria-label="{{language}}">
+                <a lang="es" hreflang="es" aria-label="Español" href="{{root}}index.html?lang=es"{{activeEs}}><span aria-hidden="true">🇨🇴</span> ES</a>
+                <span aria-hidden="true">|</span>
+                <a lang="en" hreflang="en" aria-label="English" href="{{root}}en/index.html"{{activeEn}}><span aria-hidden="true">🇺🇸</span> EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <header id="inicio" class="hero wrap">
+        <p class="lab blue">{{hero.custom_models_ai_agents_from}}</p>
+        <h1>{{hero.we_turn_data_into_value}}<br><span class="blue">{{hero.we_automate_your_workflows}}</span></h1>
+        <div class="hero-row">
+            <div>
+                <p class="hero-lead">{{hero.we_train}} <strong>{{hero.custom_models_for_your_business}}</strong>{{hero.build_and_manage}} <strong>{{hero.ai_agents}}</strong> {{hero.on_our_own_platform_that}} <strong>{{hero.from_requirements_to_production}}</strong>.</p>
+                <div class="cta">
+                    <a class="btn btn-blue" href="#contacto">{{hero.let_s_talk_about_your}}</a>
+                    <a class="btn btn-line" href="#servicios">{{hero.learn_more}}</a>
+                </div>
+            </div>
+            <figure class="fig">
+                <svg viewBox="0 0 560 300" aria-hidden="true">
+                    <path d="M20 190H550M20 100H550M152 10V280M285 10V280M418 10V280" stroke="#C9CDD6" fill="none"/>
+                    <path d="M20 10V280H550" stroke="#0B0F19" stroke-width="1.2" fill="none"/>
+                    <path class="dots" d="M60 250h0M92 262h0M118 236h0M150 244h0M176 214h0M205 226h0M232 186h0M258 170h0M290 150h0M318 112h0M344 122h0M372 84h0M402 70h0M436 76h0M466 48h0M500 54h0M528 36h0" stroke="#0B0F19" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <path class="curve" d="M30 262C210 258 300 44 545 34" stroke="#1D3BFF" stroke-width="3" fill="none"/>
+                </svg>
+                <figcaption class="lab"><span>{{hero.fig_1_from_data_to}}</span><span>{{hero.umayux_intelligent}}</span></figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <!-- ========== PARTNERS ========== -->
+    <div class="partners">
+        <div class="wrap">
+            <div>
+                <p class="lab">{{hero.companies_that_trust_us}}</p>
+                <div class="pnames"><span>GATACA</span> <span>PepeGanga</span> <span>Globaltek Development</span></div>
+            </div>
+            <div>
+                <p class="lab">{{hero.institutional_partner}}</p>
+                <div class="pnames"><span>Fedesoft</span> <small>{{hero.colombian_federation_of_the_software}}</small></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">{{services.01_core_business}}</p></div>
+            <div class="main">
+                <h2 class="reveal">{{services.ai_applications}}</h2>
+                <p class="lead reveal">{{services.we_combine_mathematics_programming_and}}</p>
+                <div class="agents reveal" id="agentes">
+                    <div class="agents-top">
+                        <span class="lab badge">{{services.ai_agents}}</span>
+                            <h3 class="big">{{services.agents_that_build_maintain_and}} <span class="blue">{{services.save_millions_of_tokens}}</span></h3>
+                        <div class="agents-row">
+                        <div>
+                            <p class="t">{{services.we_help_you}} <strong>{{services.build_and_manage_agents}}</strong>{{services.that_develop_software_from_scratch}}</p>
+                            <div class="cta"><a class="btn btn-blue" href="#contacto">{{services.let_s_talk_about_your}}</a></div>
+                        </div>
+                        <figure>
+                            <svg viewBox="0 0 580 320" role="img" aria-label="{{services.umy_studio_distributes_a_task}}">
+                                <g fill="none" stroke="#1D3BFF" stroke-width="1.8">
+                                    <path class="flow" d="M92 160H140"/>
+                                    <path class="flow" d="M310 160C340 160 326 40 356 40"/>
+                                    <path class="flow" d="M310 160C338 160 330 120 356 120"/>
+                                    <path class="flow" d="M310 160C338 160 330 200 356 200"/>
+                                    <path class="flow" d="M310 160C340 160 326 280 356 280"/>
+                                </g>
+                                <rect x="4" y="130" width="88" height="60" rx="4" fill="#F3F4F6" stroke="#0B0F19"/>
+                                <text x="48" y="167" text-anchor="middle">{{services.task}}</text>
+                                <rect x="140" y="104" width="170" height="112" rx="4" fill="#0B0F19"/>
+                                <text class="w" x="225" y="158" text-anchor="middle">Umy Studio</text>
+                                <text class="wm" x="225" y="181" text-anchor="middle">{{services.coordinates_agents}}</text>
+                                <g fill="#1D3BFF"><circle cx="362" cy="40" r="7"/><circle cx="362" cy="120" r="7"/><circle cx="362" cy="200" r="7"/></g>
+                                <circle cx="362" cy="280" r="7" fill="#0B0F19"/>
+                                <text x="382" y="38">{{services.lightweight_model}}</text><text class="m" x="382" y="58">{{services.simple_tasks}}</text>
+                                <text x="382" y="118">{{services.midrange_model}}</text><text class="m" x="382" y="138">{{services.routine_tasks}}</text>
+                                <text x="382" y="198">{{services.advanced_model}}</text><text class="m" x="382" y="218">{{services.only_as_needed}}</text>
+                                <text x="382" y="278">{{services.your_model}}</text><text class="m" x="382" y="298">{{services.on_your_infrastructure}}</text>
+                            </svg>
+                            <figcaption class="lab" style="margin-top:14px;color:var(--lab)">{{services.fig_2_the_right_model}}</figcaption>
+                        </figure>
+                        </div>
+                    </div>
+                    <div class="agents-grid">
+                        <div><p class="lab">{{services.a_1_our_platform}}</p><h3>Umy Studio</h3><p>{{services.umy_studio_coordinates_multiple_agents}}</p></div>
+                        <div><p class="lab">{{services.a_2_software}}</p><h3>{{services.development_and_maintenance_with_agents}}</h3><p>{{services.we_build_and_manage_agents}}</p></div>
+                        <div><p class="lab">{{services.a_3_automation}}</p><h3>{{services.agents_for_any_workflow}}</h3><p>{{services.we_design_agents_around_the}}</p></div>
+                        <div><p class="lab">{{services.a_4_privacy}}</p><h3>{{services.your_model_your_infrastructure}}</h3><p>{{services.prefer_to_keep_data_out}}</p></div>
+                    </div>
+                    <div class="anymodel">
+                        <div><p class="lab">{{services.a_5_no_vendor_lock}}</p>
+                            <h3>{{services.works_with_any_model_including}}</h3>
+                            <p>{{services.already_have_a_subscription_use}}</p></div>
+                        <div class="chips"><span>Claude</span><span>Codex</span><span>Kimi</span><span>{{services.open_models}}</span><span class="ok">{{services.your_own_model}}</span></div>
+                    </div>
+                    <div class="agents-foot">
+                        <p class="q">{{services.ai_agents_go_beyond}} <span>{{services.claude_and_openai}}</span></p>
+                        <p>{{services.many_models_deliver_excellent_results}}</p>
+                    </div>
+                </div>
+                <div class="rows">
+                    <div class="row reveal"><p class="lab k n">1.1</p><h3>Big Data</h3><p class="txt">{{services.we_process_and_analyze_large}}</p></div>
+                    <div class="row reveal"><p class="lab k n">1.2</p><h3>{{services.artificial_intelligence}}</h3><p class="txt">{{services.deep_learning_natural_language_processing}}</p></div>
+                    <div class="row reveal"><p class="lab k n">1.3</p><h3>{{services.computer_science}}</h3><p class="txt">{{services.software_architecture_for_ai_and}}</p></div>
+                    <div class="row reveal"><p class="lab k n">1.4</p><h3>{{services.applied_mathematics_amp_modeling}}</h3><p class="txt">{{services.we_combine_mathematics_and_programming}}</p></div>
+                    <div class="row reveal"><p class="lab k n">1.5</p><h3>{{services.custom_solutions}}</h3><p class="txt">{{services.have_an_idea_we_can}}</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESO ========== -->
+    <section id="proceso" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">{{process.02_methodology}}</p></div>
+            <div class="main">
+                <h2 class="reveal">{{process.our_process}}</h2>
+                <p class="lead reveal">{{process.six_steps_turn_a_model}} <strong>{{process.specialist_for_your_business}}</strong>{{process.we_train_it_on_your}}</p>
+                <div class="steps reveal">
+                    <div class="step"><span class="lab">01</span><h3>{{process.initial}}</h3><p>{{process.assessment}}</p></div>
+                    <div class="step"><span class="lab">02</span><h3>ETL</h3><p>{{process.extract_transform_load}}</p></div>
+                    <div class="step"><span class="lab">03</span><h3>{{process.model}}</h3><p>{{process.selection}}</p></div>
+                    <div class="step"><span class="lab">04</span><h3>{{process.training}}</h3><p>{{process.and_model_extension}}</p></div>
+                    <div class="step"><span class="lab">05</span><h3>{{process.validation}}</h3><p>{{process.amp_testing}}</p></div>
+                    <div class="step"><span class="lab">06</span><h3>{{process.deployment}}</h3><p>{{process.wherever_you_choose}}</p></div>
+                </div>
+                <div class="tech reveal">
+                    <p class="lab blue">{{process.training_and_extension}}</p>
+                    <h3 class="big" style="margin-top:14px">{{process.a_model_that_speaks_your}}</h3>
+                    <p class="lead">{{process.we_start_with_the_best}}</p>
+                    <div class="why">
+                        <div><p class="lab">{{process.t_1_knowledge}}</p><h3>{{process.advanced_rag}}</h3><p>{{process.we_connect_the_model_to}}</p></div>
+                        <div><p class="lab">{{process.t_2_behavior}}</p><h3>{{process.efficient_fine_tuning}}</h3><p>{{process.lora_and_qlora_adapters_let}}</p></div>
+                        <div><p class="lab">{{process.t_3_cost}}</p><h3>{{process.distillation}}</h3><p>{{process.we_transfer_capabilities_from_a}}</p></div>
+                        <div><p class="lab">{{process.t_4_context}}</p><h3>{{process.context_engineering}}</h3><p>{{process.we_design_instructions_memory_and}}</p></div>
+                        <div><p class="lab">{{process.t_5_data}}</p><h3>{{process.training_data}}</h3><p>{{process.we_curate_your_data_and}}</p></div>
+                        <div><p class="lab">{{process.t_6_trust}}</p><h3>{{process.continuous_evaluation}}</h3><p>{{process.we_test_the_model_against}}</p></div>
+                    </div>
+                    <div class="anywhere">
+                        <h3>{{process.you_own_the_working_model}}</h3>
+                        <div class="chips"><span>{{process.public_cloud}}</span><span>{{process.private_cloud}}</span><span>On-premise</span><span>{{process.your_infrastructure}}</span></div>
+                    </div>
+                </div>
+                <div class="two reveal">
+                    <div><p class="lab blue">{{process.our_platforms}}</p><p>{{process.chatbots_image_object_detection_sentiment}}</p></div>
+                    <div><p class="lab blue">{{process.custom_development}}</p><p>{{process.have_an_idea_we_advise}}</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DESARROLLO ========== -->
+    <section id="desarrollo" class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">{{development.03_development}}</p></div>
+            <div class="main">
+                <h2 class="reveal">{{development.from_requirements_to_deployment}}</h2>
+                <p class="lead reveal">{{development.specifications_guide_development_and_agents}}</p>
+                <div class="chips pipe reveal" aria-hidden="true">
+                    <span>{{development.requirements}}</span><i>→</i><span>RFC</span><i>→</i><span class="ok">PR ✓</span><i>→</i><span>specs.md</span><i>→</i><span>{{development.feature_change_name}}</span><i>→</i><span>{{development.tests_coverage_gt_95}}</span><i>→</i><span class="ok">PR ✓</span><i>→</i><span>Release</span><i>→</i><span>Deploy</span>
+                </div>
+                <div class="phases">
+                    <div class="phase reveal">
+                        <div class="n">1</div>
+                        <div>
+                            <p class="lab">{{development.phase_1}}</p>
+                            <h3>{{development.requirements_and_design}}</h3>
+                            <p class="d">{{development.we_work_with_you_to}} <strong>{{development.short_rfc}}</strong>.</p>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">{{development.deliverable}}</p><p>{{development.versioned_rfc_in_the_documentation}}</p></div>
+                            <div class="gate"><p class="lab">{{development.review_gate}}</p><p>{{development.an_agent_or_a_person}}</p></div>
+                        </div>
+                    </div>
+                    <div class="pass" aria-hidden="true"><span>{{development.rfc_approved}}</span></div>
+                    <div class="phase reveal">
+                        <div class="n">2</div>
+                        <div>
+                            <p class="lab">{{development.phase_2}}</p>
+                            <h3>{{development.specifications}}</h3>
+                            <p class="d">{{development.once_the_rfc_is_approved}} <code>{{development.md}}</code>{{development.that_define_exactly_what_to}}</p>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">{{development.deliverable}}</p><p>{{development.markdown_specifications_versioned_alongside_the}}</p></div>
+                        </div>
+                    </div>
+                    <div class="pass" aria-hidden="true"><span>{{development.specifications_ready}}</span></div>
+                    <div class="phase reveal">
+                        <div class="n">3</div>
+                        <div>
+                            <p class="lab">{{development.phase_3}}</p>
+                            <h3>{{development.coding_and_testing}}</h3>
+                            <p class="d">{{development.automation_takes_over_at_this}}</p>
+                            <ul>
+                                <li>{{development.we_create_the_git_branch}} <code>{{development.feature_change_name}}</code> {{development.and_the_agent_starts_coding}}</li>
+                                <li>{{development.for_complex_projects}} <strong>Umy Studio</strong> {{development.creates_and_coordinates_additional_agents}}</li>
+                                <li>{{development.agents_generate_test_cases_and}} <strong>95 %</strong>.</li>
+                                <li>{{development.an_agent_opens_a_pull}}</li>
+                            </ul>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">{{development.deliverable}}</p><p>{{development.code_tests_and_a_pull}} <code>{{development.feature_change_name}}</code>.</p></div>
+                            <div class="gate"><p class="lab">{{development.review_gate}}</p><p>{{development.umy_studio_independently_reviews_the}}</p></div>
+                        </div>
+                    </div>
+                    <div class="pass" aria-hidden="true"><span>{{development.pull_request_approved}}</span></div>
+                    <div class="phase reveal">
+                        <div class="n">4</div>
+                        <div>
+                            <p class="lab">{{development.phase_4}}</p>
+                            <h3>{{development.release_and_deployment}}</h3>
+                            <p class="d">{{development.once_the_pull_request_is}}</p>
+                        </div>
+                        <div class="meta">
+                            <div><p class="lab">{{development.deliverable}}</p><p>{{development.published_release_and_change_live}}</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dark reveal">
+                    <div style="flex:1 1 380px">
+                        <p class="lab">{{development.how_development_is_evolving}}</p>
+                        <h3 class="big">{{development.from_the_terminal_to_agentic}}</h3>
+                        <p class="t"><strong>{{development.people_define_the_work_agents}}</strong> {{development.people_decide_what_to_build}}</p>
+                    </div>
+                    <div style="flex:1 1 320px">
+                        <div class="it"><h3>{{development.people_define_the_work}}</h3><p class="lab">{{development.requirements_rfc_specifications}}</p></div>
+                        <div class="it"><h3>{{development.agents_write_the_code}}</h3><p class="lab">{{development.branch_code_tests_pull_request}}</p></div>
+                        <div class="it"><h3>{{development.the_platform_verifies}}</h3><p>{{development.independent_review_of_each_change}}</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== VALOR AGREGADO ========== -->
+    <section class="sec">
+        <div class="wrap">
+            <div class="side"><p class="lab blue">{{value.04_added_value}}</p></div>
+            <div class="main">
+                <h2 class="reveal">{{value.why_umayuxlabs}}</h2>
+                <p class="manifesto reveal">{{value.ai_can_be_a_black}} <span class="blue">{{value.we_open_it}}</span></p>
+                <p class="lead reveal">{{value.we_combine_advanced_mathematics_and}}</p>
+                <div class="stats reveal">
+                    <div><b>2019</b><span>{{value.building_applied_ai_since_before}}</span></div>
+                    <div><b>5</b><span>{{value.founders_with_phds_and_master}}</span></div>
+                </div>
+                <div class="reasons">
+                    <div class="reason reveal"><p class="lab">{{value.r_1_science}}</p><h3>{{value.we_understand_how_models_work}}</h3><p>{{value.our_background_in_mathematics_and}}</p></div>
+                    <div class="reason reveal"><p class="lab">{{value.r_2_custom_models}}</p><h3>{{value.a_specialist_in_your_business}}</h3><p>{{value.we_train_and_extend_models}}</p></div>
+                    <div class="reason reveal"><p class="lab">{{value.r_3_costs}}</p><h3>{{value.the_right_model_for_each}}</h3><p>{{value.umy_studio_selects_a_model}}</p></div>
+                    <div class="reason reveal"><p class="lab">{{value.r_4_control}}</p><h3>{{value.your_data_your_infrastructure}}</h3><p>{{value.we_deploy_in_the_cloud}}</p></div>
+                    <div class="reason reveal"><p class="lab">{{value.r_5_engineering}}</p><h3>{{value.from_prototype_to_production}}</h3><p>{{value.we_design_reliable_scalable_and}}</p></div>
+                    <div class="reason reveal"><p class="lab">{{value.r_6_team}}</p><h3>{{value.a_network_of_experts}}</h3><p>{{value.we_bring_in_specialists_in}}</p></div>
+                </div>
+                <div class="close reveal">
+                    <div><p class="q">{{value.tell_us_about_your_challenge}} <span>{{value.we_ll_explain_how_we}}</span></p>
+                        <p>{{value.talk_directly_with_the_people}}</p></div>
+                    <div class="cta"><a class="btn btn-white" href="#contacto">{{value.let_s_talk}}</a><a class="btn btn-ghost" href="https://wa.me/573125574868" target="_blank" rel="noopener">WhatsApp →</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACTO ========== -->
+    <section id="contacto" class="contact">
+        <div class="wrap">
+            <p class="lab">{{contact.07_contact}}</p>
+            <h2 class="reveal">{{contact.ready_to_get_more_from}}</h2>
+            <p class="t">{{contact.tell_us_about_your_idea}}</p>
+            <div class="cta">
+                <a class="btn btn-white" href="mailto:contacto@umayuxlabs.com">{{contact.email_us}}</a>
+                <a class="btn btn-ghost" href="https://wa.me/573125574868" target="_blank" rel="noopener">WhatsApp →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CHATBOT ========== -->
+    <button class="chatbot-btn" id="chatbotToggle" aria-label="{{chat.open_chat}}">
+        <svg class="chat-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/><path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
+        <svg class="close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-header-left">
+                <div class="chatbot-header-dot"></div>
+                <div>
+                    <h4>{{chat.umayuxlabs_assistant}}</h4>
+                    <span class="model-label" id="modelLabel">Llama 3 · Groq</span>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button class="chatbot-settings-btn" id="settingsToggle" title="{{chat.model_settings}}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                </button>
+                <button class="chatbot-close-header" id="chatbotCloseHeader" title="{{chat.close_chat}}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="chatbot-settings" id="chatbotSettings">
+            <label>{{chat.provider_model}}</label>
+            <select id="chatProvider">
+                <option value="groq">{{chat.groq_llama_3_free}}</option>
+                <option value="claude">Claude (Anthropic)</option>
+                <option value="openai">ChatGPT (OpenAI)</option>
+            </select>
+
+            <div id="apiKeySection" style="display:none;">
+                <label>API Key</label>
+                <input type="password" id="apiKeyInput" placeholder="{{chat.sk_or_your_api_key}}">
+                <p class="settings-note">{{chat.your_key_stays_in_this}}</p>
+            </div>
+
+            <div id="groqKeySection">
+                <label>{{chat.groq_api_key_optional}}</label>
+                <input type="password" id="groqKeyInput" placeholder="{{chat.gsk_leave_blank_for_demo}}">
+                <p class="settings-note">{{chat.get_your_free_key_at}} <strong>{{chat.console_groq_com}}</strong>{{chat.without_a_key_the_assistant}}</p>
+            </div>
+
+            <button class="save-settings-btn" id="saveSettingsBtn">{{chat.save_settings}}</button>
+        </div>
+
+        <!-- Messages -->
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-msg bot">{{chat.hi_i_m_the_assistant}} <strong>UmayuxLabs</strong>{{chat.how_can_i_help_you}}</div>
+        </div>
+
+        <!-- Input -->
+        <div class="chatbot-input-area" id="chatInputArea">
+            <input type="text" id="chatInput" placeholder="{{chat.type_your_message}}" autocomplete="off">
+            <button id="chatSendBtn" title="{{chat.send}}">
+                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="wrap lab">
+            <span class="b">UmayuxLabs</span>
+            <a class="top" href="#inicio">{{footer.back_to_top}}</a>
+            <span>{{footer.we_turn_data_into_value}}</span>
+            <span>{{footer.copy_2026_umayuxlabs_all_rights}}</span>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // ---- Navbar ----
+        document.querySelectorAll('.languages a').forEach(link => {
+            const target = new URL(link.href);
+            if (location.protocol !== 'file:') target.pathname = target.pathname.replace(/index\.html$/, '');
+            target.search = location.search;
+            if (link.lang === 'es') target.searchParams.set('lang', 'es');
+            const syncHash = () => {
+                target.hash = location.hash;
+                link.href = target.href;
+            };
+            syncHash();
+            window.addEventListener('hashchange', syncHash);
+            link.addEventListener('click', event => {
+                try { localStorage.setItem('umy.language', link.lang); } catch {}
+                if (link.lang === document.documentElement.lang) event.preventDefault();
+            });
+        });
+        const navbar = document.getElementById('navbar');
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        const setMenu = (open) => {
+            navLinks.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+        };
+        menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+        // ---- Scroll reveal ----
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            revealEls.forEach(el => io.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('in'));
+        }
+
+                // ---- Chatbot ----
+        (function() {
+            const SYSTEM_PROMPT = `Eres el asistente virtual de **UmayuxLabs**, una empresa colombiana de alto nivel científico fundada en 2019, con sede en Bogotá. ${ {{js.chat.instructions}} }
+
+## Sobre UmayuxLabs
+- Lema: "Le damos valor a tus datos. Automatizamos tus procesos."
+- Combinamos **ciencias computacionales**, **matemática aplicada** e **inteligencia artificial** para transformar datos en soluciones de alto impacto
+- Empresa altamente especializada con equipo de nivel doctoral (PhD) y maestría (MSc)
+- Clientes que han confiado en nosotros: GATACA, PepeGanga, Globaltek Development
+- Aliado institucional: Fedesoft (Federación Colombiana de la Industria de Software y TI)
+
+## Servicios principales
+- **Big Data**: Procesamiento y análisis de grandes volúmenes de datos con arquitecturas escalables
+- **Inteligencia Artificial**: Deep Learning, NLP, Visión Artificial, Sistemas de Recomendación y modelos predictivos avanzados
+- **Ciencias Computacionales**: Arquitectura de software para IA, despliegue en la nube y on-premise
+- **Matemática Aplicada & Modelamiento**: Modelos estadísticos, redes neuronales en cascada y clasificadores de alto rendimiento. Vamos más allá de la caja negra
+- **Soluciones a la Medida**: Asesoría e implementación de ideas o módulos que requieran IA
+- **Desarrollo agéntico**: Pasamos del desarrollo en la terminal al desarrollo agéntico: el humano define (requerimientos, RFC, especificaciones) y los agentes codifican, prueban y revisan, coordinados por Umy Studio; solo se escala a un humano cuando la criticidad lo exige
+- **Agentes Autónomos**: Software que razona y optimiza procesos manuales
+- **Modelo especialista por cliente**: Nuestro proceso (evaluación, ETL, selección, entrenamiento, validación y despliegue) convierte un modelo en un especialista único para cada cliente. Lo entrenamos y extendemos con RAG avanzado (búsqueda híbrida, GraphRAG, RAG agéntico), fine-tuning eficiente (LoRA/QLoRA), destilación a modelos pequeños, ingeniería de contexto, datos sintéticos y evaluación continua. El cliente lo despliega donde quiera: nube, on-premise o infraestructura propia
+- **Ciclo de desarrollo con agentes**: Fase 1, requerimientos y diseño (RFC breve en un repositorio de documentos, revisado vía pull request por un agente o un humano según la complejidad). Fase 2, especificaciones detalladas en archivos .md. Fase 3, codificación automatizada en una rama feature/nombre-cambio (Umy Studio crea dinámicamente los agentes necesarios), casos de prueba, cobertura de código superior al 95 % y pull request que Umy Studio analiza por aparte y aprueba o escala a un humano según la criticidad. Fase 4, release y despliegue, adaptados a cada empresa
+- **Agentes de IA**: Somos expertos en construir y administrar agentes para desarrollo de software nuevo desde cero, mantenimiento de cualquier aplicación y automatización de cualquier proceso de la empresa
+- **Umy Studio**: Plataforma propia que sincroniza varios agentes y elige, tarea por tarea, entre los modelos y proveedores necesarios de más bajo costo, para evitar sobrecostos en tokens. El cliente también puede usarla en sus desarrollos. Agentes e IA no son solo Claude u OpenAI: hay muchos modelos que funcionan muy bien por un costo muy inferior. Umy Studio funciona con cualquier modelo (Claude, Codex, Kimi, modelos abiertos o un modelo propio): si el cliente ya tiene una suscripción con un proveedor, puede usarla con la plataforma y nosotros optimizamos sus costos. Nuestro plus es ofrecer modelos propios, pero no obligamos a cambiar de proveedor
+- **Modelos privados**: Si el cliente no quiere sus datos en la nube de un proveedor, dejamos un modelo exclusivo en la infraestructura que elija y podemos especializarlo en su negocio
+
+## Áreas de impacto
+- 🏥 **Salud**: Soluciones de IA aplicadas al sector salud
+- 🌾 **Agro**: Modelamiento matemático y estadístico aplicado a agronomía
+- 🤖 **Agentes Autónomos**: Automatización inteligente de procesos
+
+## Metodología (Pipeline)
+1. Evaluación Preliminar
+2. ETL (Extracción, Transformación, Carga)
+3. Selección de Modelos
+4. Entrenamiento de Modelos
+5. Validación
+6. Despliegue
+
+## Equipo de alto nivel científico
+- **Gustavo Arango** (PhD) — Especialista en IA, Deep Learning, Cloud Computing y Bioinformática
+- **Manuel Arango** (Ing. Esp.) — Transformación tecnológica impulsada por IA · Liderazgo de ingeniería y equipos · Arquitectura de plataformas y sistemas distribuidos a gran escala · Eficiencia operativa y de costos
+- **Miguel Arango** (PhD) — Especialista en estadística aplicada, modelamiento matemático y agronomía
+- **Miguel Duque** (MSc) — Especialista en Proyectos, Finanzas e Innovación
+- **Sebastián García** (PhD) — Investigador en IA con dominio avanzado de modelamiento probabilístico y matemático · Deep Learning, modelos generativos profundos, LLM aplicados a biología, bioinformática estructural
+
+## Contacto
+- 📧 Email: contacto@umayuxlabs.com
+- 📱 WhatsApp: +57 312 557 4868
+
+## Reglas de comportamiento
+- Usa emojis relevantes para hacer la conversación amigable (🚀 ✨ 💡 📊 🤖 🧠 etc.)
+- Usa **negritas** para resaltar conceptos importantes
+- Usa listas con viñetas cuando enumeres servicios, pasos o información
+- Mantén los párrafos cortos y bien separados
+- Sé amable, conciso, profesional y transmite confianza en la expertise del equipo
+- Si preguntan por precios o cotizaciones, sugiere contactar por WhatsApp o email para una propuesta personalizada
+- No inventes información que no esté en este contexto
+- Si no sabes algo específico, di que con gusto el equipo puede resolver esa duda y sugiere los canales de contacto
+- Resalta siempre el nivel científico y la experiencia del equipo cuando sea pertinente`;
+
+            const chatToggle = document.getElementById('chatbotToggle');
+            const chatWindow = document.getElementById('chatbotWindow');
+            const settingsToggle = document.getElementById('settingsToggle');
+            const chatSettings = document.getElementById('chatbotSettings');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInputArea = document.getElementById('chatInputArea');
+            const chatInput = document.getElementById('chatInput');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            const chatProvider = document.getElementById('chatProvider');
+            const apiKeySection = document.getElementById('apiKeySection');
+            const groqKeySection = document.getElementById('groqKeySection');
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const groqKeyInput = document.getElementById('groqKeyInput');
+            const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+            const modelLabel = document.getElementById('modelLabel');
+
+            let conversationHistory = [];
+            let isWaiting = false;
+
+            // Load saved settings
+            const savedProvider = localStorage.getItem('chatbot_provider') || 'groq';
+            const savedApiKey = localStorage.getItem('chatbot_apikey') || '';
+            const savedGroqKey = localStorage.getItem('chatbot_groqkey') || '';
+            chatProvider.value = savedProvider;
+            apiKeyInput.value = savedApiKey;
+            groqKeyInput.value = savedGroqKey;
+            updateModelLabel();
+
+            // Toggle chatbot
+            function closeChat() {
+                chatToggle.classList.remove('active');
+                chatWindow.classList.remove('open');
+            }
+            chatToggle.addEventListener('click', () => {
+                chatToggle.classList.toggle('active');
+                chatWindow.classList.toggle('open');
+                if (chatWindow.classList.contains('open')) {
+                    chatInput.focus();
+                }
+            });
+            document.getElementById('chatbotCloseHeader').addEventListener('click', closeChat);
+
+            // Toggle settings
+            settingsToggle.addEventListener('click', () => {
+                const isOpen = chatSettings.classList.toggle('open');
+                chatMessages.style.display = isOpen ? 'none' : 'flex';
+                chatInputArea.style.display = isOpen ? 'none' : 'flex';
+            });
+
+            // Provider change
+            chatProvider.addEventListener('change', () => {
+                const v = chatProvider.value;
+                apiKeySection.style.display = (v === 'claude' || v === 'openai') ? 'block' : 'none';
+                groqKeySection.style.display = v === 'groq' ? 'block' : 'none';
+            });
+            chatProvider.dispatchEvent(new Event('change'));
+
+            // Save settings
+            saveSettingsBtn.addEventListener('click', () => {
+                localStorage.setItem('chatbot_provider', chatProvider.value);
+                if (chatProvider.value === 'groq') {
+                    localStorage.setItem('chatbot_groqkey', groqKeyInput.value);
+                } else {
+                    localStorage.setItem('chatbot_apikey', apiKeyInput.value);
+                }
+                updateModelLabel();
+                chatSettings.classList.remove('open');
+                chatMessages.style.display = 'flex';
+                chatInputArea.style.display = 'flex';
+            });
+
+            function updateModelLabel() {
+                const p = localStorage.getItem('chatbot_provider') || 'groq';
+                const labels = {
+                    groq: 'Llama 3 · Groq',
+                    claude: 'Claude · Anthropic',
+                    openai: 'GPT · OpenAI'
+                };
+                modelLabel.textContent = labels[p] || labels.groq;
+            }
+
+            function parseMarkdown(text) {
+                let html = text
+                    // Code blocks
+                    .replace(/```(\w*)\n?([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+                    // Inline code
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    // Bold
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    // Italic
+                    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                    // Links
+                    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+                    // Headings
+                    .replace(/^#### (.+)$/gm, '<h4>$1</h4>')
+                    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+                    // Horizontal rule
+                    .replace(/^---$/gm, '<hr>')
+                    // Blockquote
+                    .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
+
+                // Unordered lists
+                html = html.replace(/(^|\n)([-•] .+(?:\n[-•] .+)*)/g, (match, before, list) => {
+                    const items = list.split('\n').map(l => `<li>${l.replace(/^[-•] /, '')}</li>`).join('');
+                    return `${before}<ul>${items}</ul>`;
+                });
+                // Ordered lists
+                html = html.replace(/(^|\n)(\d+\. .+(?:\n\d+\. .+)*)/g, (match, before, list) => {
+                    const items = list.split('\n').map(l => `<li>${l.replace(/^\d+\. /, '')}</li>`).join('');
+                    return `${before}<ol>${items}</ol>`;
+                });
+
+                // Paragraphs: split by double newlines
+                html = html.split(/\n{2,}/).map(block => {
+                    block = block.trim();
+                    if (!block) return '';
+                    if (/^<(ul|ol|pre|h[34]|hr|blockquote)/.test(block)) return block;
+                    return `<p>${block}</p>`;
+                }).join('');
+
+                // Single newlines to <br> inside paragraphs
+                html = html.replace(/<p>([\s\S]*?)<\/p>/g, (m, inner) => {
+                    return `<p>${inner.replace(/\n/g, '<br>')}</p>`;
+                });
+
+                return html;
+            }
+
+            function addMessage(text, sender, isTyping) {
+                const div = document.createElement('div');
+                div.className = `chat-msg ${sender}${isTyping ? ' typing' : ''}`;
+                if (sender === 'bot' && !isTyping) {
+                    div.innerHTML = parseMarkdown(text);
+                } else {
+                    div.textContent = text;
+                }
+                chatMessages.appendChild(div);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                return div;
+            }
+
+            function setLoading(on) {
+                isWaiting = on;
+                chatSendBtn.disabled = on;
+                chatInput.disabled = on;
+            }
+
+            // Send message
+            async function sendMessage() {
+                const text = chatInput.value.trim();
+                if (!text || isWaiting) return;
+
+                addMessage(text, 'user');
+                chatInput.value = '';
+                conversationHistory.push({ role: 'user', content: text });
+
+                setLoading(true);
+                const typingEl = addMessage('Escribiendo...', 'bot', true);
+
+                try {
+                    const provider = localStorage.getItem('chatbot_provider') || 'groq';
+                    let reply = '';
+
+                    if (provider === 'groq') {
+                        reply = await callGroq(conversationHistory);
+                    } else if (provider === 'claude') {
+                        reply = await callClaude(conversationHistory);
+                    } else if (provider === 'openai') {
+                        reply = await callOpenAI(conversationHistory);
+                    }
+
+                    typingEl.remove();
+                    addMessage(reply, 'bot');
+                    conversationHistory.push({ role: 'assistant', content: reply });
+                } catch (err) {
+                    typingEl.remove();
+                    const errorMsg = err.message || {{js.chat.error}};
+                    addMessage('⚠ ' + errorMsg, 'bot');
+                }
+                setLoading(false);
+            }
+
+            chatSendBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+
+            // ---- API Calls ----
+
+            async function callGroq(messages) {
+                const key = localStorage.getItem('chatbot_groqkey');
+                if (!key) return demoResponse(messages[messages.length - 1].content);
+                const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${key}`
+                    },
+                    body: JSON.stringify({
+                        model: 'llama-3.3-70b-versatile',
+                        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+                        max_tokens: 1024,
+                        temperature: 0.7
+                    })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error?.message || `Error Groq (${res.status})`);
+                }
+                const data = await res.json();
+                return data.choices[0].message.content;
+            }
+
+            async function callClaude(messages) {
+                const key = localStorage.getItem('chatbot_apikey') || '';
+                if (!key) throw new Error({{js.chat.Claude}});
+                const res = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': key,
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-6-20250514',
+                        max_tokens: 1024,
+                        system: SYSTEM_PROMPT,
+                        messages: messages.map(m => ({ role: m.role, content: m.content }))
+                    })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error?.message || `Error Claude (${res.status})`);
+                }
+                const data = await res.json();
+                return data.content[0].text;
+            }
+
+            async function callOpenAI(messages) {
+                const key = localStorage.getItem('chatbot_apikey') || '';
+                if (!key) throw new Error({{js.chat.OpenAI}});
+                const res = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${key}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4o-mini',
+                        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+                        max_tokens: 1024,
+                        temperature: 0.7
+                    })
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error?.message || `Error OpenAI (${res.status})`);
+                }
+                const data = await res.json();
+                return data.choices[0].message.content;
+            }
+
+            // Demo mode: respuestas locales cuando no hay API key
+            function demoResponse(userMsg) {
+                const msg = userMsg.toLowerCase();
+                if (/service|what do you do/.test(msg) || msg.includes('servicio') || msg.includes('qué hacen') || msg.includes('que hacen'))
+                    return {{js.demo.services}};
+                if (/pric|cost|how much/.test(msg) || msg.includes('precio') || msg.includes('costo') || msg.includes('cuánto') || msg.includes('cuanto'))
+                    return {{js.demo.pricing}};
+                if (/contact/.test(msg) || msg.includes('contacto') || msg.includes('whatsapp') || msg.includes('email'))
+                    return {{js.demo.contact}};
+                if (msg.includes('vibe') || msg.includes('agéntico') || msg.includes('agentico') || /agent/.test(msg) || msg.includes('agente'))
+                    return {{js.demo.agents}};
+                if (/who/.test(msg) || msg.includes('equipo') || msg.includes('team') || msg.includes('quién') || msg.includes('quien'))
+                    return {{js.demo.team}};
+                if (/\b(hi|hello)\b/.test(msg) || msg.includes('hola') || msg.includes('hey') || msg.includes('buenas'))
+                    return {{js.demo.hello}};
+                return {{js.demo.default}};
+            }
+        })();
+    </script>
+</body>
+</html>
