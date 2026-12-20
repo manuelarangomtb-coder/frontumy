@@ -18,8 +18,6 @@
   "hero.from_requirements_to_production": "from requirements to production",
   "hero.let_s_talk_about_your": "Let’s talk about your project →",
   "hero.learn_more": "Learn more",
-  "hero.fig_1_from_data_to": "Fig. 1 — From data to model",
-  "hero.umayux_intelligent": "Umayux = Intelligent",
   "hero.companies_that_trust_us": "Companies that trust us",
   "hero.institutional_partner": "Institutional partner",
   "hero.colombian_federation_of_the_software": "Colombian Federation of the Software and IT Industry",
@@ -231,5 +229,9 @@
   "demo.team": "Our software engineers, data scientists and AI specialists have experience in healthcare, agriculture and technology.",
   "demo.hello": "Welcome to UmayuxLabs! Ask about our services, team or contact details.",
   "demo.default": "For more help, message us on WhatsApp at +57 312 557 4868 or add an API key in settings to enable AI responses.",
-  "language": "Language"
+  "language": "Language",
+  "film.file": "FutureUmyEnglish.mp4",
+  "film.watch": "Watch Umy Studio in action",
+  "film.close": "Close video",
+  "film.open": "Open video directly"
 }

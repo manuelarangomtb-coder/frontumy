@@ -12,6 +12,12 @@ function visit(lang, languages, preference, query = '?ref=test') {
     for (const [, src] of html.matchAll(/(?:src|href)="([^"]*?\.png)"/g)) {
         assert.ok(existsSync(path + src));
     }
+    const file = lang === 'en' ? 'English' : 'Spanish';
+    const video = 'Videos/FutureUmy' + file + '.mp4';
+    assert.ok(existsSync(video));
+    assert.ok(html.includes('id="preview" href="' + (path ? '../' : '') + video + '"'));
+    assert.ok(html.includes('imagenes/umy-studio-' + lang + '.jpg'));
+    assert.match(html, /<video controls playsinline preload="none" aria-label="[^"]+"><\/video>/);
     const location = new URL('https://example.org/site/' + path + query + '#proceso');
     let redirect;
     location.replace = href => redirect = new URL(href, location).href;
@@ -32,7 +38,7 @@ function visit(lang, languages, preference, query = '?ref=test') {
     };
     const [detect, main] = Array.from(html.matchAll(/<script>([^]*?)<\/script>/g), m => m[1]);
     runInNewContext(detect, context);
-    runInNewContext(main.split('const navbar')[0], context);
+    runInNewContext(main.split('const film')[0], context);
     return {redirect, location, links, preference: () => preference};
 }
 

@@ -88,16 +88,32 @@ strong{font-weight:600;color:var(--ink)}
 /* Hero */
 .hero{padding-block:clamp(40px,6vw,88px)}
 .hero h1{margin-top:28px;font-size:clamp(26px,6.4vw,88px);line-height:.95;letter-spacing:-.055em;font-weight:600}
-.hero-row{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 64px}
-.hero-row>*{flex:1 1 440px;min-width:0}
+.hero-row{margin-top:clamp(36px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px clamp(32px,5vw,64px)}
+.hero-row>*{min-width:0}
 .hero-lead{max-width:540px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--mut)}
 .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
-.fig svg{display:block;width:100%;height:auto}
-.fig figcaption{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--lab)}
-.fig .curve{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.2s .5s cubic-bezier(.6,0,.2,1) forwards}
-.fig .dots{opacity:0;animation:fade 1s .2s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:1}}
+.preview{display:block;background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px #10276810;transition:box-shadow .25s,border-color .25s}
+.preview img{width:100%;height:auto;display:block}
+.preview-bar{display:flex;align-items:center;gap:12px;padding:14px 18px;font-weight:600;font-size:clamp(16px,1.5vw,20px);letter-spacing:-.02em}
+.preview-bar svg{flex:none;background:var(--blue);border-radius:50%;padding:13px;transition:transform .25s}
+.preview-bar time{margin-left:auto;color:var(--lab);font-weight:500}
+.preview:is(:hover,:focus-visible){border-color:var(--blue);box-shadow:0 14px 36px #1d3bff20}
+@media(prefers-reduced-motion:no-preference){
+ .preview:hover svg{transform:scale(1.09)}
+}
+@media(max-width:850px){
+ .hero-row{grid-template-columns:1fr;margin-top:24px;gap:24px}
+ .preview{grid-row:1;width:min(100%,540px)}
+ .preview-bar{padding:10px;gap:8px}
+ .hero-lead{max-width:none}
+}
+.film{margin:auto;padding:0;border:none;border-radius:16px;background:var(--ink);color:white;width:min(94vw,1040px);max-width:none;max-height:96dvh}
+.film::backdrop{background:rgba(5,10,25,.84)}
+html:has(.film[open]){overflow:hidden}
+.film header{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 18px}
+.film button{width:44px;height:44px;border:none;background:none;color:white;font-size:28px;cursor:pointer}
+.film video{display:block;background:black;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 52px)}
+.film a{display:inline-block;padding:14px 18px;text-decoration:underline}
 
 .partners{border-top:1px solid var(--ink)}
 .partners .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:28px clamp(40px,7vw,112px)}
@@ -267,7 +283,6 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
  html{scroll-behavior:auto}
  .reveal{opacity:1;transform:none;transition:none}
  .flow{animation:none}
- .fig .curve,.fig .dots{animation:none;stroke-dashoffset:0;opacity:1}
 }
 
 /* Chatbot */
@@ -363,17 +378,25 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
                     <a class="btn btn-line" href="#servicios">Conocer más</a>
                 </div>
             </div>
-            <figure class="fig">
-                <svg viewBox="0 0 560 300" aria-hidden="true">
-                    <path d="M20 190H550M20 100H550M152 10V280M285 10V280M418 10V280" stroke="#C9CDD6" fill="none"/>
-                    <path d="M20 10V280H550" stroke="#0B0F19" stroke-width="1.2" fill="none"/>
-                    <path class="dots" d="M60 250h0M92 262h0M118 236h0M150 244h0M176 214h0M205 226h0M232 186h0M258 170h0M290 150h0M318 112h0M344 122h0M372 84h0M402 70h0M436 76h0M466 48h0M500 54h0M528 36h0" stroke="#0B0F19" stroke-width="7" stroke-linecap="round" fill="none"/>
-                    <path class="curve" d="M30 262C210 258 300 44 545 34" stroke="#1D3BFF" stroke-width="3" fill="none"/>
-                </svg>
-                <figcaption class="lab"><span>Fig. 1 — De los datos al modelo</span><span>Umayux = Inteligente</span></figcaption>
-            </figure>
+            <a class="preview" id="preview" href="Videos/FutureUmySpanish.mp4" aria-haspopup="dialog">
+                <img src="imagenes/umy-studio-es.jpg" width="1100" height="619" alt="" fetchpriority="high">
+                <span class="preview-bar">
+                    <svg width="46" height="46" viewBox="0 0 20 20" aria-hidden="true"><path fill="white" d="M4 1L19 10 4 19Z"/></svg>
+                    Ver Umy Studio en acción
+                    <time class="lab" datetime="PT2M">2:00</time>
+                </span>
+            </a>
         </div>
     </header>
+
+    <dialog class="film" id="film" aria-labelledby="filmTitle">
+        <header>
+            <strong style="color:inherit" id="filmTitle">Umy Studio</strong>
+            <form method="dialog"><button aria-label="Cerrar video" autofocus>×</button></form>
+        </header>
+        <video controls playsinline preload="none" aria-label="Ver Umy Studio en acción"></video>
+        <div hidden><a href="Videos/FutureUmySpanish.mp4">Abrir video directamente ↗</a></div>
+    </dialog>
 
     <!-- ========== PARTNERS ========== -->
     <div class="partners">
@@ -715,6 +738,28 @@ footer .top{color:#fff;padding:10px 0;margin:-10px 0;border-bottom:1px solid tra
                 if (link.lang === document.documentElement.lang) event.preventDefault();
             });
         });
+        const film = document.getElementById('film');
+        const preview = document.getElementById('preview');
+        const player = film.querySelector('video');
+        const fallback = film.querySelector('div');
+        if (film.showModal) {
+            preview.addEventListener('click', event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                film.showModal();
+                fallback.hidden = true;
+                if (!player.src || player.error) player.src = preview.href;
+                player.play().catch(error => {
+                    if (error.name !== 'AbortError') fallback.hidden = false;
+                });
+            });
+            player.addEventListener('error', () => fallback.hidden = false);
+            film.addEventListener('close', () => player.pause());
+            film.addEventListener('click', event => {
+                if (event.target === film) film.close();
+            });
+        }
+
         const navbar = document.getElementById('navbar');
         const menuBtn = document.getElementById('menuBtn');
         const navLinks = document.getElementById('navLinks');
